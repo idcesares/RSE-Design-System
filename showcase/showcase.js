@@ -375,11 +375,6 @@
 
   const GENERATED_PT = {
     cube: 'O cubo da gramática, em moldura de doze barras',
-    triangle: 'Triângulo de Penrose: três barras que se fecham sem poder',
-    stair: 'Escada sem fim: sobe dois lances e volta ao começo',
-    loop: 'Laço de cinco barras que sobe e nunca desce',
-    tower: 'Torre de Escher: a coluna de trás passa pela frente',
-    twin: 'Dois cubos gêmeos encaixados de um jeito impossível',
   };
   const GENERATED_HUES = ['purple', 'green', 'blue', 'pink', 'orange', 'yellow'];
   mount('mount-motif-generated', h(F, null, DS.motifShapeNames.map((name) =>

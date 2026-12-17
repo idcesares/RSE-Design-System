@@ -3,7 +3,7 @@
 // if a prop union is widened to `string` by mistake, the expectation goes unused and tsc fails.
 import * as React from 'react';
 import {
-  Button, Badge, Alert, Card, DataTable, Icon, Tabs, Modal, Stat, iconNames,
+  Button, Badge, Alert, Card, DataTable, Icon, Tabs, Modal, Stat, MotifLoader, MotifPattern, iconNames,
   type ButtonProps, type IconName,
 } from '../../../index';
 import { light, type TokenName } from '../../../dist/tokens';
@@ -26,6 +26,8 @@ export const ok = (
     <Stat value="00" label="Unidades · exemplo" />
     <Modal open onClose={() => {}} title="Confirmar">Texto</Modal>
     <Tabs tabs={[{ id: 'a', label: 'Visão geral' }]} />
+    <MotifLoader shape="cube" hue="purple" />
+    <MotifPattern shape="cube" hue="green" />
   </>
 );
 
@@ -39,5 +41,9 @@ export const rejected = (
     <Icon name="not-an-icon" />
     {/* @ts-expect-error — DataTable needs columns and rows */}
     <DataTable />
+    {/* @ts-expect-error — removed non-cube shape */}
+    <MotifLoader shape="triangle" />
+    {/* @ts-expect-error — removed non-cube shape */}
+    <MotifPattern shape="stair" />
   </>
 );

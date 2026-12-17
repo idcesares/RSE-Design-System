@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Cube-only generated motifs (breaking):** Removed `triangle`, `stair`, `loop`, `tower` and
+  `twin` from `MotifEngine`, `MotifLoader`, `MotifPattern`, baked presets (`assets/patterns/generated/`),
+  showcase and docs. `MotifShapeName` is now `'cube'`, both section and inline `MotifLoader` default
+  to `'cube'`, and all seven baked presets tile `cube` across the palette families. The six official
+  `BrandMotif` constructions and four official `cubes-pattern-*.svg` backgrounds are unchanged.
+
 - Fixed `test:consumer` on Windows so it can run npm and link React into the scratch project
   without requiring symbolic link privileges.
 

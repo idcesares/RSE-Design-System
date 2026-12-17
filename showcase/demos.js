@@ -370,8 +370,8 @@ window.SC_DEMOS = (DS) => {
         h('div', { className: 'sc-loading-inline' }, h(DS.MotifLoader, { variant: 'inline', size: 24, label: 'Carregando programas' }), h('span', null, 'Buscando programas…')),
         h('div', { className: 'sc-loader-stage' },
         h(DS.MotifLoader, { shape: 'cube', hue: 'orange', size: 56 }),
-        h(DS.MotifLoader, { shape: 'triangle', hue: 'blue', size: 56, label: 'Carregando programas' }),
-        h(DS.MotifLoader, { shape: 'twin', hues: ['green', 'blue', 'pink'], size: 64, label: 'Carregando unidades' }))
+        h(DS.MotifLoader, { shape: 'cube', hue: 'blue', size: 56, label: 'Carregando programas' }),
+        h(DS.MotifLoader, { shape: 'cube', hues: ['green', 'blue', 'pink'], size: 64, label: 'Carregando unidades' }))
       ) },
 
     MotifPattern: { block: true, render: () => {
@@ -381,9 +381,9 @@ window.SC_DEMOS = (DS) => {
         h('figcaption', { style: { fontSize: 'var(--rse-font-size-body-sm)', color: 'var(--rse-color-text-muted)' } }, caption));
       return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--rse-space-5)' } },
         cell('Parado: grade de cubos em roxo.', { shape: 'cube', hue: 'purple', width: 640, height: 440, cell: 72 }),
-        cell('Revela ao rolar: os triângulos aparecem em onda.', { shape: 'triangle', hue: 'blue', layout: 'brick', animate: 'reveal', width: 640, height: 440, cell: 84 }),
-        cell('Ambiente: respira devagar. O botão pausa.', { shape: 'twin', hue: 'green', layout: 'isometric', animate: 'ambient', width: 640, height: 440, cell: 96 }),
-        cell('Espectro: seis cores, só como arte.', { shape: ['cube', 'stair', 'loop'], hues: ['green', 'blue', 'pink', 'purple', 'orange', 'yellow'], sequence: 'diagonal', width: 640, height: 440, cell: 72 }));
+        cell('Revela ao rolar: os cubos aparecem em onda.', { shape: 'cube', hue: 'blue', layout: 'brick', animate: 'reveal', width: 640, height: 440, cell: 84 }),
+        cell('Ambiente: respira devagar. O botão pausa.', { shape: 'cube', hue: 'green', layout: 'isometric', animate: 'ambient', width: 640, height: 440, cell: 96 }),
+        cell('Espectro: seis cores, só como arte.', { shape: 'cube', hues: ['green', 'blue', 'pink', 'purple', 'orange', 'yellow'], sequence: 'diagonal', width: 640, height: 440, cell: 72 }));
     } },
 
     Spinner: { render: () =>

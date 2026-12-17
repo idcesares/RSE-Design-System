@@ -95,7 +95,7 @@ try {
   // ─── MotifLoader ──────────────────────────────────────────────────────────
   // Real component from dist/rse.js. Animations are paused and set to 0, 40% and 80% of a cycle.
   await page.goto(`${origin}/scripts/fixtures/motif-loader.html`);
-  const shapes = ['cube', 'triangle', 'twin'];
+  const shapes = ['cube'];
   await page.evaluate((shapes) => {
     const list = [...shapes.map((shape) => ({ shape })), { shape: 'cube', hues: ['green', 'blue'] }];
     window.mount('full', list);
