@@ -62,21 +62,55 @@
     "cards": {
       "type": "array",
       "minItems": 1,
-      "description": "For kind='flashcards': study cards with front prompt and back explanation.",
+      "description": "For kind='flashcards': rich study cards with front prompt, visual cue, back explanation, practical example and memory cue.",
       "items": {
         "type": "object",
         "required": ["front", "back"],
         "properties": {
           "front": { "type": "string" },
           "back": { "type": "string" },
-          "tag": { "type": "string" }
+          "tag": { "type": "string" },
+          "difficulty": { "type": "string", "enum": ["Básico", "Intermediário", "Avançado"] },
+          "example": { "type": "string" },
+          "memoryCue": { "type": "string" },
+          "visual": { "type": "string", "enum": ["bridge", "parts", "scale", "cycle"] }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "For kind='quiz': multi-question formative sequence.",
+      "items": {
+        "type": "object",
+        "required": ["question", "options"],
+        "properties": {
+          "skill": { "type": "string" },
+          "question": { "type": "string" },
+          "hint": { "type": "string" },
+          "keyConcept": { "type": "string" },
+          "visual": { "type": "string", "enum": ["condensation", "states", "cycle"] },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["label", "correct", "feedback"],
+              "properties": {
+                "label": { "type": "string" },
+                "correct": { "type": "boolean" },
+                "feedback": { "type": "string" }
+              }
+            }
+          }
         }
       }
     },
     "steps": {
       "type": "array",
       "minItems": 2,
-      "description": "For kind='timeline': ordered learning path stages.",
+      "description": "For kind='timeline': ordered learning path stages with duration and deliverable checklist.",
       "items": {
         "type": "object",
         "required": ["title", "summary"],
@@ -84,6 +118,8 @@
           "title": { "type": "string" },
           "summary": { "type": "string" },
           "objective": { "type": "string" },
+          "duration": { "type": "string" },
+          "checklist": { "type": "array", "items": { "type": "string" } },
           "status": { "type": "string", "enum": ["done", "current", "next"] }
         }
       }
@@ -95,14 +131,15 @@
     "nodes": {
       "type": "array",
       "minItems": 2,
-      "description": "For kind='concept-map': related concepts connected to the center.",
+      "description": "For kind='concept-map': related concepts connected to the center with practical examples.",
       "items": {
         "type": "object",
         "required": ["label", "relation", "detail"],
         "properties": {
           "label": { "type": "string" },
           "relation": { "type": "string" },
-          "detail": { "type": "string" }
+          "detail": { "type": "string" },
+          "example": { "type": "string" }
         }
       }
     },
