@@ -9,7 +9,7 @@ attributes, className and refs remain supported.
 <Spinner size={24} />
 ```
 
-Inline loading uses generated three-bar triangle geometry, not an animated signature construction.
+Inline loading uses generated cube geometry, not an animated signature construction.
 It assembles and fades; reduced motion removes travel and doubles the fade cycle. Use inverse tone
 on primary/ink surfaces and primary tone on page/card surfaces. Name the operation through
 `aria-label` when using the compatibility wrapper.

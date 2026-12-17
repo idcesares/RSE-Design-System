@@ -194,7 +194,7 @@ The motif engine: builds impossible isometric shapes from lattice bars and cubes
 
 ### MotifPattern
 
-A field of impossible shapes that fills its container (display:block, width and height 100%: the host sets the size). `animate` is 'none' (static, default), 'reveal' (cells fade in by --d stagger when the pattern scrolls into view; needs motion.js, never hidden without it) or 'ambient' (a slow breathing loop with a mandatory pause button). Text never sits on the cells: put it on a solid panel. An unknown shape or hue renders nothing. Follows the motion setting: reveal is opacity only and ambient is static when reduced.
+A field of impossible cubes that fills its container (display:block, width and height 100%: the host sets the size). `animate` is 'none' (static, default), 'reveal' (cells fade in by --d stagger when the pattern scrolls into view; needs motion.js, never hidden without it) or 'ambient' (a slow breathing loop with a mandatory pause button). Text never sits on the cells: put it on a solid panel. An unknown shape or hue renders nothing. Follows the motion setting: reveal is opacity only and ambient is static when reduced.
 
 | prop | type | required | notes |
 | --- | --- | --- | --- |
@@ -473,7 +473,7 @@ Primary branded loading feedback for buttons, inline waits and whole sections. G
 
 | prop | type | required | notes |
 | --- | --- | --- | --- |
-| `shape` | `MotifShapeName` | — | Shape to assemble. Defaults to cube for sections, triangle for inline. Invalid names render nothing |
+| `shape` | `MotifShapeName` | — | Shape to assemble. Defaults to 'cube' for both sections and inline. Invalid names render nothing |
 | `hue` | `MotifHue` | — | Palette family (default 'purple'). An unknown name renders nothing |
 | `hues` | `MotifHue[]` | — | 2 to 4 families to step through, one per cycle. Any other length uses `hue` |
 | `variant` | `'section' \| 'inline'` | — | Section feedback (48 px, palette facets) or compact inline feedback (24 px, monochrome) |

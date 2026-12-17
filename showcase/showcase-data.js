@@ -966,7 +966,7 @@ window.SHOWCASE_DATA = {
           "name": "shape",
           "type": "MotifShapeName",
           "required": false,
-          "notes": "Shape to assemble. Defaults to cube for sections, triangle for inline. Invalid names render nothing"
+          "notes": "Shape to assemble. Defaults to 'cube' for both sections and inline. Invalid names render nothing"
         },
         {
           "name": "hue",
@@ -1011,7 +1011,7 @@ window.SHOWCASE_DATA = {
       "group": "brand",
       "groupLabel": "Marca",
       "sourcePath": "components/brand/MotifPattern.js",
-      "summary": "A field of impossible shapes that fills its container (display:block, width and height 100%: the host sets the size). `animate` is 'none' (static, default), 'reveal' (cells fade in by --d stagger when the pattern scrolls into view; needs motion.js, never hidden without it) or 'ambient' (a slow breathing loop with a mandatory pause button). Text never sits on the cells: put it on a solid panel. An unknown shape or hue renders nothing. Follows the motion setting: reveal is opacity only and ambient is static when reduced.",
+      "summary": "A field of impossible cubes that fills its container (display:block, width and height 100%: the host sets the size). `animate` is 'none' (static, default), 'reveal' (cells fade in by --d stagger when the pattern scrolls into view; needs motion.js, never hidden without it) or 'ambient' (a slow breathing loop with a mandatory pause button). Text never sits on the cells: put it on a solid panel. An unknown shape or hue renders nothing. Follows the motion setting: reveal is opacity only and ambient is static when reduced.",
       "props": [
         {
           "name": "width",
@@ -3764,12 +3764,7 @@ window.SHOWCASE_DATA = {
         ]
       },
       "generatedShapes": [
-        "cube",
-        "triangle",
-        "stair",
-        "loop",
-        "tower",
-        "twin"
+        "cube"
       ],
       "loader": "MotifLoader: primary loading feedback with inline and section modes; Spinner is a compatibility wrapper for inline mode. Generated, transient, exempt from the one-focal rule.",
       "pattern": "MotifPattern and assets/patterns/generated/: a flat colour field, not a construction. A pattern itself has no gradients, glows or noise (it may sit on a gradient). A multi-hue pattern is allowed only as the artwork itself (hero field or standalone spectrum piece); page text and bands stay in one hue. Text never sits directly on pattern cells; use a solid panel.",

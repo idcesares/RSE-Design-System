@@ -549,7 +549,7 @@
 
    Timing (one cycle = --rse-duration-loop, doubled under reduced motion). Piece i of n starts at
    (i / n) x 20% of the cycle, so the last piece starts before 20% for every shape, whatever its
-   piece count (a fixed step per index would overrun the window for the 24-piece twin). Each piece
+   piece count (so the stagger always fits the 20% window regardless of piece count). Each piece
    then builds in 10% of the cycle, so the last one finishes by 30%. All pieces hold until 75%,
    release over 75-96% (the way they came) and stay hidden until the cycle ends. The animation
    fills `backwards`, so a delayed piece is hidden (the 0% keyframe) before its start, and nothing

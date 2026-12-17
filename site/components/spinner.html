@@ -42,7 +42,7 @@
 <p>Compatibility adapter for <code>MotifLoader variant=&quot;inline&quot;</code>. New work should use MotifLoader directly; there is one loading implementation and no separate rotating ring. Existing <code>size</code>, <code>tone</code>, native attributes, className and refs remain supported.</p>
 <pre class="site-code" tabindex="0" aria-label="Spinner jsx example"><code data-lang="jsx">&lt;MotifLoader variant=&quot;inline&quot; size={20} tone=&quot;inverse&quot; label=&quot;Enviando dados&quot; /&gt;
 &lt;Spinner size={24} /&gt;</code></pre>
-<p>Inline loading uses generated three-bar triangle geometry, not an animated signature construction. It assembles and fades; reduced motion removes travel and doubles the fade cycle. Use inverse tone on primary/ink surfaces and primary tone on page/card surfaces. Name the operation through <code>aria-label</code> when using the compatibility wrapper.</p>
+<p>Inline loading uses generated cube geometry, not an animated signature construction. It assembles and fades; reduced motion removes travel and doubles the fade cycle. Use inverse tone on primary/ink surfaces and primary tone on page/card surfaces. Name the operation through <code>aria-label</code> when using the compatibility wrapper.</p>
 <h4>Plain HTML contract</h4>
 <p>Use the compact <code>.rse-motif-loader.rse-motif-loader--inline.rse-motion-managed</code> markup documented in <code>MotifLoader.prompt.md</code>. <code>.rse-spinner</code> is retained as a compatibility class, not a second visual contract. Link the system styles so MotifLoader.css is available.</p></div>
     <h2 id="props">Props</h2>

@@ -2216,12 +2216,7 @@
         ]
       },
       "generatedShapes": [
-        "cube",
-        "triangle",
-        "stair",
-        "loop",
-        "tower",
-        "twin"
+        "cube"
       ],
       "loader": "MotifLoader: primary loading feedback with inline and section modes; Spinner is a compatibility wrapper for inline mode. Generated, transient, exempt from the one-focal rule.",
       "pattern": "MotifPattern and assets/patterns/generated/: a flat colour field, not a construction. A pattern itself has no gradients, glows or noise (it may sit on a gradient). A multi-hue pattern is allowed only as the artwork itself (hero field or standalone spectrum piece); page text and bands stay in one hue. Text never sits directly on pattern cells; use a solid panel.",
