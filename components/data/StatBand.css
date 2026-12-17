@@ -1,7 +1,5 @@
 /* StatBand — .rse-stat-band. A full-bleed band of Stat figures (decision D3), same tone set as
-   CtaBand. Stat colours itself with inline styles, so the band re-colours the text inside its
-   items (with !important, the only way past an inline style) to the colour the tone sanctions:
-   whatever `accent` the caller passes, the figures stay readable on the band. */
+   CtaBand. Sets --rse-stat-* on each item so figures always stay readable on the band tone. */
 .rse-stat-band{
   box-sizing:border-box;width:100%;padding:var(--rse-section-y-sm) var(--rse-container-padding);
   background:var(--rse-stat-band-bg);color:var(--rse-stat-band-fg);font-family:var(--rse-font-family);
@@ -12,11 +10,11 @@
   letter-spacing:var(--rse-letter-spacing-eyebrow);text-transform:uppercase;color:var(--rse-stat-band-fg);
 }
 .rse-stat-band__list{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:start;
   gap:var(--rse-space-7);margin:0;padding:0;list-style:none;
 }
 .rse-stat-band__item{margin:0;padding:0;min-width:0}
-.rse-stat-band__item span,.rse-stat-band__item p{color:var(--rse-stat-band-fg) !important}
+.rse-stat-band__item .rse-stat{--rse-stat-accent:var(--rse-stat-band-fg);--rse-stat-label:var(--rse-stat-band-fg);--rse-stat-description:var(--rse-stat-band-fg)}
 .rse-stat-band__note{margin:0;font-size:var(--rse-font-size-caption);line-height:var(--rse-line-height-body);color:var(--rse-stat-band-fg)}
 .rse-stat-band{--rse-stat-band-bg:var(--rse-color-primary);--rse-stat-band-fg:var(--rse-color-text-on-primary);--rse-stat-band-fg-muted:var(--rse-color-text-on-primary)}
 .rse-stat-band--primary{--rse-stat-band-bg:var(--rse-color-primary);--rse-stat-band-fg:var(--rse-color-text-on-primary);--rse-stat-band-fg-muted:var(--rse-color-text-on-primary)}

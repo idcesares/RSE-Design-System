@@ -7,14 +7,20 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
   logoDarkSrc?: string;
   /** Alt text for the logo */
   logoAlt?: string;
-  /** Text links; they wrap onto their own row on narrow screens */
+  /** Optional home URL wrapping the logo */
+  logoHref?: string;
+  /** Text links; collapse into a mobile toggle menu below 834px */
   links?: NavbarLink[];
-  /** The link whose href matches gets aria-current="page" and the primary colour */
+  /** The link whose href matches gets aria-current="page" and an active indicator */
   activeHref?: string;
   /** Call-to-action label; omit for no button */
   ctaLabel?: string;
   ctaHref?: string;
   onCtaClick?: () => void;
+  /** Accessible label for opening the mobile menu (default 'Abrir menu') */
+  menuLabel?: string;
+  /** Accessible label for closing the mobile menu (default 'Fechar menu') */
+  closeMenuLabel?: string;
 }
-/** Sticky site header: logo, text links and one call to action; wraps instead of overflowing (no drawer yet, roadmap P3.2). */
+/** Sticky site header: logo, text links, one call to action and an accessible mobile menu below 834px. */
 export const Navbar: React.ForwardRefExoticComponent<NavbarProps & React.RefAttributes<HTMLElement>>;

@@ -4,6 +4,9 @@ import { motifShapes, motifPieces } from '../brand/MotifEngine.js';
 // window or document access, so it renders on the server. Fills are the engine's ramp colours
 // (data, set per face); everything about how it looks and moves lives in the CSS contract.
 const cx = (...c) => c.filter(Boolean).join(' ');
+// Preserve 3D light/shadow rank (top, left, right) in monochrome inline mode.
+const FACE_ROLES = ['top', 'left', 'right'];
+const INLINE_OPACITY = { primary: [0.38, 0.68, 1], inverse: [1, 0.72, 0.42] };
 
 // viewBox from the pieces' own points, so the shape fills the box and travel has room to show.
 function viewBoxOf(pieces) {
@@ -34,6 +37,7 @@ export const MotifLoader = React.forwardRef(function MotifLoader({ shape, hue = 
     key: j,
     points: face.points,
     fill: inline ? 'currentColor' : face.fill,
+    fillOpacity: inline ? INLINE_OPACITY[tone === 'inverse' ? 'inverse' : 'primary'][FACE_ROLES.indexOf(face.role)] : undefined,
     // With hues, each face carries one colour per hue for its role; the CSS steps through them.
     style: set ? Object.fromEntries(byHue.map((p, k) => ['--c' + k, p[i].faces[j].fill])) : undefined
   }))));

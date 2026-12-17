@@ -8,10 +8,26 @@ import { Icon } from '../core/Icon.js';
 // RSE.motion.reveal when it exists. Nothing is imported from motion.js, and nothing touches window
 // during render, so it renders on the server.
 const cx = (...c) => c.filter(Boolean).join(' ');
+// Calm defaults [cell, gap, fill, opacity, layout] so the field sits behind content without clutter; explicit props win.
+const DENSITY = {
+  subtle: [128, 28, 0.45, 0.22, 'isometric'],
+  medium: [108, 18, 0.7, 0.45, 'isometric'],
+  full: [96, 8, 1, 1, 'grid'],
+};
 
-export const MotifPattern = React.forwardRef(function MotifPattern({ width = 1920, height = 1080, shape, cell, gap, layout, fill, seed, hue, hues, sequence, opacity, animate = 'none', className, ...rest }, ref) {
+export const MotifPattern = React.forwardRef(function MotifPattern({ width = 1920, height = 1080, shape, density = 'subtle', cell, gap, layout, fill, seed, hue, hues, sequence, opacity, animate = 'none', className, ...rest }, ref) {
   const mode = animate === 'reveal' || animate === 'ambient' ? animate : null;
-  const options = { shape, width, height, cell, gap, layout, fill, seed, hue, hues, sequence, opacity, animate: mode || undefined };
+  const [dCell, dGap, dFill, dOpacity, dLayout] = DENSITY[density] || DENSITY.subtle;
+  const options = {
+    shape, width, height,
+    cell: cell ?? dCell,
+    gap: gap ?? dGap,
+    layout: layout ?? dLayout,
+    fill: fill ?? dFill,
+    seed, hue, hues, sequence,
+    opacity: opacity ?? dOpacity,
+    animate: mode || undefined,
+  };
   const key = JSON.stringify(options);
   const svg = React.useMemo(() => renderMotifPattern(options), [key]);
   const [paused, setPaused] = React.useState(false);

@@ -1014,6 +1014,12 @@ window.SHOWCASE_DATA = {
       "summary": "A field of impossible cubes that fills its container (display:block, width and height 100%: the host sets the size). `animate` is 'none' (static, default), 'reveal' (cells fade in by --d stagger when the pattern scrolls into view; needs motion.js, never hidden without it) or 'ambient' (a slow breathing loop with a mandatory pause button). Text never sits on the cells: put it on a solid panel. An unknown shape or hue renders nothing. Follows the motion setting: reveal is opacity only and ambient is static when reduced.",
       "props": [
         {
+          "name": "density",
+          "type": "'subtle' | 'medium' | 'full'",
+          "required": false,
+          "notes": "Visual density preset ('subtle' default for calm backgrounds, 'medium' for bands, 'full' for standalone artwork). Explicit cell/gap/fill/opacity/layout props override it"
+        },
+        {
           "name": "width",
           "type": "number",
           "required": false,
@@ -1038,7 +1044,7 @@ window.SHOWCASE_DATA = {
       "group": "navigation",
       "groupLabel": "Navegação",
       "sourcePath": "components/navigation/Navbar.js",
-      "summary": "Sticky site header: logo, text links and one call to action; wraps instead of overflowing (no drawer yet, roadmap P3.2).",
+      "summary": "Sticky site header: logo, text links, one call to action and an accessible mobile menu below 834px.",
       "props": [
         {
           "name": "logoSrc",
@@ -1059,16 +1065,22 @@ window.SHOWCASE_DATA = {
           "notes": "Alt text for the logo"
         },
         {
+          "name": "logoHref",
+          "type": "string",
+          "required": false,
+          "notes": "Optional home URL wrapping the logo"
+        },
+        {
           "name": "links",
           "type": "NavbarLink[]",
           "required": false,
-          "notes": "Text links; they wrap onto their own row on narrow screens"
+          "notes": "Text links; collapse into a mobile toggle menu below 834px"
         },
         {
           "name": "activeHref",
           "type": "string",
           "required": false,
-          "notes": "The link whose href matches gets aria-current=\"page\" and the primary colour"
+          "notes": "The link whose href matches gets aria-current=\"page\" and an active indicator"
         },
         {
           "name": "ctaLabel",
@@ -1087,6 +1099,18 @@ window.SHOWCASE_DATA = {
           "type": "() => void",
           "required": false,
           "notes": ""
+        },
+        {
+          "name": "menuLabel",
+          "type": "string",
+          "required": false,
+          "notes": "Accessible label for opening the mobile menu (default 'Abrir menu')"
+        },
+        {
+          "name": "closeMenuLabel",
+          "type": "string",
+          "required": false,
+          "notes": "Accessible label for closing the mobile menu (default 'Fechar menu')"
         }
       ]
     },
@@ -1353,16 +1377,34 @@ window.SHOWCASE_DATA = {
           "notes": "Short uppercase label under the figure"
         },
         {
+          "name": "meta",
+          "type": "string",
+          "required": false,
+          "notes": "Optional short context or trend note (e.g. \"+12% no último ano\")"
+        },
+        {
           "name": "description",
           "type": "string",
           "required": false,
           "notes": "Optional supporting sentence"
         },
         {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "notes": "Optional Icon rendered above the figure"
+        },
+        {
           "name": "accent",
           "type": "'primary' | 'indigo' | 'pink' | 'orange' | 'green' | 'blue' | 'yellow' | 'inverse'",
           "required": false,
           "notes": "Figure colour — use inverse on purple bands"
+        },
+        {
+          "name": "variant",
+          "type": "'plain' | 'card'",
+          "required": false,
+          "notes": "Surface presentation: plain text block or bordered card with an accent bar"
         },
         {
           "name": "align",

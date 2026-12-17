@@ -295,10 +295,11 @@ window.SC_DEMOS = (DS) => {
           logoSrc: SC_DEMO_ASSETS + 'logos/wordmark-purple.svg',
           logoDarkSrc: SC_DEMO_ASSETS + 'logos/wordmark-white.svg',
           logoAlt: 'Rede Sesc de Educação',
-          links: [{ label: 'Programas', href: '#' }, { label: 'Unidades', href: '#' }, { label: 'Matrículas', href: '#' }],
-          activeHref: '#',
+          logoHref: '#inicio',
+          links: [{ label: 'Programas', href: '#programas' }, { label: 'Unidades', href: '#unidades' }, { label: 'Matrículas', href: '#matriculas' }],
+          activeHref: '#programas',
           ctaLabel: 'Quero me inscrever',
-          ctaHref: '#',
+          ctaHref: '#matriculas',
         })
       ) },
 
@@ -380,10 +381,10 @@ window.SC_DEMOS = (DS) => {
           h(DS.MotifPattern, props)),
         h('figcaption', { style: { fontSize: 'var(--rse-font-size-body-sm)', color: 'var(--rse-color-text-muted)' } }, caption));
       return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--rse-space-5)' } },
-        cell('Parado: grade do cubo sólido em roxo.', { shape: 'cube', hue: 'purple', width: 640, height: 440, cell: 72 }),
-        cell('Revela ao rolar: cubos atravessados em onda.', { shape: 'interlock', hue: 'blue', layout: 'brick', animate: 'reveal', width: 640, height: 440, cell: 84 }),
-        cell('Ambiente: respira devagar. O botão pausa.', { shape: 'bar', hue: 'green', layout: 'isometric', animate: 'ambient', width: 640, height: 440, cell: 96 }),
-        cell('Espectro: seis construções oficiais e seis cores, só como arte.', { shape: ['cube', 'interlock', 'bar', 'frame', 'chain', 'hollow'], hues: ['green', 'blue', 'pink', 'purple', 'orange', 'yellow'], sequence: 'diagonal', width: 640, height: 440, cell: 72 }));
+        cell('Sutil (padrão): fundo calmo para seções.', { shape: 'cube', hue: 'purple', density: 'subtle', width: 640, height: 440 }),
+        cell('Médio com revelação ao rolar.', { shape: 'interlock', hue: 'blue', density: 'medium', animate: 'reveal', width: 640, height: 440 }),
+        cell('Ambiente: respira devagar. O botão pausa.', { shape: 'bar', hue: 'green', density: 'medium', animate: 'ambient', width: 640, height: 440 }),
+        cell('Cheio (espectro): seis construções oficiais, só como arte.', { shape: ['cube', 'interlock', 'bar', 'frame', 'chain', 'hollow'], hues: ['green', 'blue', 'pink', 'purple', 'orange', 'yellow'], density: 'full', sequence: 'diagonal', width: 640, height: 440, cell: 84 }));
     } },
 
     Spinner: { render: () =>
@@ -416,10 +417,10 @@ window.SC_DEMOS = (DS) => {
       ) },
 
     Stat: { block: true, render: () =>
-      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(130px,1fr))', gap: 'var(--rse-space-5)' } },
-        h(DS.Stat, { value: '000', label: 'Unidades', accent: 'primary' }),
-        h(DS.Stat, { value: '00 anos', label: 'De tradição', accent: 'green' }),
-        h(DS.Stat, { value: '000 mil', label: 'Estudantes', accent: 'orange' })
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 'var(--rse-space-4)' } },
+        h(DS.Stat, { variant: 'card', icon: icon('school', 20), value: '000', label: 'Unidades', meta: 'Em todo o país', accent: 'primary' }),
+        h(DS.Stat, { variant: 'card', icon: icon('award', 20), value: '00 anos', label: 'De tradição', meta: 'Educação Sesc', accent: 'green' }),
+        h(DS.Stat, { variant: 'card', icon: icon('users', 20), value: '000 mil', label: 'Estudantes', meta: 'Dados de exemplo', accent: 'orange' })
       ) },
 
     StatBand: { block: true, render: () =>

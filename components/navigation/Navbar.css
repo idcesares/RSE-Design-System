@@ -1,7 +1,6 @@
-/* Navbar — .rse-navbar. Sticky translucent site header: logo, link list and one call to action.
-   Wraps instead of overflowing: when the NAVBAR is narrower than md (834px, a container query, so it
-   also holds in a narrow region) the links drop to their own row under logo + CTA.
-   A hamburger/drawer is out of scope (roadmap P3.2). Current page: aria-current="page" on __link. */
+/* Navbar — .rse-navbar. Sticky translucent site header: logo, link list, CTA and mobile toggle.
+   Below md (834px, via container query) links collapse behind .rse-navbar__toggle until .rse-navbar--open.
+   Current page: aria-current="page" on __link. */
 .rse-navbar{
   container:rse-navbar / inline-size;position:sticky;top:0;z-index:var(--rse-z-sticky);box-sizing:border-box;width:100%;
   background:var(--rse-navbar-bg);backdrop-filter:blur(8px);
@@ -12,6 +11,7 @@
   gap:var(--rse-space-2) var(--rse-space-5);max-width:var(--rse-container-xl);margin:0 auto;
   padding:var(--rse-space-3) var(--rse-container-padding);
 }
+.rse-navbar__brand{display:inline-flex;align-items:center;flex:0 0 auto;order:1;border-radius:var(--rse-radius-sm);text-decoration:none}
 .rse-navbar__logo{display:block;width:150px;max-width:100%;height:auto;flex:0 0 auto}
 .rse-navbar__links{
   display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--rse-space-5);
@@ -21,23 +21,42 @@
   display:inline-flex;align-items:center;min-height:var(--rse-hit-target-min);box-sizing:border-box;
   font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-semibold);
   text-decoration:none;color:var(--rse-navbar-link);
+  transition:color var(--rse-duration-fast) var(--rse-ease-standard);
 }
-.rse-navbar__link:hover{color:var(--rse-navbar-link-active);text-decoration:underline}
-.rse-navbar__link[aria-current="page"]{color:var(--rse-navbar-link-active)}
-.rse-navbar__link:focus-visible,.rse-navbar__cta:focus-visible{
+.rse-navbar__link:hover{color:var(--rse-navbar-link-active);text-decoration:underline;text-underline-offset:0.25em}
+.rse-navbar__link[aria-current="page"]{
+  color:var(--rse-navbar-link-active);font-weight:var(--rse-font-weight-bold);
+  box-shadow:inset 0 -0.15rem 0 currentColor;
+}
+.rse-navbar__brand:focus-visible,.rse-navbar__link:focus-visible,.rse-navbar__cta:focus-visible,.rse-navbar__toggle:focus-visible{
   outline:var(--rse-focus-ring-width) solid var(--rse-color-focus-ring);outline-offset:var(--rse-focus-ring-offset);
 }
+.rse-navbar__actions{display:inline-flex;align-items:center;gap:var(--rse-space-2);order:3;flex:0 0 auto}
 .rse-navbar__cta{
-  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;order:3;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto;
   min-height:var(--rse-hit-target-min);padding:var(--rse-space-2) var(--rse-space-5);border-radius:var(--rse-radius-pill);
   background:var(--rse-navbar-cta-bg);color:var(--rse-navbar-cta-fg);
   font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-semibold);text-decoration:none;white-space:nowrap;
 }
 .rse-navbar__cta:hover{text-decoration:underline}
+.rse-navbar__toggle{
+  display:none;align-items:center;justify-content:center;box-sizing:border-box;
+  min-width:var(--rse-hit-target-min);min-height:var(--rse-hit-target-min);padding:0;
+  border:1px solid var(--rse-navbar-border);border-radius:var(--rse-radius-sm);
+  background:transparent;color:var(--rse-navbar-link);cursor:pointer;
+}
+.rse-navbar__toggle:hover{color:var(--rse-navbar-link-active);background:var(--rse-color-surface-sunken)}
 @container rse-navbar (max-width:833px){
-  .rse-navbar__logo{order:1}
-  .rse-navbar__cta{order:2}
-  .rse-navbar__links{order:3;flex:1 1 100%;justify-content:flex-start;column-gap:var(--rse-space-4)}
+  .rse-navbar__brand{order:1}
+  .rse-navbar__actions{order:2}
+  .rse-navbar__toggle{display:inline-flex}
+  .rse-navbar__links{
+    display:none;order:3;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:0;
+    padding-top:var(--rse-space-2);margin-top:var(--rse-space-2);border-top:1px solid var(--rse-navbar-border);
+  }
+  .rse-navbar--open .rse-navbar__links{display:flex}
+  .rse-navbar__link{padding:var(--rse-space-2) 0}
+  .rse-navbar__link[aria-current="page"]{box-shadow:inset 0.2rem 0 0 currentColor;padding-left:var(--rse-space-3)}
 }
 
 /* Optional theme-specific assets inherit the nearest theme, including nested light sections. */

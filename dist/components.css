@@ -446,9 +446,10 @@
 .rse-data-table__table .rse-data-table__empty { padding: var(--rse-space-7); text-align: center; color: var(--rse-color-text-muted); font-size: var(--rse-font-size-body-md); font-weight: var(--rse-font-weight-regular); }
 
 /* components/data/Stat.css */
-/* Stat — .rse-stat--<accent>, --sm/--lg and --center. */
-.rse-stat{display:flex;flex-direction:column;gap:var(--rse-space-2);text-align:left;align-items:flex-start;font-family:var(--rse-font-family);--rse-stat-accent:var(--rse-color-primary);--rse-stat-label:var(--rse-color-text-muted);--rse-stat-description:var(--rse-color-text-body);--rse-stat-value-size:var(--rse-font-size-h1)}
+/* Stat — .rse-stat--<accent>, --sm/--lg, --card and --center. */
+.rse-stat{display:flex;flex-direction:column;gap:var(--rse-space-2);height:100%;box-sizing:border-box;text-align:left;align-items:flex-start;font-family:var(--rse-font-family);--rse-stat-accent:var(--rse-color-primary);--rse-stat-label:var(--rse-color-text-muted);--rse-stat-description:var(--rse-color-text-body);--rse-stat-value-size:var(--rse-font-size-h1)}
 .rse-stat--center{text-align:center;align-items:center}
+.rse-stat--card{background:var(--rse-card-bg);border:1px solid var(--rse-card-border);border-top:0.25rem solid var(--rse-stat-accent);border-radius:var(--rse-card-radius);padding:var(--rse-space-5);box-shadow:var(--rse-card-shadow)}
 .rse-stat--sm{--rse-stat-value-size:var(--rse-font-size-h2)}
 .rse-stat--lg{--rse-stat-value-size:var(--rse-font-size-display-2)}
 .rse-stat--indigo{--rse-stat-accent:var(--rse-color-text-link-hover)}
@@ -458,15 +459,15 @@
 .rse-stat--blue{--rse-stat-accent:var(--rse-color-tint-blue-ink)}
 .rse-stat--yellow{--rse-stat-accent:var(--rse-color-tint-yellow-ink)}
 .rse-stat--inverse{--rse-stat-accent:var(--rse-color-text-on-primary);--rse-stat-label:var(--rse-color-text-on-primary);--rse-stat-description:var(--rse-color-text-on-primary)}
-.rse-stat__value{font-size:var(--rse-stat-value-size);font-weight:var(--rse-font-weight-black);line-height:var(--rse-line-height-tight);letter-spacing:var(--rse-letter-spacing-tight);color:var(--rse-stat-accent)}
+.rse-stat__icon{display:inline-flex;align-items:center;justify-content:center;color:var(--rse-stat-accent);margin-bottom:var(--rse-space-1)}
+.rse-stat__value{font-size:var(--rse-stat-value-size);font-weight:var(--rse-font-weight-black);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:var(--rse-line-height-tight);letter-spacing:var(--rse-letter-spacing-tight);color:var(--rse-stat-accent)}
 .rse-stat__label{font-size:var(--rse-font-size-eyebrow);text-transform:uppercase;letter-spacing:var(--rse-letter-spacing-eyebrow);font-weight:var(--rse-font-weight-bold);color:var(--rse-stat-label)}
+.rse-stat__meta{font-size:var(--rse-font-size-caption);font-weight:var(--rse-font-weight-semibold);color:var(--rse-stat-accent)}
 .rse-stat__description{margin:var(--rse-space-1) 0 0;font-size:var(--rse-font-size-body-sm);line-height:var(--rse-line-height-body);color:var(--rse-stat-description);max-width:32ch}
 
 /* components/data/StatBand.css */
 /* StatBand — .rse-stat-band. A full-bleed band of Stat figures (decision D3), same tone set as
-   CtaBand. Stat colours itself with inline styles, so the band re-colours the text inside its
-   items (with !important, the only way past an inline style) to the colour the tone sanctions:
-   whatever `accent` the caller passes, the figures stay readable on the band. */
+   CtaBand. Sets --rse-stat-* on each item so figures always stay readable on the band tone. */
 .rse-stat-band{
   box-sizing:border-box;width:100%;padding:var(--rse-section-y-sm) var(--rse-container-padding);
   background:var(--rse-stat-band-bg);color:var(--rse-stat-band-fg);font-family:var(--rse-font-family);
@@ -477,11 +478,11 @@
   letter-spacing:var(--rse-letter-spacing-eyebrow);text-transform:uppercase;color:var(--rse-stat-band-fg);
 }
 .rse-stat-band__list{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:start;
   gap:var(--rse-space-7);margin:0;padding:0;list-style:none;
 }
 .rse-stat-band__item{margin:0;padding:0;min-width:0}
-.rse-stat-band__item span,.rse-stat-band__item p{color:var(--rse-stat-band-fg) !important}
+.rse-stat-band__item .rse-stat{--rse-stat-accent:var(--rse-stat-band-fg);--rse-stat-label:var(--rse-stat-band-fg);--rse-stat-description:var(--rse-stat-band-fg)}
 .rse-stat-band__note{margin:0;font-size:var(--rse-font-size-caption);line-height:var(--rse-line-height-body);color:var(--rse-stat-band-fg)}
 .rse-stat-band{--rse-stat-band-bg:var(--rse-color-primary);--rse-stat-band-fg:var(--rse-color-text-on-primary);--rse-stat-band-fg-muted:var(--rse-color-text-on-primary)}
 .rse-stat-band--primary{--rse-stat-band-bg:var(--rse-color-primary);--rse-stat-band-fg:var(--rse-color-text-on-primary);--rse-stat-band-fg-muted:var(--rse-color-text-on-primary)}
@@ -685,7 +686,7 @@
 .rse-progress-bar__fill{width:var(--rse-progress-bar-value,0%);height:100%;border-radius:var(--rse-radius-pill);background:var(--rse-progress-bar-color);transition:width var(--rse-duration-base) var(--rse-ease-standard)}
 
 /* components/feedback/Skeleton.css */
-/* Skeleton stays unmanaged so the base-runtime reduced-motion safety net applies. */
+/* Skeleton — .rse-motion-managed: static sunken surface under reduced motion; shimmer restored inside nested full. */
 .rse-skeleton{--rse-skeleton-width:initial;--rse-skeleton-height:initial;--rse-skeleton-radius:initial;width:var(--rse-skeleton-width,100%);height:var(--rse-skeleton-height,16px);border-radius:var(--rse-skeleton-radius,var(--rse-radius-sm))}
 .rse-skeleton:not(.rse-skeleton--text),.rse-skeleton__line{background:linear-gradient(90deg,var(--rse-color-surface-sunken) 25%,var(--rse-color-border-subtle) 37%,var(--rse-color-surface-sunken) 63%);background-size:400% 100%;animation:rse-shimmer var(--rse-duration-skeleton) var(--rse-ease-standard) infinite}
 .rse-skeleton--text{display:flex;flex-direction:column;gap:var(--rse-space-3);height:auto;border-radius:0}
@@ -694,16 +695,23 @@
 .rse-skeleton--circle{width:var(--rse-skeleton-width,48px);height:var(--rse-skeleton-height,var(--rse-skeleton-width,48px));border-radius:var(--rse-skeleton-radius,var(--rse-radius-pill))}
 .rse-skeleton--rect{border-radius:var(--rse-skeleton-radius,var(--rse-radius-sm))}
 .rse-skeleton--card{height:var(--rse-skeleton-height,180px);border-radius:var(--rse-skeleton-radius,var(--rse-radius-lg))}
+[data-rse-motion="reduced"] .rse-skeleton:not(.rse-skeleton--text),[data-rse-motion="reduced"] .rse-skeleton__line{animation:none;background:var(--rse-color-surface-sunken)}
+[data-rse-motion="reduced"] [data-rse-motion="full"] .rse-skeleton:not(.rse-skeleton--text),[data-rse-motion="reduced"] [data-rse-motion="full"] .rse-skeleton__line{background:linear-gradient(90deg,var(--rse-color-surface-sunken) 25%,var(--rse-color-border-subtle) 37%,var(--rse-color-surface-sunken) 63%);background-size:400% 100%;animation:rse-shimmer var(--rse-duration-skeleton) var(--rse-ease-standard) infinite}
+@media(prefers-reduced-motion:reduce){
+  :root:not([data-rse-motion]) .rse-skeleton:not(.rse-skeleton--text),:root:not([data-rse-motion]) .rse-skeleton__line{animation:none;background:var(--rse-color-surface-sunken)}
+  :root:not([data-rse-motion]) [data-rse-motion="full"] .rse-skeleton:not(.rse-skeleton--text),:root:not([data-rse-motion]) [data-rse-motion="full"] .rse-skeleton__line{background:linear-gradient(90deg,var(--rse-color-surface-sunken) 25%,var(--rse-color-border-subtle) 37%,var(--rse-color-surface-sunken) 63%);background-size:400% 100%;animation:rse-shimmer var(--rse-duration-skeleton) var(--rse-ease-standard) infinite}
+}
 
 /* components/feedback/Spinner.css */
 /* Compatibility class; loading appearance and motion live in MotifLoader.css. */
 .rse-spinner{vertical-align:middle}
 
 /* components/feedback/Toast.css */
-.rse-toast{display:flex;align-items:flex-start;gap:var(--rse-space-3);padding:var(--rse-space-4);max-width:360px;box-sizing:border-box;background:var(--rse-color-surface-card);border-radius:var(--rse-radius-md);box-shadow:var(--rse-shadow-lg);border-left:4px solid var(--rse-color-info);font-family:var(--rse-font-family)}
-.rse-toast--success{border-color:var(--rse-color-success)}
-.rse-toast--warning{border-color:var(--rse-color-warning)}
-.rse-toast--danger{border-color:var(--rse-color-danger)}
+.rse-toast{--rse-toast-accent:var(--rse-color-info);display:flex;align-items:flex-start;gap:var(--rse-space-3);padding:var(--rse-space-4);max-width:360px;box-sizing:border-box;background:var(--rse-color-surface-card);border-radius:var(--rse-radius-md);box-shadow:var(--rse-shadow-lg);border-left:4px solid var(--rse-toast-accent);font-family:var(--rse-font-family)}
+.rse-toast--success{--rse-toast-accent:var(--rse-color-success)}
+.rse-toast--warning{--rse-toast-accent:var(--rse-color-warning)}
+.rse-toast--danger{--rse-toast-accent:var(--rse-color-danger)}
+.rse-toast__icon{flex:0 0 auto;display:inline-flex;align-items:center;color:var(--rse-toast-accent);margin-top:0.125rem}
 .rse-toast__content{flex:1;min-width:0;overflow-wrap:anywhere}
 .rse-toast__title{font-weight:var(--rse-font-weight-semibold);font-size:var(--rse-font-size-body-sm);color:var(--rse-color-text-heading);margin-bottom:var(--rse-space-1)}
 .rse-toast__message{font-size:var(--rse-font-size-body-sm);color:var(--rse-color-text-muted)}
@@ -939,10 +947,9 @@ button.rse-stepper__marker { min-width: var(--rse-hit-target-min); min-height: v
 .rse-menu__meta{font-size:var(--rse-font-size-caption);color:var(--rse-color-text-muted)}
 
 /* components/navigation/Navbar.css */
-/* Navbar — .rse-navbar. Sticky translucent site header: logo, link list and one call to action.
-   Wraps instead of overflowing: when the NAVBAR is narrower than md (834px, a container query, so it
-   also holds in a narrow region) the links drop to their own row under logo + CTA.
-   A hamburger/drawer is out of scope (roadmap P3.2). Current page: aria-current="page" on __link. */
+/* Navbar — .rse-navbar. Sticky translucent site header: logo, link list, CTA and mobile toggle.
+   Below md (834px, via container query) links collapse behind .rse-navbar__toggle until .rse-navbar--open.
+   Current page: aria-current="page" on __link. */
 .rse-navbar{
   container:rse-navbar / inline-size;position:sticky;top:0;z-index:var(--rse-z-sticky);box-sizing:border-box;width:100%;
   background:var(--rse-navbar-bg);backdrop-filter:blur(8px);
@@ -953,6 +960,7 @@ button.rse-stepper__marker { min-width: var(--rse-hit-target-min); min-height: v
   gap:var(--rse-space-2) var(--rse-space-5);max-width:var(--rse-container-xl);margin:0 auto;
   padding:var(--rse-space-3) var(--rse-container-padding);
 }
+.rse-navbar__brand{display:inline-flex;align-items:center;flex:0 0 auto;order:1;border-radius:var(--rse-radius-sm);text-decoration:none}
 .rse-navbar__logo{display:block;width:150px;max-width:100%;height:auto;flex:0 0 auto}
 .rse-navbar__links{
   display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--rse-space-5);
@@ -962,23 +970,42 @@ button.rse-stepper__marker { min-width: var(--rse-hit-target-min); min-height: v
   display:inline-flex;align-items:center;min-height:var(--rse-hit-target-min);box-sizing:border-box;
   font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-semibold);
   text-decoration:none;color:var(--rse-navbar-link);
+  transition:color var(--rse-duration-fast) var(--rse-ease-standard);
 }
-.rse-navbar__link:hover{color:var(--rse-navbar-link-active);text-decoration:underline}
-.rse-navbar__link[aria-current="page"]{color:var(--rse-navbar-link-active)}
-.rse-navbar__link:focus-visible,.rse-navbar__cta:focus-visible{
+.rse-navbar__link:hover{color:var(--rse-navbar-link-active);text-decoration:underline;text-underline-offset:0.25em}
+.rse-navbar__link[aria-current="page"]{
+  color:var(--rse-navbar-link-active);font-weight:var(--rse-font-weight-bold);
+  box-shadow:inset 0 -0.15rem 0 currentColor;
+}
+.rse-navbar__brand:focus-visible,.rse-navbar__link:focus-visible,.rse-navbar__cta:focus-visible,.rse-navbar__toggle:focus-visible{
   outline:var(--rse-focus-ring-width) solid var(--rse-color-focus-ring);outline-offset:var(--rse-focus-ring-offset);
 }
+.rse-navbar__actions{display:inline-flex;align-items:center;gap:var(--rse-space-2);order:3;flex:0 0 auto}
 .rse-navbar__cta{
-  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;order:3;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto;
   min-height:var(--rse-hit-target-min);padding:var(--rse-space-2) var(--rse-space-5);border-radius:var(--rse-radius-pill);
   background:var(--rse-navbar-cta-bg);color:var(--rse-navbar-cta-fg);
   font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-semibold);text-decoration:none;white-space:nowrap;
 }
 .rse-navbar__cta:hover{text-decoration:underline}
+.rse-navbar__toggle{
+  display:none;align-items:center;justify-content:center;box-sizing:border-box;
+  min-width:var(--rse-hit-target-min);min-height:var(--rse-hit-target-min);padding:0;
+  border:1px solid var(--rse-navbar-border);border-radius:var(--rse-radius-sm);
+  background:transparent;color:var(--rse-navbar-link);cursor:pointer;
+}
+.rse-navbar__toggle:hover{color:var(--rse-navbar-link-active);background:var(--rse-color-surface-sunken)}
 @container rse-navbar (max-width:833px){
-  .rse-navbar__logo{order:1}
-  .rse-navbar__cta{order:2}
-  .rse-navbar__links{order:3;flex:1 1 100%;justify-content:flex-start;column-gap:var(--rse-space-4)}
+  .rse-navbar__brand{order:1}
+  .rse-navbar__actions{order:2}
+  .rse-navbar__toggle{display:inline-flex}
+  .rse-navbar__links{
+    display:none;order:3;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:0;
+    padding-top:var(--rse-space-2);margin-top:var(--rse-space-2);border-top:1px solid var(--rse-navbar-border);
+  }
+  .rse-navbar--open .rse-navbar__links{display:flex}
+  .rse-navbar__link{padding:var(--rse-space-2) 0}
+  .rse-navbar__link[aria-current="page"]{box-shadow:inset 0.2rem 0 0 currentColor;padding-left:var(--rse-space-3)}
 }
 
 /* Optional theme-specific assets inherit the nearest theme, including nested light sections. */

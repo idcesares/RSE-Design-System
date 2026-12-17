@@ -23,11 +23,11 @@ export const ok = (
     <Card title="Ensino médio">Conteúdo</Card>
     <DataTable columns={[{ key: 'turma', label: 'Turma' }]} rows={[{ turma: '1º ano' }]} />
     <Icon name={icon} />
-    <Stat value="00" label="Unidades · exemplo" />
+    <Stat value="00" label="Unidades · exemplo" variant="card" meta="Em todo o país" icon={<Icon name={icon} />} />
     <Modal open onClose={() => {}} title="Confirmar">Texto</Modal>
     <Tabs tabs={[{ id: 'a', label: 'Visão geral' }]} />
     <MotifLoader shape="cube" hue="purple" />
-    <MotifPattern shape="cube" hue="green" />
+    <MotifPattern shape="cube" hue="green" density="subtle" />
     <MotifPattern shape={['cube', 'interlock', 'bar', 'frame', 'chain', 'hollow']} hue="blue" />
   </>
 );

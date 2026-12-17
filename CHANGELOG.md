@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Component refinements:**
+  - `MotifLoader` inline (`< 32 px`) now shades its `top` / `left` / `right` faces via `fillOpacity`
+    on `currentColor`, preserving 3D depth in both `primary` and `inverse` tones instead of rendering
+    a flat silhouette.
+  - `MotifPattern` adds a `density` preset (`subtle` default, `medium`, `full`) so background fields
+    start calm and unobtrusive without manual tuning; explicit `cell`/`gap`/`fill`/`opacity`/`layout`
+    props still override it.
+  - `Navbar` adds `logoHref`, an accessible collapsible mobile menu below 834 px (toggle button with
+    `Icon`, `aria-expanded`, `Escape` dismissal and focus return) and a clearer active-link indicator.
+  - `Stat` adds `tabular-nums`, single-line figures, `variant="plain" | "card"`, `icon` and `meta`;
+    `StatBand` drops its legacy `!important` override in favour of `--rse-stat-*` tokens.
+  - `Toast` now renders a matching tone icon (`info`, `success`, `warning`, `danger`).
+  - `Skeleton` is now `.rse-motion-managed` with explicit reduced-motion rules (closes known gap #11).
+  - `Tooltip` only binds its `Escape` keydown listener while active.
+
 - **Official-motif patterns & cube-only loader (breaking):** Removed invented shapes (`triangle`,
   `stair`, `loop`, `tower`, `twin`) from `MotifEngine`, `MotifLoader`, `MotifPattern`, baked presets
   (`assets/patterns/generated/`), showcase and docs. `MotifPattern` and all seven baked presets now

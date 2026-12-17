@@ -44,9 +44,9 @@ repeating any of these to a user.
     every animation are derived from the published palette and the supplied constructions' logic.
     Sesc's brand team has not reviewed them. Say so when it matters. Their hues are derived too,
     and the loader's contrast is measured on the base shade of each hue only.
-11. **Skeleton remains unmanaged in reduced motion.** It uses the runtime safety net. Spinner
-    now delegates to the managed inline MotifLoader, which removes travel and keeps a slower
-    opacity-only loading signal.
+11. **Reduced-motion coverage:** `Skeleton` and `MotifLoader` (and `Spinner` via it) are both
+    `.rse-motion-managed`, implementing explicit reduced-motion behaviour (`Skeleton` switches to a
+    static sunken surface; `MotifLoader` removes travel and keeps a slower opacity-only build).
 
 The six default BrandMotif colours are derived palette assignments, including normalized ramps
 for green, blue and pink. The source files remain untouched; use `hue="original"` for supplied

@@ -433,10 +433,13 @@ test('small sizes select compact generated geometry without warning', () => {
     assert.equal(calls.length, 0);
     assert.match(a.props.className, /rse-motif-loader--inline/);
     assert.equal(loaderPieces(a).length, engine.motifPieces(engine.motifShapes.cube, 'purple').length);
-    assert.ok(loaderPolys(a).every(p => p.props.fill === 'currentColor'));
+    const polysA = loaderPolys(a);
+    assert.ok(polysA.every(p => p.props.fill === 'currentColor'));
+    assert.deepEqual([...new Set(polysA.map(p => p.props.fillOpacity))].sort(), [0.38, 0.68, 1]);
     const inline = engine.MotifLoader({ variant: 'inline', tone: 'inverse' });
     assert.equal(find(inline, n => n.type === 'svg')[0].props.width, 24);
     assert.match(inline.props.className, /rse-motif-loader--inverse/);
+    assert.deepEqual([...new Set(loaderPolys(inline).map(p => p.props.fillOpacity))].sort(), [0.42, 0.72, 1]);
     engine.MotifLoader({ size: 48 });
     assert.equal(calls.length, 0);
   } finally {

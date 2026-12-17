@@ -8,7 +8,7 @@ export const Skeleton = React.forwardRef(function Skeleton({ variant = 'text', w
     ...(radius && variant !== 'text' ? { '--rse-skeleton-radius': radius } : {}),
     ...style
   };
-  const props = { ref, 'aria-hidden': 'true', className: cx('rse-skeleton', 'rse-skeleton--' + variant, className), style: geometry, ...rest };
+  const props = { ref, 'aria-hidden': 'true', className: cx('rse-skeleton', 'rse-motion-managed', 'rse-skeleton--' + variant, className), style: geometry, ...rest };
   if (variant === 'text') {
     return React.createElement('div', props, Array.from({ length: lines }).map((_, i) =>
       React.createElement('div', { key: i, className: 'rse-skeleton__line' })

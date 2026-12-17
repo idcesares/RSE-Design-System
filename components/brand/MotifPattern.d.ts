@@ -2,6 +2,8 @@ import React from 'react';
 import type { MotifPatternOptions } from './MotifEngine';
 
 export interface MotifPatternProps extends Omit<MotifPatternOptions, 'width' | 'height'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** Visual density preset ('subtle' default for calm backgrounds, 'medium' for bands, 'full' for standalone artwork). Explicit cell/gap/fill/opacity/layout props override it */
+  density?: 'subtle' | 'medium' | 'full';
   /** Width of the drawing box, px (default 1920). Only the proportion matters: the art is scaled to fill the host */
   width?: number;
   /** Height of the drawing box, px (default 1080) */

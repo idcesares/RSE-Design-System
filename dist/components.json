@@ -109,6 +109,17 @@
       "extends": "Omit<MotifPatternOptions, 'width' | 'height'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>",
       "props": [
         {
+          "name": "density",
+          "type": "'subtle' | 'medium' | 'full'",
+          "required": false,
+          "values": [
+            "subtle",
+            "medium",
+            "full"
+          ],
+          "doc": "Visual density preset ('subtle' default for calm backgrounds, 'medium' for bands, 'full' for standalone artwork). Explicit cell/gap/fill/opacity/layout props override it"
+        },
+        {
           "name": "width",
           "type": "number",
           "required": false,
@@ -1584,10 +1595,22 @@
           "doc": "Short uppercase label under the figure"
         },
         {
+          "name": "meta",
+          "type": "string",
+          "required": false,
+          "doc": "Optional short context or trend note (e.g. \"+12% no último ano\")"
+        },
+        {
           "name": "description",
           "type": "string",
           "required": false,
           "doc": "Optional supporting sentence"
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "doc": "Optional Icon rendered above the figure"
         },
         {
           "name": "accent",
@@ -1604,6 +1627,16 @@
             "inverse"
           ],
           "doc": "Figure colour — use inverse on purple bands"
+        },
+        {
+          "name": "variant",
+          "type": "'plain' | 'card'",
+          "required": false,
+          "values": [
+            "plain",
+            "card"
+          ],
+          "doc": "Surface presentation: plain text block or bordered card with an accent bar"
         },
         {
           "name": "align",
@@ -1631,13 +1664,19 @@
         ],
         "elements": [
           "rse-stat__description",
+          "rse-stat__icon",
           "rse-stat__label",
+          "rse-stat__meta",
           "rse-stat__value"
         ],
         "modifiers": [
           {
             "class": "rse-stat--blue",
             "prop": "accent"
+          },
+          {
+            "class": "rse-stat--card",
+            "prop": "variant"
           },
           {
             "class": "rse-stat--center"
@@ -1677,7 +1716,44 @@
         ],
         "hooks": []
       },
-      "tokens": []
+      "tokens": [
+        {
+          "name": "--rse-card-bg",
+          "ref": "{rse.color.surface-card}",
+          "values": {
+            "light": "#ffffff",
+            "dark": "#24232f",
+            "contrast": "#ffffff"
+          }
+        },
+        {
+          "name": "--rse-card-border",
+          "ref": "{rse.color.border-subtle}",
+          "values": {
+            "light": "#e4e2d9",
+            "dark": "#34323f",
+            "contrast": "#5b5866"
+          }
+        },
+        {
+          "name": "--rse-card-radius",
+          "ref": "{rse.radius.lg}",
+          "values": {
+            "light": "24px",
+            "dark": "24px",
+            "contrast": "24px"
+          }
+        },
+        {
+          "name": "--rse-card-shadow",
+          "ref": "{rse.shadow.sm}",
+          "values": {
+            "light": "0 1px 2px rgba(43,42,61,0.08)",
+            "dark": "0 1px 2px rgba(0,0,0,0.45)",
+            "contrast": "none"
+          }
+        }
+      ]
     },
     {
       "name": "StatBand",
@@ -2148,6 +2224,7 @@
       ],
       "classes": {
         "blocks": [
+          "rse-motion-managed",
           "rse-skeleton"
         ],
         "elements": [
@@ -2264,6 +2341,7 @@
         "elements": [
           "rse-toast__close",
           "rse-toast__content",
+          "rse-toast__icon",
           "rse-toast__message",
           "rse-toast__title"
         ],
@@ -3575,14 +3653,14 @@
       "name": "Navbar",
       "group": "navigation",
       "kind": "component",
-      "summary": "Sticky site header: logo, text links and one call to action; wraps instead of overflowing (no drawer yet, roadmap P3.2).",
+      "summary": "Sticky site header: logo, text links, one call to action and an accessible mobile menu below 834px.",
       "files": {
         "source": "components/navigation/Navbar.js",
         "types": "components/navigation/Navbar.d.ts",
         "usage": "components/navigation/Navbar.prompt.md",
         "css": "components/navigation/Navbar.css"
       },
-      "client": false,
+      "client": true,
       "extends": "React.HTMLAttributes<HTMLElement>",
       "props": [
         {
@@ -3604,16 +3682,22 @@
           "doc": "Alt text for the logo"
         },
         {
+          "name": "logoHref",
+          "type": "string",
+          "required": false,
+          "doc": "Optional home URL wrapping the logo"
+        },
+        {
           "name": "links",
           "type": "NavbarLink[]",
           "required": false,
-          "doc": "Text links; they wrap onto their own row on narrow screens"
+          "doc": "Text links; collapse into a mobile toggle menu below 834px"
         },
         {
           "name": "activeHref",
           "type": "string",
           "required": false,
-          "doc": "The link whose href matches gets aria-current=\"page\" and the primary colour"
+          "doc": "The link whose href matches gets aria-current=\"page\" and an active indicator"
         },
         {
           "name": "ctaLabel",
@@ -3630,6 +3714,18 @@
           "name": "onCtaClick",
           "type": "() => void",
           "required": false
+        },
+        {
+          "name": "menuLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible label for opening the mobile menu (default 'Abrir menu')"
+        },
+        {
+          "name": "closeMenuLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible label for closing the mobile menu (default 'Fechar menu')"
         }
       ],
       "classes": {
@@ -3637,13 +3733,19 @@
           "rse-navbar"
         ],
         "elements": [
+          "rse-navbar__actions",
+          "rse-navbar__brand",
           "rse-navbar__cta",
           "rse-navbar__inner",
           "rse-navbar__link",
           "rse-navbar__links",
-          "rse-navbar__logo"
+          "rse-navbar__logo",
+          "rse-navbar__toggle"
         ],
         "modifiers": [
+          {
+            "class": "rse-navbar--open"
+          },
           {
             "class": "rse-navbar__logo--dark"
           },

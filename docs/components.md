@@ -198,6 +198,7 @@ A field of impossible cubes that fills its container (display:block, width and h
 
 | prop | type | required | notes |
 | --- | --- | --- | --- |
+| `density` | `'subtle' \| 'medium' \| 'full'` | — | Visual density preset ('subtle' default for calm backgrounds, 'medium' for bands, 'full' for standalone artwork). Explicit cell/gap/fill/opacity/layout props override it |
 | `width` | `number` | — | Width of the drawing box, px (default 1920). Only the proportion matters: the art is scaled to fill the host |
 | `height` | `number` | — | Height of the drawing box, px (default 1080) |
 | `className` | `string` | — | Extra class on the root, e.g. one that gives the host its size |
@@ -410,18 +411,21 @@ Dropdown menu for navigation and actions: regional unit pickers, Programas nav s
 
 ### Navbar
 
-Sticky site header: logo, text links and one call to action; wraps instead of overflowing (no drawer yet, roadmap P3.2).
+Sticky site header: logo, text links, one call to action and an accessible mobile menu below 834px.
 
 | prop | type | required | notes |
 | --- | --- | --- | --- |
 | `logoSrc` | `string` | — | Logo image URL |
 | `logoDarkSrc` | `string` | — | White lockup for dark surfaces. Optional; CSS follows the nearest explicit theme or auto mode |
 | `logoAlt` | `string` | — | Alt text for the logo |
-| `links` | `NavbarLink[]` | — | Text links; they wrap onto their own row on narrow screens |
-| `activeHref` | `string` | — | The link whose href matches gets aria-current="page" and the primary colour |
+| `logoHref` | `string` | — | Optional home URL wrapping the logo |
+| `links` | `NavbarLink[]` | — | Text links; collapse into a mobile toggle menu below 834px |
+| `activeHref` | `string` | — | The link whose href matches gets aria-current="page" and an active indicator |
 | `ctaLabel` | `string` | — | Call-to-action label; omit for no button |
 | `ctaHref` | `string` | — |  |
 | `onCtaClick` | `() => void` | — |  |
+| `menuLabel` | `string` | — | Accessible label for opening the mobile menu (default 'Abrir menu') |
+| `closeMenuLabel` | `string` | — | Accessible label for closing the mobile menu (default 'Fechar menu') |
 
 `components/navigation/Navbar.js` · [props](../components/navigation/Navbar.d.ts) · [usage](../components/navigation/Navbar.prompt.md)
 
@@ -570,8 +574,11 @@ A single impact figure with uppercase label. Compose 3–4 in a flex/grid band t
 | --- | --- | --- | --- |
 | `value` | `React.ReactNode` | yes | The figure itself, pre-formatted: 1.200, 97%, +38 mil |
 | `label` | `string` | yes | Short uppercase label under the figure |
+| `meta` | `string` | — | Optional short context or trend note (e.g. "+12% no último ano") |
 | `description` | `string` | — | Optional supporting sentence |
+| `icon` | `React.ReactNode` | — | Optional Icon rendered above the figure |
 | `accent` | `'primary' \| 'indigo' \| 'pink' \| 'orange' \| 'green' \| 'blue' \| 'yellow' \| 'inverse'` | — | Figure colour — use inverse on purple bands |
+| `variant` | `'plain' \| 'card'` | — | Surface presentation: plain text block or bordered card with an accent bar |
 | `align` | `'left' \| 'center'` | — |  |
 | `size` | `'sm' \| 'md' \| 'lg'` | — |  |
 

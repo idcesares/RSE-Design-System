@@ -653,10 +653,26 @@ const { Icon } = scope;
 // RSE.motion.reveal when it exists. Nothing is imported from motion.js, and nothing touches window
 // during render, so it renders on the server.
 const cx = (...c) => c.filter(Boolean).join(' ');
+// Calm defaults [cell, gap, fill, opacity, layout] so the field sits behind content without clutter; explicit props win.
+const DENSITY = {
+  subtle: [128, 28, 0.45, 0.22, 'isometric'],
+  medium: [108, 18, 0.7, 0.45, 'isometric'],
+  full: [96, 8, 1, 1, 'grid'],
+};
 
-const MotifPattern = React.forwardRef(function MotifPattern({ width = 1920, height = 1080, shape, cell, gap, layout, fill, seed, hue, hues, sequence, opacity, animate = 'none', className, ...rest }, ref) {
+const MotifPattern = React.forwardRef(function MotifPattern({ width = 1920, height = 1080, shape, density = 'subtle', cell, gap, layout, fill, seed, hue, hues, sequence, opacity, animate = 'none', className, ...rest }, ref) {
   const mode = animate === 'reveal' || animate === 'ambient' ? animate : null;
-  const options = { shape, width, height, cell, gap, layout, fill, seed, hue, hues, sequence, opacity, animate: mode || undefined };
+  const [dCell, dGap, dFill, dOpacity, dLayout] = DENSITY[density] || DENSITY.subtle;
+  const options = {
+    shape, width, height,
+    cell: cell ?? dCell,
+    gap: gap ?? dGap,
+    layout: layout ?? dLayout,
+    fill: fill ?? dFill,
+    seed, hue, hues, sequence,
+    opacity: opacity ?? dOpacity,
+    animate: mode || undefined,
+  };
   const key = JSON.stringify(options);
   const svg = React.useMemo(() => renderMotifPattern(options), [key]);
   const [paused, setPaused] = React.useState(false);
@@ -920,12 +936,14 @@ return { DataTable };
 // components/data/Stat.js
 define("components/data/Stat.js", ["Stat"], () => {
 const cx = (...c) => c.filter(Boolean).join(' ');
-const Stat = React.forwardRef(function Stat({ value, label, description, accent = 'primary', align = 'left', size = 'md', className, ...rest }, ref) {
+const Stat = React.forwardRef(function Stat({ value, label, description, meta, icon, accent = 'primary', variant = 'plain', align = 'left', size = 'md', className, ...rest }, ref) {
   return React.createElement('div', {
-    ref, className: cx('rse-stat', 'rse-stat--' + accent, 'rse-stat--' + size, align === 'center' && 'rse-stat--center', className), ...rest
+    ref, className: cx('rse-stat', 'rse-stat--' + accent, 'rse-stat--' + size, variant !== 'plain' && 'rse-stat--' + variant, align === 'center' && 'rse-stat--center', className), ...rest
   },
+    icon ? React.createElement('span', { className: 'rse-stat__icon', 'aria-hidden': 'true' }, icon) : null,
     React.createElement('span', { className: 'rse-stat__value' }, value),
     React.createElement('span', { className: 'rse-stat__label' }, label),
+    meta ? React.createElement('span', { className: 'rse-stat__meta' }, meta) : null,
     description ? React.createElement('p', { className: 'rse-stat__description' }, description) : null
   );
 });
@@ -1012,6 +1030,9 @@ const { motifShapes, motifPieces } = scope;
 // window or document access, so it renders on the server. Fills are the engine's ramp colours
 // (data, set per face); everything about how it looks and moves lives in the CSS contract.
 const cx = (...c) => c.filter(Boolean).join(' ');
+// Preserve 3D light/shadow rank (top, left, right) in monochrome inline mode.
+const FACE_ROLES = ['top', 'left', 'right'];
+const INLINE_OPACITY = { primary: [0.38, 0.68, 1], inverse: [1, 0.72, 0.42] };
 
 // viewBox from the pieces' own points, so the shape fills the box and travel has room to show.
 function viewBoxOf(pieces) {
@@ -1042,6 +1063,7 @@ const MotifLoader = React.forwardRef(function MotifLoader({ shape, hue = 'purple
     key: j,
     points: face.points,
     fill: inline ? 'currentColor' : face.fill,
+    fillOpacity: inline ? INLINE_OPACITY[tone === 'inverse' ? 'inverse' : 'primary'][FACE_ROLES.indexOf(face.role)] : undefined,
     // With hues, each face carries one colour per hue for its role; the CSS steps through them.
     style: set ? Object.fromEntries(byHue.map((p, k) => ['--c' + k, p[i].faces[j].fill])) : undefined
   }))));
@@ -1094,7 +1116,7 @@ const Skeleton = React.forwardRef(function Skeleton({ variant = 'text', width, h
     ...(radius && variant !== 'text' ? { '--rse-skeleton-radius': radius } : {}),
     ...style
   };
-  const props = { ref, 'aria-hidden': 'true', className: cx('rse-skeleton', 'rse-skeleton--' + variant, className), style: geometry, ...rest };
+  const props = { ref, 'aria-hidden': 'true', className: cx('rse-skeleton', 'rse-motion-managed', 'rse-skeleton--' + variant, className), style: geometry, ...rest };
   if (variant === 'text') {
     return React.createElement('div', props, Array.from({ length: lines }).map((_, i) =>
       React.createElement('div', { key: i, className: 'rse-skeleton__line' })
@@ -1119,8 +1141,10 @@ return { Spinner };
 define("components/feedback/Toast.js", ["Toast"], () => {
 const { Icon } = scope;
 const cx = (...c) => c.filter(Boolean).join(' ');
+const ICONS = { info: 'info', success: 'circle-check', warning: 'triangle-alert', danger: 'circle-alert' };
 const Toast = React.forwardRef(function Toast({ tone = 'info', title, message, onClose, className, ...rest }, ref) {
   return React.createElement('div', { ref, className: cx('rse-toast', 'rse-toast--' + tone, className), role: tone === 'danger' ? 'alert' : 'status', ...rest },
+    React.createElement('span', { className: 'rse-toast__icon', 'aria-hidden': 'true' }, React.createElement(Icon, { name: ICONS[tone] || 'info', size: 20 })),
     React.createElement('div', { className: 'rse-toast__content' },
       title ? React.createElement('div', { className: 'rse-toast__title' }, title) : null,
       React.createElement('div', { className: 'rse-toast__message' }, message)),
@@ -1133,22 +1157,24 @@ return { Toast };
 define("components/feedback/Tooltip.js", ["Tooltip"], () => {
 const cx = (...c) => c.filter(Boolean).join(' ');
 const Tooltip = React.forwardRef(function Tooltip({ label, children, className, onFocus, onBlur, onPointerEnter, onPointerLeave, ...rest }, ref) {
+  const [active, setActive] = React.useState(false);
   const [dismissed, setDismissed] = React.useState(false);
   const id = 'rse-tip-' + React.useId().replace(/:/g, '');
   React.useEffect(() => {
+    if (!active || dismissed) return undefined;
     const onKey = (event) => { if (event.key === 'Escape') setDismissed(true); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  }, [active, dismissed]);
   const trigger = React.isValidElement(children) ? React.cloneElement(children, {
     'aria-describedby': [children.props['aria-describedby'], id].filter(Boolean).join(' ')
   }) : children;
   return React.createElement('span', {
     ref, className: cx('rse-tooltip', className), 'data-dismissed': dismissed ? '' : undefined, ...rest,
-    onFocus: (event) => { setDismissed(false); if (onFocus) onFocus(event); },
-    onBlur: (event) => { if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) setDismissed(false); if (onBlur) onBlur(event); },
-    onPointerEnter: (event) => { setDismissed(false); if (onPointerEnter) onPointerEnter(event); },
-    onPointerLeave: (event) => { if (!event.currentTarget.contains(document.activeElement)) setDismissed(false); if (onPointerLeave) onPointerLeave(event); }
+    onFocus: (event) => { setActive(true); setDismissed(false); if (onFocus) onFocus(event); },
+    onBlur: (event) => { if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) { setActive(false); setDismissed(false); } if (onBlur) onBlur(event); },
+    onPointerEnter: (event) => { setActive(true); setDismissed(false); if (onPointerEnter) onPointerEnter(event); },
+    onPointerLeave: (event) => { if (!event.currentTarget.contains(document.activeElement)) { setActive(false); setDismissed(false); } if (onPointerLeave) onPointerLeave(event); }
   }, trigger, React.createElement('span', { className: 'rse-tooltip__bubble', id, role: 'tooltip' }, label));
 });
 return { Tooltip };
@@ -1533,20 +1559,50 @@ return { Menu };
 
 // components/navigation/Navbar.js
 define("components/navigation/Navbar.js", ["Navbar"], () => {
+const { Icon } = scope;
 const cx = (...c) => c.filter(Boolean).join(' ');
-// Renders the CSS contract in Navbar.css. Hover, focus and the current-page colour live in CSS.
-const Navbar = React.forwardRef(function Navbar({ logoSrc, logoDarkSrc, logoAlt, links = [], activeHref, ctaLabel, ctaHref, onCtaClick, className, ...rest }, ref) {
-  return React.createElement('header', { ref, className: cx('rse-navbar', className), ...rest },
+// Renders the CSS contract in Navbar.css. Responsive mobile toggle collapses links below md (834px).
+const Navbar = React.forwardRef(function Navbar({ logoSrc, logoDarkSrc, logoAlt, logoHref, links = [], activeHref, ctaLabel, ctaHref, onCtaClick, menuLabel = 'Abrir menu', closeMenuLabel = 'Fechar menu', className, ...rest }, ref) {
+  const [open, setOpen] = React.useState(false);
+  const toggleRef = React.useRef(null);
+  const navId = 'rse-nav-' + React.useId().replace(/:/g, '');
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        if (toggleRef.current) toggleRef.current.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+  const logos = logoSrc ? [
+    React.createElement('img', { key: 'l', className: cx('rse-navbar__logo', logoDarkSrc && 'rse-navbar__logo--light'), src: logoSrc, alt: logoAlt || '' }),
+    logoDarkSrc ? React.createElement('img', { key: 'd', className: 'rse-navbar__logo rse-navbar__logo--dark', src: logoDarkSrc, alt: logoAlt || '' }) : null,
+  ] : null;
+  const brand = logos
+    ? (logoHref ? React.createElement('a', { className: 'rse-navbar__brand', href: logoHref, 'aria-label': logoAlt || 'Página inicial' }, logos) : React.createElement('div', { className: 'rse-navbar__brand' }, logos))
+    : null;
+  return React.createElement('header', { ref, className: cx('rse-navbar', open && 'rse-navbar--open', className), ...rest },
     React.createElement('div', { className: 'rse-navbar__inner' },
-      logoSrc ? React.createElement('img', { className: cx('rse-navbar__logo', logoDarkSrc && 'rse-navbar__logo--light'), src: logoSrc, alt: logoAlt || '' }) : null,
-      logoSrc && logoDarkSrc ? React.createElement('img', { className: 'rse-navbar__logo rse-navbar__logo--dark', src: logoDarkSrc, alt: logoAlt || '' }) : null,
-      links.length ? React.createElement('nav', { className: 'rse-navbar__links', 'aria-label': 'Principal' },
+      brand,
+      links.length ? React.createElement('nav', { id: navId, className: 'rse-navbar__links', 'aria-label': 'Principal' },
         links.map((l, i) => React.createElement('a', {
           key: i, className: 'rse-navbar__link', href: l.href || '#',
-          'aria-current': activeHref && l.href === activeHref ? 'page' : undefined
+          'aria-current': activeHref && l.href === activeHref ? 'page' : undefined,
+          onClick: () => setOpen(false),
         }, l.label))
       ) : null,
-      ctaLabel ? React.createElement('a', { className: 'rse-navbar__cta', href: ctaHref || '#', onClick: onCtaClick }, ctaLabel) : null
+      (ctaLabel || links.length) ? React.createElement('div', { className: 'rse-navbar__actions' },
+        ctaLabel ? React.createElement('a', { className: 'rse-navbar__cta', href: ctaHref || '#', onClick: onCtaClick }, ctaLabel) : null,
+        links.length ? React.createElement('button', {
+          ref: toggleRef, type: 'button', className: 'rse-navbar__toggle',
+          'aria-expanded': open ? 'true' : 'false', 'aria-controls': navId,
+          'aria-label': open ? closeMenuLabel : menuLabel,
+          onClick: () => setOpen((v) => !v),
+        }, React.createElement(Icon, { name: open ? 'x' : 'menu', size: 22 })) : null
+      ) : null
     )
   );
 });
