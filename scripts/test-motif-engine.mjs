@@ -793,7 +793,7 @@ test('the reveal effect calls RSE.motion.reveal with the root when it exists, an
 // ─── Baked presets (scripts/build-patterns.mjs -> assets/patterns/generated/) ───
 const { PRESETS, presetFileName, presetSvgFile } = await import('./lib/pattern-presets.mjs');
 const GENERATED = join(HERE, '..', 'assets', 'patterns', 'generated');
-const PRESET_NAMES = ['triangle-brick-purple', 'stair-grid-blue', 'loop-isometric-green', 'tower-grid-pink', 'twin-brick-orange', 'cube-isometric-yellow', 'spectrum'];
+const PRESET_NAMES = ['cube-brick-purple', 'cube-grid-blue', 'cube-isometric-green', 'cube-grid-pink', 'cube-brick-orange', 'cube-isometric-yellow', 'spectrum'];
 
 test('the preset list is exactly the seven agreed names, 1920x1080, static', () => {
   assert.deepEqual(PRESETS.map((p) => p.name), PRESET_NAMES);

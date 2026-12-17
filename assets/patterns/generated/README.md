@@ -23,16 +23,16 @@ filters or `url()` references). `cell` and `gap` are px in the 1920 x 1080 box.
 
 | file | shape | layout | hue | cell | gap | fill | seed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `triangle-brick-purple.svg` | triangle | brick | purple | 144 | 18 | 0.8 | 3 |
-| `stair-grid-blue.svg` | stair | grid | blue | 144 | 22 | 1 | 5 |
-| `loop-isometric-green.svg` | loop | isometric | green | 150 | 12 | 0.7 | 11 |
-| `tower-grid-pink.svg` | tower | grid | pink | 216 | 28 | 0.85 | 7 |
-| `twin-brick-orange.svg` | twin | brick | orange | 216 | 28 | 1 | 9 |
+| `cube-brick-purple.svg` | cube | brick | purple | 144 | 18 | 0.8 | 3 |
+| `cube-grid-blue.svg` | cube | grid | blue | 144 | 22 | 1 | 5 |
+| `cube-isometric-green.svg` | cube | isometric | green | 150 | 12 | 0.7 | 11 |
+| `cube-grid-pink.svg` | cube | grid | pink | 168 | 24 | 0.85 | 7 |
+| `cube-brick-orange.svg` | cube | brick | orange | 168 | 24 | 1 | 9 |
 | `cube-isometric-yellow.svg` | cube | isometric | yellow | 144 | 12 | 0.75 | 4 |
 | `spectrum.svg` | cube | isometric | all six, `diagonal` | 132 | 4 | 1 | 1 |
 
 `fill` below 1 leaves some cells empty, chosen by the seed; the same parameters always give the
-same file. Tower and twin are busy shapes, so they use a large cell.
+same file. All seven presets tile `cube` across the six palette families.
 
 ## Spectrum is artwork only
 

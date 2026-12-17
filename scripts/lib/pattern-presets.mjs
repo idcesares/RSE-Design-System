@@ -3,16 +3,16 @@
 //
 // Every preset is 1920x1080 and static. Single-hue presets are named <shape>-<layout>-<hue>.
 // `spectrum` is the one multi-hue piece: artwork only (rule R4), never a page background behind
-// content. Cells are large where the shape is busy (tower, twin) so the field stays calm.
+// content. All generated presets use `cube`, staying aligned with the impossible-cube motif.
 
 const SIZE = { width: 1920, height: 1080, animate: 'none' };
 
 export const PRESETS = [
-  { name: 'triangle-brick-purple', options: { ...SIZE, shape: 'triangle', hue: 'purple', layout: 'brick', cell: 144, gap: 18, fill: 0.8, seed: 3 } },
-  { name: 'stair-grid-blue', options: { ...SIZE, shape: 'stair', hue: 'blue', layout: 'grid', cell: 144, gap: 22, fill: 1, seed: 5 } },
-  { name: 'loop-isometric-green', options: { ...SIZE, shape: 'loop', hue: 'green', layout: 'isometric', cell: 150, gap: 12, fill: 0.7, seed: 11 } },
-  { name: 'tower-grid-pink', options: { ...SIZE, shape: 'tower', hue: 'pink', layout: 'grid', cell: 216, gap: 28, fill: 0.85, seed: 7 } },
-  { name: 'twin-brick-orange', options: { ...SIZE, shape: 'twin', hue: 'orange', layout: 'brick', cell: 216, gap: 28, fill: 1, seed: 9 } },
+  { name: 'cube-brick-purple', options: { ...SIZE, shape: 'cube', hue: 'purple', layout: 'brick', cell: 144, gap: 18, fill: 0.8, seed: 3 } },
+  { name: 'cube-grid-blue', options: { ...SIZE, shape: 'cube', hue: 'blue', layout: 'grid', cell: 144, gap: 22, fill: 1, seed: 5 } },
+  { name: 'cube-isometric-green', options: { ...SIZE, shape: 'cube', hue: 'green', layout: 'isometric', cell: 150, gap: 12, fill: 0.7, seed: 11 } },
+  { name: 'cube-grid-pink', options: { ...SIZE, shape: 'cube', hue: 'pink', layout: 'grid', cell: 168, gap: 24, fill: 0.85, seed: 7 } },
+  { name: 'cube-brick-orange', options: { ...SIZE, shape: 'cube', hue: 'orange', layout: 'brick', cell: 168, gap: 24, fill: 1, seed: 9 } },
   { name: 'cube-isometric-yellow', options: { ...SIZE, shape: 'cube', hue: 'yellow', layout: 'isometric', cell: 144, gap: 12, fill: 0.75, seed: 4 } },
   { name: 'spectrum', options: { ...SIZE, shape: 'cube', hues: ['purple', 'blue', 'green', 'yellow', 'orange', 'pink'], sequence: 'diagonal', layout: 'isometric', cell: 132, gap: 4, fill: 1, seed: 1 } },
 ];
