@@ -143,7 +143,7 @@ try {
     check(`${shape}: reduced cycle is double the full cycle`, r.cycle === 2 * f.cycle, `${r.cycle} vs ${f.cycle}`);
     check(`${shape}: end state is the assembled shape, nothing held`, f.fill === 'backwards' && r.fill === 'backwards' && [...f.rest, ...r.rest].every((p) => p.opacity === 1 && p.identity), `fill ${f.fill}`);
   });
-  const hf = probe['full/3'], hr = probe['reduced/3'];
+  const hf = probe[`full/${shapes.length}`], hr = probe[`reduced/${shapes.length}`];
   check('hues: fill is the first hue in cycle 1 and the second in cycle 2', hf.fill0 === rgb(hf.c0) && hf.fill1 === rgb(hf.c1) && hf.c0 !== hf.c1, `${hf.fill0} / ${hf.fill1} vs ${hf.c0} / ${hf.c1}`);
   check('hues: reduced steps through the hues on its own (doubled) cycle', hr.fill0 === rgb(hr.c0) && hr.fill1 === rgb(hr.c1), `${hr.fill0} / ${hr.fill1}`);
 

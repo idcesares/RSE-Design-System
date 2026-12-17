@@ -216,15 +216,30 @@ try {
     const measure = (id) => {
       const root = document.getElementById(id);
       const logo = root.querySelector('.rse-navbar__logo').getBoundingClientRect();
-      const links = root.querySelector('.rse-navbar__links').getBoundingClientRect();
+      const links = root.querySelector('.rse-navbar__links');
+      const toggle = root.querySelector('.rse-navbar__toggle');
       const cols = getComputedStyle(root.querySelector('.rse-footer__inner')).gridTemplateColumns.split(' ').length;
-      return { linksBelowLogo: links.top >= logo.bottom, footerColumns: cols };
+      return {
+        toggleVisible: getComputedStyle(toggle).display !== 'none',
+        linksVisible: getComputedStyle(links).display !== 'none',
+        linksBelowLogo: links.getBoundingClientRect().top >= logo.bottom,
+        footerColumns: cols,
+      };
     };
-    return { narrow: measure('narrow'), wide: measure('wide') };
+    const narrowClosed = measure('narrow');
+    document.querySelector('#narrow .rse-navbar__toggle').click();
+    await new Promise(r => setTimeout(r, 80));
+    const narrowOpen = measure('narrow');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise(r => setTimeout(r, 80));
+    const narrowEsc = { ...measure('narrow'), focusReturned: document.activeElement === document.querySelector('#narrow .rse-navbar__toggle') };
+    return { narrowClosed, narrowOpen, narrowEsc, wide: measure('wide') };
   });
-  assert.deepEqual(widths.narrow, { linksBelowLogo: true, footerColumns: 1 }, 'narrow region: navbar links wrap below the logo, footer stacks');
-  assert.deepEqual(widths.wide, { linksBelowLogo: false, footerColumns: 2 }, 'full width: navbar on one row, footer brand beside the links');
-  console.log('ok   Navbar and Footer follow their container width, not the viewport');
+  assert.deepEqual(widths.narrowClosed, { toggleVisible: true, linksVisible: false, linksBelowLogo: false, footerColumns: 1 }, 'narrow region: navbar collapses behind toggle, footer stacks');
+  assert.deepEqual(widths.narrowOpen, { toggleVisible: true, linksVisible: true, linksBelowLogo: true, footerColumns: 1 }, 'narrow region opened: links drop below logo');
+  assert.deepEqual(widths.narrowEsc, { toggleVisible: true, linksVisible: false, linksBelowLogo: false, footerColumns: 1, focusReturned: true }, 'Escape closes mobile menu and returns focus to toggle');
+  assert.deepEqual(widths.wide, { toggleVisible: false, linksVisible: true, linksBelowLogo: false, footerColumns: 2 }, 'full width: navbar on one row without toggle, footer brand beside the links');
+  console.log('ok   Navbar mobile menu + Footer follow their container width, not the viewport');
   console.log('test-contracts: ok');
 } finally {
   if (browser) await browser.close();
