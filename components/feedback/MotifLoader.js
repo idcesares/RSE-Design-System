@@ -18,7 +18,7 @@ function viewBoxOf(pieces) {
 export const MotifLoader = React.forwardRef(function MotifLoader({ shape, hue = 'purple', hues, size, variant = 'section', tone = 'primary', label = 'Carregando', className, style, ...rest }, ref) {
   const inline = variant === 'inline' || (typeof size === 'number' && size < 32);
   const dimension = size === undefined ? (inline ? 24 : 48) : size;
-  shape = shape === undefined ? (inline ? 'triangle' : 'cube') : shape;
+  shape = shape === undefined ? 'cube' : shape;
   // Own property only: 'constructor', 'toString' and '__proto__' are not shapes.
   if (typeof shape !== 'string' || !Object.prototype.hasOwnProperty.call(motifShapes, shape)) return null;
   const def = motifShapes[shape];

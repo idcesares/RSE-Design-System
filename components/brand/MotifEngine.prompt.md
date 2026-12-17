@@ -28,21 +28,16 @@ Exported functions (also grouped on the `MotifEngine` object):
   1e9. The `<svg>` declares `xmlns:xlink` and every `<use>` carries both `href` and `xlink:href`,
   because older Safari, Inkscape 0.92, old librsvg and some print pipelines resolve only the latter.
 
-Generated shapes — **gerados pelo sistema, não fornecidos pelo Sesc**; the six official
+Generated shape — **gerado pelo sistema, não fornecido pelo Sesc**; the six official
 constructions stay in `BrandMotif`:
 
 | Name | Descrição |
 | --- | --- |
 | `cube` | O cubo da gramática, em moldura de doze barras. |
-| `triangle` | Triângulo de Penrose: três barras que se fecham sem poder. |
-| `stair` | Escada sem fim: sobe dois lances e volta ao começo. |
-| `loop` | Laço de cinco barras que sobe e nunca desce. |
-| `tower` | Torre de Escher: a coluna de trás passa pela frente. |
-| `twin` | Dois cubos gêmeos encaixados de um jeito impossível. |
 
 ```js
 import { motifShapes, motifToSvg } from '@idcesares/rse-design-system';
-const svg = motifToSvg(motifShapes.triangle, { hue: 'purple', size: 96 });
+const svg = motifToSvg(motifShapes.cube, { hue: 'purple', size: 96 });
 ```
 
 ```js

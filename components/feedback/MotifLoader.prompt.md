@@ -5,8 +5,8 @@ The loader for a whole page or a section of one: an impossible isometric shape a
 ```jsx
 <MotifLoader variant="inline" size={20} tone="inverse" label="Enviando dados" />
 <MotifLoader label="Carregando unidades" />
-<MotifLoader shape="triangle" hue="blue" size={64} label="Carregando programas" />
-<MotifLoader shape="twin" hues={['green', 'blue', 'pink']} size={72} />
+<MotifLoader shape="cube" hue="blue" size={64} label="Carregando programas" />
+<MotifLoader shape="cube" hues={['green', 'blue', 'pink']} size={72} />
 ```
 
 Plain HTML (no React; link `styles.css`, which carries `MotifLoader.css`). Render the shape with the engine (`RSE.motifPieces`) or copy the markup from a React render; the classes and custom properties are the contract:
@@ -24,10 +24,10 @@ Plain HTML (no React; link `styles.css`, which carries `MotifLoader.css`). Rende
 
 ## Props
 
-- `shape`: `cube` (section default, a 12-bar frame), `triangle` (inline default), `triangle`, `stair`, `loop`, `tower` or `twin`. An unknown name renders nothing.
+- `shape`: `cube` (default for both sections and inline, a 12-bar frame). An unknown name renders nothing.
 - `hue`: section palette facets use any of the six families, `purple` by default. An unknown name renders nothing. The ramp is derived (see AGENTS.md rule 10); tell the user the purple, orange and yellow hues are not supplied by Sesc.
 - `hues`: section mode only, 2 to 4 families. The fills step through them, one hue per cycle. Any other length falls back to `hue`.
-- `variant`: `section` (default) or `inline`. Inline uses the engine's three-bar triangle by default, with `currentColor` fills for small-size clarity.
+- `variant`: `section` (default) or `inline`. Inline renders the cube with `currentColor` fills for small-size clarity.
 - `tone`: inline foreground, `primary` (default) for page/card surfaces; `inverse` for primary or ink surfaces.
 - `size`: width and height in px, 48 for sections or 24 for inline. A smaller value automatically selects compact rendering.
 - `label`: the name screen readers announce, in pt-BR, `Carregando` by default. Say what is loading: `Carregando matrículas`.

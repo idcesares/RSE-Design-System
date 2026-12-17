@@ -1,6 +1,6 @@
 # MotifPattern
 
-A field of impossible isometric shapes (the engine's cubes, triangles, stairs and loops) that fills the box you give it. Use it as the artwork of a hero band, a section background or a standalone spectrum piece. It is a field, not a focal construction: the rule of one focal `BrandMotif` per composition still stands, and the field is not that construction.
+A field of impossible isometric cubes (`cube`) that fills the box you give it. Use it as the artwork of a hero band, a section background or a standalone spectrum piece. It is a field, not a focal construction: the rule of one focal `BrandMotif` per composition still stands, and the field is not that construction.
 
 The component fills its parent (`display: block; width: 100%; height: 100%`). **The host sets the size**: a wrapper with a height, or a `className` that gives one.
 
@@ -10,7 +10,7 @@ The component fills its parent (`display: block; width: 100%; height: 100%`). **
 </div>
 
 <section className="faixa-hero">          {/* position: relative; min-height: 420px */}
-  <MotifPattern className="faixa-hero__fundo" shape={['cube', 'stair']} hue="blue" animate="reveal" opacity={0.3} />
+  <MotifPattern className="faixa-hero__fundo" shape="cube" hue="blue" animate="reveal" opacity={0.3} />
   <div className="faixa-hero__painel">…</div>
 </section>
 ```
@@ -32,7 +32,7 @@ Text goes on a **solid panel** beside the pattern or on top of it, never straigh
 
 ## Props
 
-- `shape`: `cube`, `triangle`, `stair`, `loop`, `tower` or `twin`, or a list the seed picks from per cell. Required. An unknown name renders nothing.
+- `shape`: `cube` (or a list such as `['cube']`). Required. An unknown name renders nothing.
 - `hue`: any of the six families, `purple` by default. An unknown name renders nothing. The ramps are derived (AGENTS.md rule 10); tell the user the purple, orange and yellow hues are not supplied by Sesc.
 - `hues` + `sequence` (`row`, `diagonal`, `seeded`): several families spread over the cells. **A multi-hue pattern is allowed only as the artwork itself** (a hero field or a standalone spectrum piece). Page text, bands and panels around it stay in one hue (rule R4).
 - `cell` (px, 96), `gap` (px, 0), `layout` (`grid`, `brick`, `isometric`), `fill` (0 to 1, the share of cells drawn), `seed` (same options, same SVG), `opacity` (0 to 1, for the whole field; about 0.3 behind content).

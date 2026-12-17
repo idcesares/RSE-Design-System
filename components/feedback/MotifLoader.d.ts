@@ -3,7 +3,7 @@ import type { MotifHue } from '../brand/BrandMotif';
 import type { MotifShapeName } from '../brand/MotifEngine';
 
 export interface MotifLoaderProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
-  /** Shape to assemble. Defaults to cube for sections, triangle for inline. Invalid names render nothing */
+  /** Shape to assemble. Defaults to 'cube' for both sections and inline. Invalid names render nothing */
   shape?: MotifShapeName;
   /** Palette family (default 'purple'). An unknown name renders nothing */
   hue?: MotifHue;

@@ -111,17 +111,14 @@ export function motifPieces(shape: Shape, hue: MotifHue): Piece[] | null;
 export function motifToSvg(shape: Shape, opts: MotifSvgOptions): string;
 
 /** Name of a shape in the generated library. */
-export type MotifShapeName = 'cube' | 'triangle' | 'stair' | 'loop' | 'tower' | 'twin';
+export type MotifShapeName = 'cube';
 
 /** Names of the generated shapes, in showcase order. */
 export const motifShapeNames: readonly MotifShapeName[];
 
 /**
- * The generated shape library (system work, not artwork supplied by Sesc): `cube` the grammar's own
- * cube as a 12-bar frame; `triangle` a Penrose triangle of three bars; `stair` an endless stair;
- * `loop` an impossible five-bar loop; `tower` a tall Escher box whose back column passes in front;
- * `twin` two frame cubes interlocked impossibly. Every shape with an impossible join declares it as
- * a Crossing.
+ * The generated shape library (system work, not artwork supplied by Sesc): `cube`, the grammar's
+ * own cube as a 12-bar frame. The six official constructions stay in `BrandMotif`.
  */
 export const motifShapes: Readonly<Record<MotifShapeName, Shape>>;
 

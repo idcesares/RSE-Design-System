@@ -283,9 +283,10 @@ test('motifPieces unknown hue returns null', () => {
 });
 
 // ─── Shape library (motifShapes) ────────────────────────────────────────────
-const SHAPE_NAMES = ['cube', 'triangle', 'stair', 'loop', 'tower', 'twin'];
+const SHAPE_NAMES = ['cube'];
+const REMOVED_SHAPES = ['triangle', 'stair', 'loop', 'tower', 'twin'];
 
-test('all six shapes exist and render in all six hues', () => {
+test('only cube exists in the generated library and renders in all six hues', () => {
   assert.deepEqual(engine.motifShapeNames, SHAPE_NAMES);
   assert.deepEqual(Object.keys(engine.motifShapes).sort(), [...SHAPE_NAMES].sort());
   for (const name of SHAPE_NAMES) {
@@ -301,9 +302,12 @@ test('all six shapes exist and render in all six hues', () => {
   }
 });
 
-test('triangle, stair and loop declare at least one crossing', () => {
-  for (const name of ['triangle', 'stair', 'loop']) {
-    assert.ok(engine.motifShapes[name].crossings.length >= 1, name);
+test('removed non-cube shapes are absent from motifShapes and rejected safely', () => {
+  for (const name of REMOVED_SHAPES) {
+    assert.equal(Object.prototype.hasOwnProperty.call(engine.motifShapes, name), false, name);
+    assert.equal(engine.MotifLoader({ shape: name }), null, `MotifLoader ${name}`);
+    assert.equal(engine.renderMotifPattern({ shape: name, width: 400, height: 300 }), '', `pattern ${name}`);
+    assert.equal(engine.renderMotifPattern({ shape: ['cube', name], width: 400, height: 300 }), '', `pattern array ${name}`);
   }
 });
 
@@ -428,7 +432,7 @@ test('small sizes select compact generated geometry without warning', () => {
     assert.equal(find(a, (n) => n.type === 'svg')[0].props.width, 24);
     assert.equal(calls.length, 0);
     assert.match(a.props.className, /rse-motif-loader--inline/);
-    assert.equal(loaderPieces(a).length, engine.motifPieces(engine.motifShapes.triangle, 'purple').length);
+    assert.equal(loaderPieces(a).length, engine.motifPieces(engine.motifShapes.cube, 'purple').length);
     assert.ok(loaderPolys(a).every(p => p.props.fill === 'currentColor'));
     const inline = engine.MotifLoader({ variant: 'inline', tone: 'inverse' });
     assert.equal(find(inline, n => n.type === 'svg')[0].props.width, 24);
@@ -474,14 +478,14 @@ const rowsOf = (cells) => {
 const isValidSvg = (svg) => /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*>[\s\S]*<\/svg>$/.test(svg);
 
 test('same options give identical output', () => {
-  const opts = { shape: ['triangle', 'cube', 'loop'], width: 800, height: 600, layout: 'brick', fill: 0.6, seed: 7, hues: ['blue', 'pink', 'yellow'], sequence: 'seeded', opacity: 0.3 };
+  const opts = { shape: 'cube', width: 800, height: 600, layout: 'brick', fill: 0.6, seed: 7, hues: ['blue', 'pink', 'yellow'], sequence: 'seeded', opacity: 0.3 };
   const a = engine.renderMotifPattern(opts);
   const b = engine.renderMotifPattern({ ...opts });
   assert.ok(a.length > 0);
   assert.equal(a, b);
-  // Pinned: any change to the output for these options must be deliberate. Re-pinned from
-  // d30fd6ec when xmlns:xlink and xlink:href were added (a regression guard, not a spec).
-  assert.equal(fnv1a(a), '077bb18a');
+  // Pinned: any change to the output for these options must be deliberate. Re-pinned when
+  // generated motifs were restricted to cube only (a regression guard, not a spec).
+  assert.equal(fnv1a(a), 'ed3ad954');
 });
 
 test('the pattern svg declares xlink and every use carries both href and xlink:href', () => {
@@ -518,7 +522,7 @@ test('different seeds differ at fill 0.5', () => {
 });
 
 test('fill 0 returns a valid svg with no cells', () => {
-  const svg = engine.renderMotifPattern({ shape: 'triangle', width: 400, height: 300, fill: 0 });
+  const svg = engine.renderMotifPattern({ shape: 'cube', width: 400, height: 300, fill: 0 });
   assert.ok(isValidSvg(svg), svg);
   assert.equal(cellCount(svg), 0);
   assert.match(svg, /viewBox="0 0 400 300"/);
@@ -530,7 +534,7 @@ test('fill 0 returns a valid svg with no cells', () => {
 test('cell count never exceeds MAX_PATTERN_CELLS (width 4000, height 4000, cell 8)', () => {
   assert.equal(engine.MAX_PATTERN_CELLS, 1500);
   const t0 = performance.now();
-  const svg = engine.renderMotifPattern({ shape: 'twin', width: 4000, height: 4000, cell: 8 });
+  const svg = engine.renderMotifPattern({ shape: 'cube', width: 4000, height: 4000, cell: 8 });
   const ms = performance.now() - t0;
   assert.ok(isValidSvg(svg));
   const n = cellCount(svg);
@@ -578,7 +582,7 @@ test('isometric layout produces interlocking offsets', () => {
 
 test('hues with sequence "row" cycles hue per row', () => {
   const hues = ['blue', 'green', 'pink'];
-  const svg = engine.renderMotifPattern({ shape: 'triangle', width: 600, height: 600, cell: 100, hues, sequence: 'row' });
+  const svg = engine.renderMotifPattern({ shape: 'cube', width: 600, height: 600, cell: 100, hues, sequence: 'row' });
   const rows = rowsOf(patternCells(svg));
   assert.ok(rows.length >= 6);
   // The first row is the bleed ring above the top edge (row index -1).
@@ -586,7 +590,7 @@ test('hues with sequence "row" cycles hue per row', () => {
     const want = hues[(((i - 1) % 3) + 3) % 3];
     for (const c of row) assert.equal(c.hue, want, `row ${i}`);
   });
-  const diag = patternCells(engine.renderMotifPattern({ shape: 'triangle', width: 600, height: 600, cell: 100, hues, sequence: 'diagonal' }));
+  const diag = patternCells(engine.renderMotifPattern({ shape: 'cube', width: 600, height: 600, cell: 100, hues, sequence: 'diagonal' }));
   for (const c of diag) {
     const col = Math.round((c.x - 50) / 100), row = Math.round((c.y - 50) / 100);
     assert.equal(c.hue, hues[(((col + row) % 3) + 3) % 3], `cell ${col},${row}`);
@@ -634,31 +638,29 @@ test('fills come only from ramps', () => {
     for (const f of m[3].matchAll(/fill="([^"]*)"/g)) assert.ok(ramp.has(f[1]), `${m[1]}-${m[2]}: ${f[1]}`);
   }
   // single hue: only that ramp
-  const single = engine.renderMotifPattern({ shape: 'stair', width: 600, height: 400, hue: 'green' });
+  const single = engine.renderMotifPattern({ shape: 'cube', width: 600, height: 400, hue: 'green' });
   const green = new Set(engine.motifRamp('green', 3));
   for (const m of single.matchAll(/fill="([^"]*)"/g)) assert.ok(green.has(m[1]), m[1]);
 });
 
-test('a list of shapes is chosen deterministically by seed', () => {
-  const opts = { shape: ['cube', 'triangle', 'twin'], width: 960, height: 540 };
+test('a list of shapes deduplicates geometry in defs', () => {
+  const opts = { shape: ['cube'], width: 960, height: 540 };
   const a = patternCells(engine.renderMotifPattern({ ...opts, seed: 5 }));
   const b = patternCells(engine.renderMotifPattern({ ...opts, seed: 5 }));
-  const c = patternCells(engine.renderMotifPattern({ ...opts, seed: 6 }));
   assert.deepEqual(a.map((x) => x.shape), b.map((x) => x.shape));
-  assert.notDeepEqual(a.map((x) => x.shape), c.map((x) => x.shape));
-  assert.deepEqual(new Set(a.map((x) => x.shape)), new Set(opts.shape));
+  assert.deepEqual(new Set(a.map((x) => x.shape)), new Set(['cube']));
   // one shape geometry per (shape, hue) in defs, never per cell
   const svg = engine.renderMotifPattern({ ...opts, seed: 5 });
-  assert.equal((svg.match(/<g id="rse-motif-pattern-/g) ?? []).length, 3);
+  assert.equal((svg.match(/<g id="rse-motif-pattern-/g) ?? []).length, 1);
 });
 
 test('no -0, no NaN, no Infinity in output', () => {
   const cases = [
-    { shape: 'twin', width: 1920, height: 1080, layout: 'isometric', hues: HUES6, sequence: 'diagonal', gap: 12 },
-    { shape: ['loop', 'stair'], width: 333, height: 777, cell: 37, layout: 'brick', fill: 0.4, seed: -3, opacity: 0.25 },
+    { shape: 'cube', width: 1920, height: 1080, layout: 'isometric', hues: HUES6, sequence: 'diagonal', gap: 12 },
+    { shape: ['cube'], width: 333, height: 777, cell: 37, layout: 'brick', fill: 0.4, seed: -3, opacity: 0.25 },
     { shape: 'cube', width: 0, height: 0 },
     { shape: 'cube', width: NaN, height: Infinity, cell: -5, gap: 1e9, fill: NaN, seed: NaN, opacity: -1 },
-    { shape: 'tower', width: '640', height: '480', cell: '64', layout: 'nope', sequence: 'nope', hues: ['blue', 'pink'] },
+    { shape: 'cube', width: '640', height: '480', cell: '64', layout: 'nope', sequence: 'nope', hues: ['blue', 'pink'] },
   ];
   for (const opts of cases) {
     const svg = engine.renderMotifPattern(opts);
@@ -693,7 +695,7 @@ test('opacity applies on the root group', () => {
 });
 
 test('1920x1080 at cell 96 renders quickly', () => {
-  engine.renderMotifPattern({ shape: 'twin', width: 1920, height: 1080 });
+  engine.renderMotifPattern({ shape: 'cube', width: 1920, height: 1080 });
   const t0 = performance.now();
   const svg = engine.renderMotifPattern({ shape: [...SHAPE_NAMES], width: 1920, height: 1080, cell: 96, hues: HUES6, sequence: 'seeded' });
   const ms = performance.now() - t0;
