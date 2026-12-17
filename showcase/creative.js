@@ -544,26 +544,37 @@
       const detail = el('div', { class: 'cr-oa-detail', 'aria-live': 'polite' });
 
       const paint = () => {
-        const cx = 240; const cy = 118; const rx = 152; const ry = 76;
+        const cx = 340; const cy = 150; const rx = 248; const ry = 112;
+        const hubW = 156; const hubH = 46; const nodeW = 144; const nodeH = 40;
         const coords = nodes.map((_, i) => {
           const a = (-Math.PI / 2) + (i * 2 * Math.PI) / Math.max(1, nodes.length);
           return [Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry)];
         });
 
-        const edges = nodes.map((nd, i) => {
+        const lines = [];
+        const badges = [];
+        nodes.forEach((nd, i) => {
           const [nx, ny] = coords[i];
           const isAct = i === active;
-          const mx = Math.round((cx + nx) / 2);
-          const my = Math.round((cy + ny) / 2);
-          return sv('g', null,
-            sv('line', {
-              x1: cx, y1: cy, x2: nx, y2: ny,
-              stroke: isAct ? 'var(--oa-ink)' : 'var(--rse-color-border-strong)',
-              'stroke-width': isAct ? 3 : 1.5,
-              'stroke-dasharray': isAct ? null : '4 4',
-            }),
-            sv('rect', { x: mx - 38, y: my - 10, width: 76, height: 20, rx: 10, fill: isAct ? 'var(--oa-tint)' : 'var(--rse-color-surface-card)', stroke: isAct ? 'var(--oa-ink)' : 'var(--rse-color-border-subtle)' }),
-            sv('text', { x: mx, y: my + 4, 'text-anchor': 'middle', fill: isAct ? 'var(--oa-ink)' : 'var(--rse-color-text-muted)', 'font-size': 10, 'font-weight': 700 }, nd.relation || 'liga'));
+          const dx = nx - cx; const dy = ny - cy;
+          // Edge midpoint between the hub border and the node border so pills sit cleanly in the open gap.
+          const tHub = Math.min(dx ? (hubW / 2) / Math.abs(dx) : Infinity, dy ? (hubH / 2) / Math.abs(dy) : Infinity);
+          const tNode = Math.min(dx ? (nodeW / 2) / Math.abs(dx) : Infinity, dy ? (nodeH / 2) / Math.abs(dy) : Infinity);
+          const tMid = (tHub + (1 - tNode)) / 2;
+          const mx = Math.round(cx + dx * tMid);
+          const my = Math.round(cy + dy * tMid);
+          const relText = nd.relation || 'liga';
+          const pillW = Math.max(66, relText.length * 6.8 + 18);
+
+          lines.push(sv('line', {
+            x1: cx, y1: cy, x2: nx, y2: ny,
+            stroke: isAct ? 'var(--oa-ink)' : 'var(--rse-color-border-strong)',
+            'stroke-width': isAct ? 3 : 1.5,
+            'stroke-dasharray': isAct ? null : '4 4',
+          }));
+          badges.push(sv('g', null,
+            sv('rect', { x: Math.round(mx - pillW / 2), y: my - 11, width: Math.round(pillW), height: 22, rx: 11, fill: isAct ? 'var(--oa-tint)' : 'var(--rse-color-surface-card)', stroke: isAct ? 'var(--oa-ink)' : 'var(--rse-color-border-subtle)', 'stroke-width': 1.2 }),
+            sv('text', { x: mx, y: my + 4, 'text-anchor': 'middle', fill: isAct ? 'var(--oa-ink)' : 'var(--rse-color-text-muted)', 'font-size': 10.5, 'font-weight': 700 }, relText)));
         });
 
         const nodeEls = nodes.map((nd, i) => {
@@ -571,21 +582,21 @@
           const isAct = i === active;
           const g = sv('g', { class: 'cr-oa-svg-node', tabindex: 0, role: 'button', 'aria-label': `${nd.label}: ${nd.relation} ${s.center || ''}`, 'aria-pressed': String(isAct) },
             sv('rect', {
-              x: nx - 64, y: ny - 20, width: 128, height: 40, rx: 12,
+              x: nx - nodeW / 2, y: ny - nodeH / 2, width: nodeW, height: nodeH, rx: 12,
               fill: isAct ? 'var(--oa-accent)' : 'var(--rse-color-surface-card)',
               stroke: isAct ? 'var(--oa-ink)' : 'var(--rse-color-border-strong)', 'stroke-width': isAct ? 2.5 : 1.5,
             }),
-            sv('text', { x: nx, y: ny + 4, 'text-anchor': 'middle', fill: isAct ? 'var(--rse-brand-ink)' : 'var(--rse-color-text-heading)', 'font-size': 11, 'font-weight': 700 }, nd.label));
+            sv('text', { x: nx, y: ny + 4, 'text-anchor': 'middle', fill: isAct ? 'var(--rse-brand-ink)' : 'var(--rse-color-text-heading)', 'font-size': 11.5, 'font-weight': 700 }, nd.label));
           g.addEventListener('click', () => { active = i; paint(); });
           g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); active = i; paint(); } });
           return g;
         });
 
         const hub = sv('g', null,
-          sv('rect', { x: cx - 74, y: cy - 24, width: 148, height: 48, rx: 24, fill: 'var(--oa-tint)', stroke: 'var(--oa-ink)', 'stroke-width': 2.5 }),
-          sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: 'var(--oa-ink)', 'font-size': 12, 'font-weight': 800 }, s.center || s.title));
+          sv('rect', { x: cx - hubW / 2, y: cy - hubH / 2, width: hubW, height: hubH, rx: 23, fill: 'var(--oa-tint)', stroke: 'var(--oa-ink)', 'stroke-width': 2.5 }),
+          sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: 'var(--oa-ink)', 'font-size': 12.5, 'font-weight': 800 }, s.center || s.title));
 
-        graphWrap.replaceChildren(sv('svg', { viewBox: '0 0 480 236', role: 'img', 'aria-label': `Mapa conceitual centrado em ${s.center || s.title}` }, edges, hub, nodeEls));
+        graphWrap.replaceChildren(sv('svg', { viewBox: '0 0 680 300', role: 'img', 'aria-label': `Mapa conceitual centrado em ${s.center || s.title}` }, lines, hub, nodeEls, badges));
 
         navBtns.replaceChildren(...nodes.map((nd, i) => {
           const b = el('button', { type: 'button', class: 'cr-pill', 'aria-pressed': String(i === active), text: nd.label });
