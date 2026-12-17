@@ -28,6 +28,7 @@ export const ok = (
     <Tabs tabs={[{ id: 'a', label: 'Visão geral' }]} />
     <MotifLoader shape="cube" hue="purple" />
     <MotifPattern shape="cube" hue="green" />
+    <MotifPattern shape={['cube', 'interlock', 'bar', 'frame', 'chain', 'hollow']} hue="blue" />
   </>
 );
 

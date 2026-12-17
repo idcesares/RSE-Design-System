@@ -380,10 +380,10 @@ window.SC_DEMOS = (DS) => {
           h(DS.MotifPattern, props)),
         h('figcaption', { style: { fontSize: 'var(--rse-font-size-body-sm)', color: 'var(--rse-color-text-muted)' } }, caption));
       return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--rse-space-5)' } },
-        cell('Parado: grade de cubos em roxo.', { shape: 'cube', hue: 'purple', width: 640, height: 440, cell: 72 }),
-        cell('Revela ao rolar: os cubos aparecem em onda.', { shape: 'cube', hue: 'blue', layout: 'brick', animate: 'reveal', width: 640, height: 440, cell: 84 }),
-        cell('Ambiente: respira devagar. O botão pausa.', { shape: 'cube', hue: 'green', layout: 'isometric', animate: 'ambient', width: 640, height: 440, cell: 96 }),
-        cell('Espectro: seis cores, só como arte.', { shape: 'cube', hues: ['green', 'blue', 'pink', 'purple', 'orange', 'yellow'], sequence: 'diagonal', width: 640, height: 440, cell: 72 }));
+        cell('Parado: grade do cubo sólido em roxo.', { shape: 'cube', hue: 'purple', width: 640, height: 440, cell: 72 }),
+        cell('Revela ao rolar: cubos atravessados em onda.', { shape: 'interlock', hue: 'blue', layout: 'brick', animate: 'reveal', width: 640, height: 440, cell: 84 }),
+        cell('Ambiente: respira devagar. O botão pausa.', { shape: 'bar', hue: 'green', layout: 'isometric', animate: 'ambient', width: 640, height: 440, cell: 96 }),
+        cell('Espectro: seis construções oficiais e seis cores, só como arte.', { shape: ['cube', 'interlock', 'bar', 'frame', 'chain', 'hollow'], hues: ['green', 'blue', 'pink', 'purple', 'orange', 'yellow'], sequence: 'diagonal', width: 640, height: 440, cell: 72 }));
     } },
 
     Spinner: { render: () =>

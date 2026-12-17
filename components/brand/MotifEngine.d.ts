@@ -1,4 +1,4 @@
-import type { MotifHue } from './BrandMotif';
+import type { MotifHue, MotifVariant } from './BrandMotif';
 
 /** A lattice axis: x runs at +30°, y at −30°, z straight up. */
 export type Axis = 'x' | 'y' | 'z';
@@ -133,8 +133,8 @@ export type MotifPatternAnimate = 'none' | 'reveal' | 'ambient';
 
 /** Options for renderMotifPattern. Numbers may be numeric strings; out-of-range values are clamped, never thrown on. */
 export interface MotifPatternOptions {
-  /** Library shape, or a list the seed picks from per cell */
-  shape: MotifShapeName | MotifShapeName[];
+  /** Official BrandMotif construction (`cube`, `interlock`, `bar`, `frame`, `chain`, `hollow`), or a list the seed picks from per cell */
+  shape: MotifVariant | MotifVariant[];
   /** Width of the area to fill, px (the SVG's viewBox width); clamped to 1e9 */
   width: number;
   /** Height of the area to fill, px; clamped to 1e9 */

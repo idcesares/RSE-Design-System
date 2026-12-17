@@ -485,7 +485,7 @@ test('same options give identical output', () => {
   assert.equal(a, b);
   // Pinned: any change to the output for these options must be deliberate. Re-pinned when
   // generated motifs were restricted to cube only (a regression guard, not a spec).
-  assert.equal(fnv1a(a), 'ed3ad954');
+  assert.equal(fnv1a(a), '8f530563');
 });
 
 test('the pattern svg declares xlink and every use carries both href and xlink:href', () => {
@@ -574,10 +574,11 @@ test('isometric layout produces interlocking offsets', () => {
     assert.ok(close(Math.abs(rows[r][0].x - rows[r - 1][0].x), (cell * cos30) / 2), `row ${r} offset`);
     for (let c = 1; c < rows[r].length; c++) assert.ok(close(rows[r][c].x - rows[r][c - 1].x, cell * cos30, 0.02));
   }
-  // The cube's hexagon spans the full cell height (gap 0), so vertically neighbouring rows overlap
-  // by a quarter cell: the hexagons interlock instead of stacking.
+  // The official cube's hexagon spans the cell height (gap 0), so vertically neighbouring rows
+  // interlock instead of stacking (scale is rounded to 2 decimals).
   const s = rows[0][0].s;
-  assert.ok(close(s * 8, cell, 0.05), `cube height ${s * 8}`);
+  const b = engine.motifPatternDef('cube', 'purple');
+  assert.ok(close(s * 2 * b.hex, cell, 2.5), `cube height ${s * 2 * b.hex}`);
 });
 
 test('hues with sequence "row" cycles hue per row', () => {
@@ -626,32 +627,35 @@ test('unknown hue returns \'\'', () => {
 });
 
 test('fills come only from ramps', () => {
-  const allowed = new Set(HUES6.flatMap((h) => engine.motifRamp(h, 3)));
-  const svg = engine.renderMotifPattern({ shape: [...SHAPE_NAMES], width: 1200, height: 800, hues: HUES6, sequence: 'seeded', seed: 3 });
+  const rampFor = (h) => new Set([3, 4, 6].flatMap((n) => engine.motifRamp(h, n)));
+  const allowed = new Set(HUES6.flatMap((h) => [...rampFor(h)]));
+  const svg = engine.renderMotifPattern({ shape: [...engine.motifVariants], width: 1200, height: 800, hues: HUES6, sequence: 'seeded', seed: 3 });
   const fills = [...svg.matchAll(/fill="([^"]*)"/g)].map((m) => m[1]);
   assert.ok(fills.length > 0);
   for (const f of fills) assert.ok(allowed.has(f), f);
   assert.doesNotMatch(svg, /gradient|filter|stroke|style="(?!--d:\d+")/i);
   // every def holds exactly its own hue's ramp
-  for (const m of svg.matchAll(/<g id="rse-motif-pattern-([a-z]+)-([a-z]+)">(.*?)<\/g>/g)) {
-    const ramp = new Set(engine.motifRamp(m[2], 3));
+  for (const m of svg.matchAll(/<g id="rse-motif-pattern-([a-z]+)-([a-z]+)"[^>]*>(.*?)<\/g>/g)) {
+    const ramp = rampFor(m[2]);
     for (const f of m[3].matchAll(/fill="([^"]*)"/g)) assert.ok(ramp.has(f[1]), `${m[1]}-${m[2]}: ${f[1]}`);
   }
   // single hue: only that ramp
-  const single = engine.renderMotifPattern({ shape: 'cube', width: 600, height: 400, hue: 'green' });
-  const green = new Set(engine.motifRamp('green', 3));
+  const single = engine.renderMotifPattern({ shape: 'bar', width: 600, height: 400, hue: 'green' });
+  const green = rampFor('green');
   for (const m of single.matchAll(/fill="([^"]*)"/g)) assert.ok(green.has(m[1]), m[1]);
 });
 
-test('a list of shapes deduplicates geometry in defs', () => {
-  const opts = { shape: ['cube'], width: 960, height: 540 };
+test('a list of official constructions is chosen deterministically by seed', () => {
+  const opts = { shape: ['cube', 'interlock', 'bar'], width: 960, height: 540 };
   const a = patternCells(engine.renderMotifPattern({ ...opts, seed: 5 }));
   const b = patternCells(engine.renderMotifPattern({ ...opts, seed: 5 }));
+  const c = patternCells(engine.renderMotifPattern({ ...opts, seed: 6 }));
   assert.deepEqual(a.map((x) => x.shape), b.map((x) => x.shape));
-  assert.deepEqual(new Set(a.map((x) => x.shape)), new Set(['cube']));
-  // one shape geometry per (shape, hue) in defs, never per cell
+  assert.notDeepEqual(a.map((x) => x.shape), c.map((x) => x.shape));
+  assert.deepEqual(new Set(a.map((x) => x.shape)), new Set(opts.shape));
+  // one shape geometry per (variant, hue) in defs, never per cell
   const svg = engine.renderMotifPattern({ ...opts, seed: 5 });
-  assert.equal((svg.match(/<g id="rse-motif-pattern-/g) ?? []).length, 1);
+  assert.equal((svg.match(/<g id="rse-motif-pattern-/g) ?? []).length, 3);
 });
 
 test('no -0, no NaN, no Infinity in output', () => {
@@ -793,7 +797,7 @@ test('the reveal effect calls RSE.motion.reveal with the root when it exists, an
 // ─── Baked presets (scripts/build-patterns.mjs -> assets/patterns/generated/) ───
 const { PRESETS, presetFileName, presetSvgFile } = await import('./lib/pattern-presets.mjs');
 const GENERATED = join(HERE, '..', 'assets', 'patterns', 'generated');
-const PRESET_NAMES = ['cube-brick-purple', 'cube-grid-blue', 'cube-isometric-green', 'cube-grid-pink', 'cube-brick-orange', 'cube-isometric-yellow', 'spectrum'];
+const PRESET_NAMES = ['bar-brick-green', 'chain-grid-orange', 'cube-isometric-purple', 'frame-grid-pink', 'hollow-isometric-yellow', 'interlock-brick-blue', 'spectrum'];
 
 test('the preset list is exactly the seven agreed names, 1920x1080, static', () => {
   assert.deepEqual(PRESETS.map((p) => p.name), PRESET_NAMES);
@@ -820,7 +824,7 @@ test('every preset file exists and matches a fresh render', () => {
 });
 
 test('presets have no gradients, no url(, no filter and only ramp colours', () => {
-  const ramp = new Set(engine.motifHues.flatMap((h) => engine.motifRamp(h, 3)));
+  const ramp = new Set(engine.motifHues.flatMap((h) => [3, 4, 6].flatMap((n) => engine.motifRamp(h, n))));
   for (const p of PRESETS) {
     const svg = readFileSync(join(GENERATED, presetFileName(p)), 'utf8');
     assert.ok(!/gradient|url\(|filter|<image|<style|<script/i.test(svg), p.name);
@@ -832,7 +836,7 @@ test('presets have no gradients, no url(, no filter and only ramp colours', () =
 
 test('spectrum uses all six hues; single-hue presets use one', () => {
   const fillsOf = (name) => new Set([...readFileSync(join(GENERATED, `${name}.svg`), 'utf8').matchAll(/fill="([^"]+)"/g)].map((m) => m[1]));
-  const familyOf = (f) => engine.motifHues.find((h) => engine.motifRamp(h, 3).includes(f));
+  const familyOf = (f) => engine.motifHues.find((h) => [3, 4, 6].some((n) => engine.motifRamp(h, n).includes(f)));
   const spectrum = new Set([...fillsOf('spectrum')].map(familyOf));
   assert.deepEqual([...spectrum].sort(), [...engine.motifHues].sort());
   assert.equal(engine.motifHues.length, 6);

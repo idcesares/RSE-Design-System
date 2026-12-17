@@ -19,7 +19,7 @@ Exported functions (also grouped on the `MotifEngine` object):
 - `motifToSvg(shape, { hue, size?, title? })` — one `<svg>` string; `''` for an unknown hue.
 - `motifShapes` and `motifShapeNames` — the generated shape library, ready to pass to
   `motifToSvg` (and the default source of shapes for `MotifLoader` and `MotifPattern`).
-- `renderMotifPattern(opts)` — library shapes tiled into one full-bleed `<svg>` string (the
+- `renderMotifPattern(opts)` — official `BrandMotif` constructions (`cube`, `interlock`, `bar`, `frame`, `chain`, `hollow`) tiled into one full-bleed `<svg>` string (the
   engine behind `MotifPattern`): `shape` (a name or a list), `width`, `height`, `cell` (96),
   `gap` (0), `layout` (`grid`, `brick`, `isometric`), `fill` (0–1), `seed` (1), `hue` or `hues`
   with `sequence` (`row`, `diagonal`, `seeded`), `opacity` (1), `animate` (`none`, `reveal`,

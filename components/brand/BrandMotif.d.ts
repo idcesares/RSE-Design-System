@@ -48,3 +48,6 @@ export const motifDefaultHues: Readonly<Record<MotifVariant, MotifHue>>;
 
 /** N palette shades of a hue, lightest first; null for an unknown hue. */
 export function motifRamp(hue: MotifHue, steps: number): string[] | null;
+
+/** Official construction geometry centred on (0,0) for pattern tiling; null for an unknown variant or hue. */
+export function motifPatternDef(variant: MotifVariant, hue: MotifHue): { def: string; w: number; h: number; hex: number } | null;

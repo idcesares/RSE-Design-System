@@ -64,3 +64,29 @@ export function BrandMotif({ variant = 'cube', size = 240, title, opacity = 1, h
 export const motifVariants = Object.keys(MOTIFS);
 export const motifHues = Object.keys(HUES);
 export const motifDefaultHues = Object.freeze(Object.fromEntries(Object.entries(MOTIFS).map(([name, motif]) => [name, motif.defaultHue])));
+
+/** Official construction geometry centred on (0,0) as a <g> def for MotifPattern; null if unknown. */
+export function motifPatternDef(variant, hue) {
+  if (!Object.prototype.hasOwnProperty.call(MOTIFS, variant)) return null;
+  const motif = MOTIFS[variant];
+  const target = motifRamp(hue, motif.shades.length);
+  if (!target) return null;
+  const recolour = Object.fromEntries(motif.shades.map((from, i) => [from, target[i]]));
+  const [vx, vy, vw, vh] = motif.viewBox.split(/\s+/).map(Number);
+  const r2 = (v) => Math.round(v * 100) / 100 + 0;
+  const cx = r2(vx + vw / 2);
+  const cy = r2(vy + vh / 2);
+  const body = motif.shapes.map(([tag, attrs]) => {
+    const out = Object.entries(attrs).map(([k, val]) => {
+      const v = k === 'fill' && recolour[val] ? recolour[val] : val;
+      return `${k}="${v}"`;
+    }).join(' ');
+    return `<${tag} ${out}/>`;
+  }).join('');
+  return {
+    def: `<g id="rse-motif-pattern-${variant}-${hue}" transform="translate(${r2(-cx)} ${r2(-cy)})">${body}</g>`,
+    w: r2(vw),
+    h: r2(vh),
+    hex: r2(Math.max(vw / Math.sqrt(3), vh / 2)),
+  };
+}

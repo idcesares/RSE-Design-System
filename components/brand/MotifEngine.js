@@ -16,7 +16,7 @@
 // - Crossings. Declared data, never inferred: `over` passes in front of `under` at its `overAt`
 //   end and behind it at the other. That contradiction is what makes a shape impossible.
 // - Colour. Only motifRamp(hue, 3), the palette ramp BrandMotif uses. No hex lives here.
-import { motifRamp } from './BrandMotif.js';
+import { motifRamp, motifVariants, motifPatternDef } from './BrandMotif.js';
 
 const COS30 = Math.sqrt(3) / 2;
 const AXES = ['x', 'y', 'z'];
@@ -275,37 +275,8 @@ const mulberry32 = (seed) => {
   };
 };
 
-// A shape's screen bounds in shape units, for fitting it to a cell: the centre of its bounding box
-// (what the def is centred on), the box's size, and its hexagon extent: the circumradius of the
-// smallest pointy-top hexagon about that centre that holds every vertex. A point (x, y) is inside
-// the hexagon of circumradius R when |x| <= cos30·R and |y| + |x|·tan30 <= R.
-const motifBounds = (shape) => {
-  const pts = motifFaces(shape).flatMap((f) => f.points);
-  const xs = pts.map((p) => p[0]);
-  const ys = pts.map((p) => p[1]);
-  const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const cx = r2((minX + maxX) / 2);
-  const cy = r2((minY + maxY) / 2);
-  // Rounded to 2 decimals like the vertices themselves, so their rounding (0.87 for cos30) does not
-  // shrink a cube that fills its hexagon exactly.
-  const hex = r2(Math.max(...pts.map(([x, y]) => {
-    const ax = Math.abs(x - cx);
-    return Math.max(ax / COS30, Math.abs(y - cy) + ax / (2 * COS30));
-  })));
-  return { cx, cy, w: maxX - minX, h: maxY - minY, hex };
-};
-
-// One <g id> per (shape, hue): the shape's faces in paint order, moved so its bounds centre on 0,0.
-const patternDef = (name, hue, bounds) => {
-  const body = motifPieces(motifShapes[name], hue).flatMap((p) => p.faces).map((f) => {
-    const points = f.points.split(' ').map((pt) => {
-      const [x, y] = pt.split(',').map(Number);
-      return `${r2(x - bounds.cx)},${r2(y - bounds.cy)}`;
-    }).join(' ');
-    return `<polygon points="${points}" fill="${f.fill}"/>`;
-  }).join('');
-  return `<g id="rse-motif-pattern-${name}-${hue}">${body}</g>`;
-};
+// One <g id> per (variant, hue) from the six official BrandMotif constructions, centred on 0,0.
+const patternDef = (name, hue) => motifPatternDef(name, hue).def;
 
 // Cell centres per layout. Rows and columns run from -1 (a bleed ring past the top/left edge) to one
 // past the bottom/right edge, so shapes fill the box edge to edge and the SVG clips them.
@@ -329,11 +300,11 @@ const patternGrid = (layout, cell, width, height) => {
   return { cols, rows, count: cols * rows };
 };
 
-/** One full-bleed SVG of library shapes tiled on a grid, brick or isometric layout; '' for an unknown shape or hue. Never throws. */
+/** One full-bleed SVG of official BrandMotif constructions tiled on a grid, brick or isometric layout; '' for an unknown shape or hue. Never throws. */
 export function renderMotifPattern(opts = {}) {
   const o = opts && typeof opts === 'object' ? opts : {};
   const names = Array.isArray(o.shape) ? o.shape : [o.shape];
-  if (!names.length || !names.every((n) => own(motifShapes, n))) return '';
+  if (!names.length || !names.every((n) => typeof n === 'string' && motifVariants.includes(n))) return '';
 
   const huesIn = Array.isArray(o.hues) ? o.hues : [];
   if (o.hue !== undefined && !motifRamp(o.hue, 3)) return '';
@@ -363,8 +334,8 @@ export function renderMotifPattern(opts = {}) {
   const fit = {};
   for (const n of names) {
     if (fit[n]) continue;
-    const b = motifBounds(motifShapes[n]);
-    fit[n] = { bounds: b, scale: r2(layout === 'isometric' ? inner / 2 / b.hex : Math.min(inner / b.w, inner / b.h)) };
+    const b = motifPatternDef(n, hues[0]);
+    fit[n] = { scale: r2(layout === 'isometric' ? inner / 2 / b.hex : Math.min(inner / b.w, inner / b.h)) };
   }
 
   // Independent streams, so changing `fill` never reshuffles shapes or hues.
@@ -391,7 +362,7 @@ export function renderMotifPattern(opts = {}) {
       const x = r2(col * px + px / 2 + (mod(row, 2) === 1 ? shift : 0));
       const y = r2(row * py + py / 2);
       const key = `${name}-${hue}`;
-      if (!defs.has(key)) defs.set(key, patternDef(name, hue, fit[name].bounds));
+      if (!defs.has(key)) defs.set(key, patternDef(name, hue));
       // Stagger step: the cell centre's distance from the top-left corner, in cells.
       const d = Math.round(Math.hypot(Math.max(0, x), Math.max(0, y)) / cell);
       cells.push(`<g class="rse-motif-pattern__cell" style="--d:${d}"><use href="#rse-motif-pattern-${key}" xlink:href="#rse-motif-pattern-${key}" transform="translate(${x} ${y}) scale(${fit[name].scale})"/></g>`);

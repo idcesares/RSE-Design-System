@@ -352,38 +352,24 @@
   };
   const MotifGallery = () => {
     const [hue, setHue] = React.useState(null);
-    const options = [null, 'purple', 'green', 'blue', 'pink', 'orange', 'yellow', 'original'];
+    const options = [null, 'purple', 'green', 'blue', 'pink', 'orange', 'yellow'];
     return h(F, null,
       h('div', { className: 'sc-hue-switch', role: 'group', 'aria-label': 'Cor das construções' },
         options.map((id) => h('button', { key: id || 'brand', type: 'button', 'aria-pressed': String(hue === id), onClick: () => setHue(id) },
-          id && id !== 'original' ? h('span', { className: 'dot', style: { background: `var(--rse-brand-${id})` } }) : null,
-          id === 'original' ? 'Como fornecido' : id ? HUE_PT[id] : 'Cores da Rede'))),
+          id ? h('span', { className: 'dot', style: { background: `var(--rse-brand-${id})` } }) : null,
+          id ? HUE_PT[id] : 'Cores da Rede'))),
       h('div', { className: 'sc-motifs' }, D.assets.motifs.map((m) =>
         h('figure', { className: 'sc-motif', key: m.id },
           h(DS.BrandMotif, { variant: m.variant, size: 140, hue: hue || undefined }),
           h('figcaption', null, h('b', null, MOTIF_PT[m.variant] || m.variant),
-            hue === 'original' ? `${HUE_PT[m.hue].toLowerCase()} — como fornecido` : `${HUE_PT[hue || DS.motifDefaultHues[m.variant]].toLowerCase()} — cor adaptada`)))),
-      h('p', { className: 'sc-note' }, 'As seis cores padrão são adaptações da paleta da Rede sobre a geometria fornecida. “Como fornecido” preserva as cores do arquivo original.'));
+            `${HUE_PT[hue || DS.motifDefaultHues[m.variant]].toLowerCase()} — cor adaptada`)))),
+      h('p', { className: 'sc-note' }, 'As seis cores padrão são adaptações da paleta da Rede sobre a geometria oficial fornecida.'));
   };
   mount('mount-motifs', h(MotifGallery));
   mount('mount-patterns', h(F, null, D.assets.patterns.map((p) =>
     h('figure', { className: 'sc-pattern', key: p.id },
       h('div', { className: 'art', role: 'img', 'aria-label': `Padrão de cubos, família ${(HUE_PT[p.hue] || p.hue).toLowerCase()}`, style: { backgroundImage: `url(../${p.path})` } }),
       h('figcaption', null, `${HUE_PT[p.hue] || p.hue} · ${p.id}${p.id === 'cubes-pattern-4' ? ' — campo liso' : ''}`)))));
-
-  /* ── 01 Marca: motivo gerado (MotifEngine shape library) ─────────────────── */
-
-  const GENERATED_PT = {
-    cube: 'O cubo da gramática, em moldura de doze barras',
-  };
-  const GENERATED_HUES = ['purple', 'green', 'blue', 'pink', 'orange', 'yellow'];
-  mount('mount-motif-generated', h(F, null, DS.motifShapeNames.map((name) =>
-    h('figure', { className: 'sc-gen-row', key: name },
-      h('div', { className: 'sc-gen-hues' }, GENERATED_HUES.map((hue) =>
-        /* Engine output: flat polygons filled from the palette ramp, so injecting it is safe. */
-        h('span', { key: hue, className: 'sc-gen-art',
-          dangerouslySetInnerHTML: { __html: DS.motifToSvg(DS.motifShapes[name], { hue, size: 96 }) } }))),
-      h('figcaption', null, h('b', null, name), GENERATED_PT[name])))));
 
   /* ── 01 Marca: voz (from docs/brand-manual.md) ───────────────────────────── */
 

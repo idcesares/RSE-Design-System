@@ -23,16 +23,16 @@ filters or `url()` references). `cell` and `gap` are px in the 1920 x 1080 box.
 
 | file | shape | layout | hue | cell | gap | fill | seed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cube-brick-purple.svg` | cube | brick | purple | 144 | 18 | 0.8 | 3 |
-| `cube-grid-blue.svg` | cube | grid | blue | 144 | 22 | 1 | 5 |
-| `cube-isometric-green.svg` | cube | isometric | green | 150 | 12 | 0.7 | 11 |
-| `cube-grid-pink.svg` | cube | grid | pink | 168 | 24 | 0.85 | 7 |
-| `cube-brick-orange.svg` | cube | brick | orange | 168 | 24 | 1 | 9 |
-| `cube-isometric-yellow.svg` | cube | isometric | yellow | 144 | 12 | 0.75 | 4 |
-| `spectrum.svg` | cube | isometric | all six, `diagonal` | 132 | 4 | 1 | 1 |
+| `bar-brick-green.svg` | bar | brick | green | 144 | 18 | 0.8 | 3 |
+| `chain-grid-orange.svg` | chain | grid | orange | 168 | 22 | 1 | 5 |
+| `cube-isometric-purple.svg` | cube | isometric | purple | 150 | 12 | 0.8 | 11 |
+| `frame-grid-pink.svg` | frame | grid | pink | 156 | 20 | 0.85 | 7 |
+| `hollow-isometric-yellow.svg` | hollow | isometric | yellow | 144 | 12 | 0.75 | 4 |
+| `interlock-brick-blue.svg` | interlock | brick | blue | 168 | 22 | 1 | 9 |
+| `spectrum.svg` | all six official | isometric | all six, `diagonal` | 132 | 8 | 1 | 1 |
 
 `fill` below 1 leaves some cells empty, chosen by the seed; the same parameters always give the
-same file. All seven presets tile `cube` across the six palette families.
+same file. All seven presets tile the six official `BrandMotif` constructions across the six palette families.
 
 ## Spectrum is artwork only
 
