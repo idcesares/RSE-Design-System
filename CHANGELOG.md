@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.5.0 — 2026-12-17
+
 - **Generative UI & Parametric Learning Objects:**
   - Added [docs/composition/generative-ui.md](docs/composition/generative-ui.md) and
     [docs/composition/generative-ui.schema.json](docs/composition/generative-ui.schema.json)

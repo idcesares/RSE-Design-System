@@ -314,7 +314,7 @@
     },
     "custom": {
       "rse": {
-        "version": "2.4.0",
+        "version": "2.5.0",
         "radius": {
           "sm": "8px",
           "md": "14px",

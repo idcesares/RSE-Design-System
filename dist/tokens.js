@@ -2,7 +2,7 @@
 // Every Rede Sesc de Educação token resolved to a literal, per theme.
 //   import { light, dark, cssVar } from '@idcesares/rse-design-system/tokens';
 //   light['--rse-color-primary'] // '#6c62c4'
-export const version = "2.4.0";
+export const version = "2.5.0";
 export const light = {
   "--rse-button-radius": "999px",
   "--rse-button-primary-bg": "#6c62c4",
