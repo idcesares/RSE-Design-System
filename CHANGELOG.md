@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed `test:consumer` on Windows so it can run npm and link React into the scratch project
+  without requiring symbolic link privileges.
+
 - CI: the `pages` job and the release run on `ubuntu-24.04`. `ubuntu-latest` moved to 26.04, where the
   pinned Playwright 1.56.1 cannot install Chromium; upgrade the two together.
 - **Reference site** `site/`: one page per component — live example (the showcase demo), usage,

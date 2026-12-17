@@ -52,13 +52,17 @@ if (!reactDir || !reactDomDir) {
 // ─── Pack and install into a scratch project ────────────────────────────────
 const work = mkdtempSync(join(tmpdir(), 'rse-consumer-'));
 try {
-  const packOut = execFileSync('npm', ['pack', '--silent', '--pack-destination', work], { cwd: ROOT }).toString().trim().split('\n').pop();
+  // A Windows npm.cmd shim needs a shell. Keep paths out of the command string.
+  const packOut = execSync('npm pack --silent', {
+    cwd: ROOT, env: { ...process.env, npm_config_pack_destination: work }, encoding: 'utf8',
+  }).trim().split('\n').pop();
   const tarball = join(work, packOut);
   const pkgDir = join(work, 'node_modules', ...pkg.name.split('/'));
   mkdirSync(pkgDir, { recursive: true });
   execFileSync('tar', ['-xzf', tarball, '-C', pkgDir, '--strip-components=1']);
-  symlinkSync(reactDir, join(work, 'node_modules', 'react'), 'dir');
-  symlinkSync(reactDomDir, join(work, 'node_modules', 'react-dom'), 'dir');
+  const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+  symlinkSync(reactDir, join(work, 'node_modules', 'react'), linkType);
+  symlinkSync(reactDomDir, join(work, 'node_modules', 'react-dom'), linkType);
   writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'rse-consumer', private: true, type: 'module' }));
   ok(`packed ${packOut} and installed it into a scratch project`);
 
