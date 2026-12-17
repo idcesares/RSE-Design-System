@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Generative UI & Parametric Learning Objects:**
+  - Added [docs/composition/generative-ui.md](docs/composition/generative-ui.md) and
+    [docs/composition/generative-ui.schema.json](docs/composition/generative-ui.schema.json)
+    defining the three Generative UI tiers (Static via `components.json`, Parametric via JSON Spec,
+    Open-ended via `starters/artifact.html`) and a formal schema for five learning objects (`quiz`,
+    `flashcards`, `timeline`, `concept-map`, `simulator`) parametrised by brand `segment`, `hue`
+    and `motion`.
+  - Reorganised showcase Chapter 06 (*Criatividade*) into three focused sections (*Fixo e livre*,
+    *Estúdio paramétrico* with live editable JSON + 5 interactive learning objects on solid palette
+    surfaces, and *Peças inteiras*), removing the gradient lab and redundant mini-demos.
+
 - **Component refinements:**
   - `MotifLoader` inline (`< 32 px`) now shades its `top` / `left` / `right` faces via `fillOpacity`
     on `currentColor`, preserving 3D depth in both `primary` and `inverse` tones instead of rendering
