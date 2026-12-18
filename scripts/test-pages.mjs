@@ -58,7 +58,7 @@ const pages = [...walk('templates'), ...walk('starters'), 'showcase/index.html',
   .filter((f) => f.endsWith('.html') && (!only || f.includes(only)));
 
 // Print and slide artefacts are fixed-size canvases (A4, A3, 1920×1080), not responsive pages.
-const FIXED_CANVAS = /enrollment-form|institutional-deck|poster\.html/;
+const FIXED_CANVAS = /enrollment-form|institutional-deck|network-deck|poster\.html/;
 
 // ─── Static server (templates fetch themselves, which file:// forbids) ──────
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };

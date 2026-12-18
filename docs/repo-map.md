@@ -36,8 +36,10 @@ index.js / index.d.ts     React entry. Import components from here, never from a
 components/<group>/       43 components: Name.js + Name.d.ts + Name.prompt.md (+ Name.css on the contract).
                           Icon.js and BrandMotif.js are GENERATED — edit their sources.
                           MotifEngine.js is a function library (motif geometry to SVG), no markup.
-templates/                Four starting points (deck, program page, enrollment form, landing page). Working
-                          HTML starters; the quality reference for artwork is docs/composition/exemplars/.
+templates/                Five starting points (institutional deck, network deck, program page, enrollment
+                          form, landing page). Working HTML starters; the quality reference for artwork is
+                          docs/composition/exemplars/. network-deck/ is an optional possibility kit for
+                          decks generated from content (docs/composition/generative-ui.md).
 starters/                 Blank, dependency-free starting points: page, React page, A3 poster.
 showcase/index.html       The system as one page, for leadership and newcomers. Opens offline.
 site/                     GENERATED reference site: one page per component (live example, usage, props,

@@ -10,6 +10,7 @@ editorial reference; these applications show how to implement that direction in 
 | Campaign | [LandingPage.dc.html](../templates/landing-page/LandingPage.dc.html) | Navbar, Hero, StatBand/Stat, keyboard-operated program Tabs, filterable Cards, one signature motif, Stepper, PlatformEntry, CtaBand and Footer |
 | Program | [ProgramPage.dc.html](../templates/program-page/ProgramPage.dc.html) | Breadcrumb, Hero, editorial overview, actual turn filtering through FilterChips/DataTable, Accordion, enrollment guidance and a separate Sab.IA entry |
 | Institutional deck | [InstitutionalDeck.dc.html](../templates/institutional-deck/InstitutionalDeck.dc.html) | Ten 1920×1080 canvases, one idea per slide, format-derived type, generous whitespace, signature geometry, honest proof/testimonial placeholders and keyboard/print navigation |
+| Network deck (possibility kit) | [NetworkDeck.dc.html](../templates/network-deck/NetworkDeck.dc.html) | 31 archetypes for presentations inside the Rede: chapter colour by position, official line patterns, one motif per slide, Stat/Tag/Badge/Avatar/Testimonial at slide scale, entrance motion per slide, and a README grammar for generating new decks from content |
 | Enrollment form | [EnrollmentForm.dc.html](../templates/enrollment-form/EnrollmentForm.dc.html) | Two A4 sheets, tokenized type, usable writing areas, document checklist and explicit placeholders for approved terms |
 
 ## Run and adapt

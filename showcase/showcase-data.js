@@ -3903,6 +3903,16 @@ window.SHOWCASE_DATA = {
       }
     },
     {
+      "name": "Network deck (possibility kit)",
+      "description": "Optional possibility kit for decks generated from content: 31 slide archetypes for presentations inside the Rede, chapter colour by position, official patterns, one motif per slide, DS components at slide scale, entrance motion and a written generation grammar.",
+      "folder": "templates/network-deck",
+      "entryPath": "templates/network-deck/NetworkDeck.dc.html",
+      "thumbnail": {
+        "path": "templates/network-deck/.thumbnail",
+        "kind": "captured"
+      }
+    },
+    {
       "name": "Program detail page",
       "description": "Program reference: editorial overview, filterable example classes, FAQ, truthful enrollment guidance, Sab.IA entry and institutional footer.",
       "folder": "templates/program-page",
@@ -6945,7 +6955,7 @@ window.SHOWCASE_DATA = {
     "tokens": 224,
     "palette": 21,
     "themes": 3,
-    "templates": 4,
+    "templates": 5,
     "contrastPairs": 69,
     "icons": 102
   }

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de apresentação da Rede Sesc de Educação</title>
+<link rel="stylesheet" href="./network-deck.css">
+<script src="./ds-base.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Network deck" description="Thirty-one-slide presentation kit for the Rede Sesc de Educação: one colour family per chapter, the official pattern fields, one cubo impossível per slide, DS components at slide scale and entrances that replay per slide. Every figure and name is a placeholder." -->
+<x-import component-from-global-scope="deck-stage" width="1920" height="1080" hint-size="100%,100%">
+
+<!-- ═══════════ ABERTURA (roxo) ═══════════ -->
+<section class="net-slide net-slide--purple net-slide--open" data-label="Capa" data-screen-label="01" data-archetype="cover" data-speaker-notes="Capa. Título curto, subtítulo com o que o público leva, quem apresenta e a data. O cubo entra estourado pelo canto e nunca passa atrás do texto. O selo fica sempre no canto oposto ao cubo.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <x-import component-from-global-scope="RSEReferenceLogo" tone="white" class-name="net-logo net-fade" hint-size="242px,104px"></x-import>
+  <div class="net-motif" style="right:-150px;bottom:-190px;width:960px;height:960px" aria-hidden="true"><x-import component-from-global-scope="RSE.BrandMotif" variant="cube" hue="original" size="960"></x-import></div>
+  <div class="net-cover">
+    <p class="net-eyebrow net-in">Rede Sesc de Educação · [Área responsável]</p>
+    <h1 class="net-display net-display--sm net-in" style="--net-s:1">[Título da apresentação]</h1>
+    <p class="net-lead net-in" style="--net-s:2">[Subtítulo: o que o público leva desta conversa]</p>
+    <p class="net-meta net-in" style="--net-s:3"><span>[Nome de quem apresenta]</span><span>[Cargo ou área]</span><span>[00/00/0000]</span></p>
+  </div>
+</section>
+
+<section class="net-slide net-slide--open" data-label="Sobre este modelo" data-screen-label="02" data-archetype="about" data-speaker-notes="Sobre este modelo. Explica ao público, ou a quem vai editar, como o arquivo se organiza. Apague este slide quando a apresentação estiver pronta, ou mantenha como mapa de cores dos capítulos.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">Antes de começar</p><h2 class="net-title net-in" style="--net-s:1">Um modelo para apresentar a Rede</h2></header>
+  <div class="net-body">
+    <div class="net-about">
+      <div class="net-about__text">
+        <p class="net-in" style="--net-s:2">O exemplo segue uma apresentação de projeto em quatro capítulos. Cada capítulo tem uma cor da marca e um padrão oficial.</p>
+        <ul class="net-rules">
+          <li class="net-in" style="--net-s:3"><x-import component-from-global-scope="RSE.Icon" name="pencil" size="36"></x-import><span>Troque tudo que está entre colchetes.</span></li>
+          <li class="net-in" style="--net-s:4"><x-import component-from-global-scope="RSE.Icon" name="chart-column" size="36"></x-import><span>Números são exemplos: confirme a fonte.</span></li>
+          <li class="net-in" style="--net-s:5"><x-import component-from-global-scope="RSE.Icon" name="layers" size="36"></x-import><span>Um cubo por slide, nunca atrás do texto.</span></li>
+          <li class="net-in" style="--net-s:6"><x-import component-from-global-scope="RSE.Icon" name="sparkles" size="36"></x-import><span>As entradas respeitam o movimento reduzido.</span></li>
+        </ul>
+      </div>
+      <div class="net-about__grid">
+        <div class="net-swatch net-pop" style="--net-s:2"><div class="net-pattern net-pattern--blue" aria-hidden="true"></div><p class="net-swatch__label">01 Contexto<small>Azul · padrão oficial 1</small></p></div>
+        <div class="net-swatch net-pop" style="--net-s:3"><div class="net-pattern net-pattern--green" aria-hidden="true"></div><p class="net-swatch__label">02 Proposta<small>Verde · padrão oficial 2</small></p></div>
+        <div class="net-swatch net-pop" style="--net-s:4"><div class="net-pattern net-pattern--pink" aria-hidden="true"></div><p class="net-swatch__label">03 Como funciona<small>Rosa · campo de cor</small></p></div>
+        <div class="net-swatch net-pop" style="--net-s:5"><div class="net-pattern net-pattern--orange" aria-hidden="true"></div><p class="net-swatch__label">04 Implantação<small>Laranja · padrão oficial 3</small></p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · Abertura</span><span class="net-folio__num">02</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-slide--open" data-label="Roteiro" data-screen-label="03" data-archetype="agenda" data-speaker-notes="Roteiro. Os quatro capítulos com a cor de cada um. A faixa no topo de todos os slides repete essas cores e acende a do capítulo atual, para o público saber onde está.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">Roteiro</p><h2 class="net-title net-in" style="--net-s:1">A conversa em quatro capítulos</h2></header>
+  <div class="net-body">
+    <ol class="net-agenda">
+      <li class="net-agenda__tile net-ch--blue net-grow-y" style="--net-s:1"><span class="net-agenda__icon"><x-import component-from-global-scope="RSE.Icon" name="target" size="44"></x-import></span><p class="net-agenda__num">01</p><h3 class="net-h2">Contexto</h3><p>Por que falar disso agora.</p></li>
+      <li class="net-agenda__tile net-ch--green net-grow-y" style="--net-s:2"><span class="net-agenda__icon"><x-import component-from-global-scope="RSE.Icon" name="lightbulb" size="44"></x-import></span><p class="net-agenda__num">02</p><h3 class="net-h2">Proposta</h3><p>O que muda na sala de aula.</p></li>
+      <li class="net-agenda__tile net-ch--pink net-grow-y" style="--net-s:3"><span class="net-agenda__icon"><x-import component-from-global-scope="RSE.Icon" name="workflow" size="44"></x-import></span><p class="net-agenda__num">03</p><h3 class="net-h2">Como funciona</h3><p>Sistemas, dados e a jornada.</p></li>
+      <li class="net-agenda__tile net-ch--orange net-grow-y" style="--net-s:4"><span class="net-agenda__icon"><x-import component-from-global-scope="RSE.Icon" name="calendar-check" size="44"></x-import></span><p class="net-agenda__num">04</p><h3 class="net-h2">Implantação</h3><p>Quem faz o quê, até quando.</p></li>
+    </ol>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · Roteiro</span><span class="net-folio__num">03</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<!-- ═══════════ 01 CONTEXTO (azul) ═══════════ -->
+<section class="net-slide net-ch--blue" data-label="01 Contexto" data-screen-label="04" data-archetype="section" data-speaker-notes="Divisor de capítulo. Padrão oficial azul em tela cheia e um painel sólido com número, nome e o que vem a seguir. Texto nunca vai direto sobre o padrão.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-divider">
+    <div class="net-pattern net-pattern--blue" aria-hidden="true"></div>
+    <div class="net-panel net-divider__panel net-in-l">
+      <span class="net-selo net-divider__selo" role="img" aria-label="Rede Sesc de Educação"></span>
+      <p class="net-divider__num">01<span></span></p>
+      <h2 class="net-h1 net-in" style="--net-s:2">Contexto</h2>
+      <p class="net-lead net-in" style="--net-s:3">O cenário que orienta a conversa.</p>
+      <ul class="net-divider__list net-in" style="--net-s:4"><li>Ideia central</li><li>Desafio</li><li>Números</li><li>Evidência</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="net-slide net-ch--blue" data-label="Ideia central" data-screen-label="05" data-archetype="statement" data-speaker-notes="Ideia central. Uma frase declarativa ocupa o slide. O trecho marcado é o que o público deve lembrar. Nenhum parágrafo de apoio. O cubo fica na faixa lateral, longe do texto.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-statement__side" aria-hidden="true"><div class="net-motif" style="left:-260px;top:300px;width:900px;height:900px"><x-import component-from-global-scope="RSE.BrandMotif" variant="interlock" hue="original" size="900"></x-import></div></div>
+  <p class="net-tag net-in">01 · Ideia central</p>
+  <div class="net-statement"><h2 class="net-display net-in" style="--net-s:1">Muitas escolas, <span class="net-mark">um só jeito de cuidar da aprendizagem.</span></h2></div>
+  <footer class="net-folio net-folio--side"><span><b>[Título curto]</b> · 01 Contexto</span><span class="net-folio__num">05</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--blue" data-label="Desafio e resposta" data-screen-label="06" data-archetype="before-after" data-speaker-notes="Antes e depois. Mesmo número de itens dos dois lados, um par por linha. O lado da proposta recebe a cor do capítulo.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">01 · Desafio e resposta</p><h2 class="net-title net-in" style="--net-s:1">Do fragmentado ao integrado</h2></header>
+  <div class="net-body">
+    <div class="net-vs">
+      <div class="net-vs__panel net-in-l" style="--net-s:2"><h3 class="net-h2 net-vs__label">Hoje</h3>
+        <ul class="net-items">
+          <li><x-import component-from-global-scope="RSE.Icon" name="circle-x" size="40"></x-import><span>Cada escola com o seu processo</span></li>
+          <li><x-import component-from-global-scope="RSE.Icon" name="circle-x" size="40"></x-import><span>Dados em planilhas soltas</span></li>
+          <li><x-import component-from-global-scope="RSE.Icon" name="circle-x" size="40"></x-import><span>Retrabalho a cada semestre</span></li>
+        </ul>
+      </div>
+      <span class="net-vs__arrow net-pop" style="--net-s:4" aria-hidden="true"><x-import component-from-global-scope="RSE.Icon" name="arrow-right" size="56"></x-import></span>
+      <div class="net-vs__panel net-vs__panel--after net-in-r" style="--net-s:5"><h3 class="net-h2 net-vs__label">Com a proposta</h3>
+        <ul class="net-items">
+          <li><x-import component-from-global-scope="RSE.Icon" name="circle-check" size="40"></x-import><span>Um fluxo comum para toda a Rede</span></li>
+          <li><x-import component-from-global-scope="RSE.Icon" name="circle-check" size="40"></x-import><span>Dados num só lugar, em tempo real</span></li>
+          <li><x-import component-from-global-scope="RSE.Icon" name="circle-check" size="40"></x-import><span>Tempo de volta para a sala de aula</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 01 Contexto</span><span class="net-folio__num">06</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--blue" data-label="Indicadores" data-screen-label="07" data-archetype="stat-panel" data-speaker-notes="Indicadores. Quatro cartões Stat do design system, cada um com valor, rótulo, meta e uma linha de leitura. Use de dois a quatro. Mais que isso vira tabela.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">01 · Indicadores</p><h2 class="net-title net-in" style="--net-s:1">Quatro indicadores para acompanhar</h2></header>
+  <div class="net-body net-ds">
+    <div class="net-stats" style="--net-cols:4">
+      <div class="net-statcard net-ch--blue net-in" style="--net-s:2"><p class="net-statcard__top"><span>01</span><span class="net-statcard__icon"><x-import component-from-global-scope="RSE.Icon" name="users" size="44"></x-import></span></p><x-import component-from-global-scope="RSE.Stat" size="lg" accent="blue" value="00%" label="Frequência" meta="Meta: 00%" description="[Leitura em uma linha]"></x-import></div>
+      <div class="net-statcard net-ch--green net-in" style="--net-s:3"><p class="net-statcard__top"><span>02</span><span class="net-statcard__icon"><x-import component-from-global-scope="RSE.Icon" name="book-open" size="44"></x-import></span></p><x-import component-from-global-scope="RSE.Stat" size="lg" accent="green" value="00%" label="Aprendizagem" meta="Meta: 00%" description="[Leitura em uma linha]"></x-import></div>
+      <div class="net-statcard net-ch--pink net-in" style="--net-s:4"><p class="net-statcard__top"><span>03</span><span class="net-statcard__icon"><x-import component-from-global-scope="RSE.Icon" name="graduation-cap" size="44"></x-import></span></p><x-import component-from-global-scope="RSE.Stat" size="lg" accent="pink" value="000" label="Formação" meta="Meta: 000" description="[Leitura em uma linha]"></x-import></div>
+      <div class="net-statcard net-ch--orange net-in" style="--net-s:5"><p class="net-statcard__top"><span>04</span><span class="net-statcard__icon"><x-import component-from-global-scope="RSE.Icon" name="school" size="44"></x-import></span></p><x-import component-from-global-scope="RSE.Stat" size="lg" accent="orange" value="00" label="Escolas" meta="Meta: 00" description="[Leitura em uma linha]"></x-import></div>
+    </div>
+    <p class="net-caption net-statsource net-in" style="--net-s:6">Fonte: [sistema ou pesquisa], [mês e ano]. Metas: [documento de referência].</p>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 01 Contexto</span><span class="net-folio__num">07</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--blue" data-label="Um número" data-screen-label="08" data-archetype="proof-number" data-speaker-notes="Um número. Um dado, enorme, com o que ele mede e a fonte. O padrão do capítulo ocupa a lateral e o contexto vai num painel sólido sobre ele. Troque 000 pelo dado real e cite a fonte.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-proof__field" aria-hidden="false">
+    <div class="net-pattern net-pattern--blue" aria-hidden="true"></div>
+    <div class="net-panel net-proof__panel net-in-r" style="--net-s:3">
+      <span class="net-aside__icon"><x-import component-from-global-scope="RSE.Icon" name="trending-up" size="44"></x-import></span>
+      <h3 class="net-h3">Por que esse número importa</h3>
+      <p>[Uma frase que liga o dado à decisão que o público vai tomar.]</p>
+      <p class="net-caption">Fonte: [sistema ou relatório], [mês/ano].</p>
+    </div>
+  </div>
+  <p class="net-tag net-in" style="position:relative;z-index:1">01 · Um número</p>
+  <div class="net-proof">
+    <p class="net-proof__number net-in" style="--net-s:1">000<small>mil</small></p>
+    <span class="net-proof__rule net-grow-x" style="--net-s:2" aria-hidden="true"></span>
+    <p class="net-h2 net-in" style="--net-s:2">[O que o número mede, em uma linha]</p>
+  </div>
+  <footer class="net-folio net-folio--proof"><span><b>[Título curto]</b> · 01 Contexto</span><span class="net-folio__num">08</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--blue" data-label="Gráfico" data-screen-label="09" data-archetype="evidence" data-speaker-notes="Gráfico. Uma série, a barra que importa em destaque e a leitura ao lado, em uma frase. As alturas são exemplo: ajuste --net-v de 0 a 1 em cada barra.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">01 · Evidência</p><h2 class="net-title net-in" style="--net-s:1">[Indicador] cresce desde [ano]</h2></header>
+  <div class="net-body">
+    <div class="net-chart-wrap">
+      <div class="net-chart" role="img" aria-label="Gráfico de barras de exemplo, cinco anos, com o último ano em destaque. Valores fictícios.">
+        <div class="net-bar net-grow-y" style="--net-v:.42;--net-s:2"><span>00</span><em>[ano 1]</em></div>
+        <div class="net-bar net-grow-y" style="--net-v:.5;--net-s:3"><span>00</span><em>[ano 2]</em></div>
+        <div class="net-bar net-grow-y" style="--net-v:.61;--net-s:4"><span>00</span><em>[ano 3]</em></div>
+        <div class="net-bar net-grow-y" style="--net-v:.74;--net-s:5"><span>00</span><em>[ano 4]</em></div>
+        <div class="net-bar net-bar--focus net-grow-y" style="--net-v:1;--net-s:6"><span>00</span><em>[ano 5]</em></div>
+      </div>
+      <aside class="net-aside net-in-r" style="--net-s:6">
+        <span class="net-aside__icon"><x-import component-from-global-scope="RSE.Icon" name="lightbulb" size="44"></x-import></span>
+        <p class="net-h2">[A leitura do gráfico em uma frase.]</p>
+        <p class="net-caption">Valores de exemplo. Fonte: [sistema], [período].</p>
+      </aside>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 01 Contexto</span><span class="net-folio__num">09</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<!-- ═══════════ 02 PROPOSTA (verde) ═══════════ -->
+<section class="net-slide net-ch--green" data-label="02 Proposta" data-screen-label="10" data-archetype="section" data-speaker-notes="Divisor de capítulo. Padrão oficial verde e o mesmo painel do capítulo 01, para o público reconhecer a virada.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-divider">
+    <div class="net-pattern net-pattern--green" aria-hidden="true"></div>
+    <div class="net-panel net-divider__panel net-in-l">
+      <span class="net-selo net-divider__selo" role="img" aria-label="Rede Sesc de Educação"></span>
+      <p class="net-divider__num">02<span></span></p>
+      <h2 class="net-h1 net-in" style="--net-s:2">Proposta</h2>
+      <p class="net-lead net-in" style="--net-s:3">O que muda, para quem e por quê.</p>
+      <ul class="net-divider__list net-in" style="--net-s:4"><li>Três frentes</li><li>Valores</li><li>Etapas</li><li>Currículo</li><li>Prática</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="net-slide net-ch--green" data-label="Três frentes" data-screen-label="11" data-archetype="pillars" data-speaker-notes="Três frentes. Três cartões com o mesmo peso: número, ícone, nome, uma frase e as etiquetas do que cada frente toca. Se houver quatro, troque para o layout de valores.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">02 · Estrutura</p><h2 class="net-title net-in" style="--net-s:1">Três frentes organizam a proposta</h2></header>
+  <div class="net-body">
+    <div class="net-pillars">
+      <article class="net-pillar net-in" style="--net-s:2">
+        <div class="net-pillar__top"><span class="net-pillar__num">01</span><span class="net-pillar__icon"><x-import component-from-global-scope="RSE.Icon" name="book-open" size="48"></x-import></span></div>
+        <div class="net-pillar__body"><h3 class="net-h2">Currículo</h3><p>Uma matriz comum, desdobrada por etapa e componente.</p>
+          <p class="net-chips net-ds"><x-import component-from-global-scope="RSE.Tag" color="green">Matriz</x-import><x-import component-from-global-scope="RSE.Tag" color="green">Habilidades</x-import></p></div>
+      </article>
+      <article class="net-pillar net-in" style="--net-s:3">
+        <div class="net-pillar__top"><span class="net-pillar__num">02</span><span class="net-pillar__icon"><x-import component-from-global-scope="RSE.Icon" name="graduation-cap" size="48"></x-import></span></div>
+        <div class="net-pillar__body"><h3 class="net-h2">Formação</h3><p>Professores apoiados em cada volume e em cada aula.</p>
+          <p class="net-chips net-ds"><x-import component-from-global-scope="RSE.Tag" color="green">Encontros</x-import><x-import component-from-global-scope="RSE.Tag" color="green">Sab.IA</x-import></p></div>
+      </article>
+      <article class="net-pillar net-in" style="--net-s:4">
+        <div class="net-pillar__top"><span class="net-pillar__num">03</span><span class="net-pillar__icon"><x-import component-from-global-scope="RSE.Icon" name="chart-column" size="48"></x-import></span></div>
+        <div class="net-pillar__body"><h3 class="net-h2">Acompanhamento</h3><p>Dados que voltam para a escola como decisão.</p>
+          <p class="net-chips net-ds"><x-import component-from-global-scope="RSE.Tag" color="green">Indicadores</x-import><x-import component-from-global-scope="RSE.Tag" color="green">Devolutivas</x-import></p></div>
+      </article>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 02 Proposta</span><span class="net-folio__num">11</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--green" data-label="Valores" data-screen-label="12" data-archetype="values" data-speaker-notes="Valores. Quatro blocos, um por família de cor, com ícone, nome e uma frase. Os quatro valores vêm do material de referência: confirme o texto oficial antes de apresentar.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">02 · Valores</p><h2 class="net-title net-in" style="--net-s:1">O que orienta cada escolha</h2></header>
+  <div class="net-body">
+    <ul class="net-values">
+      <li class="net-value net-grow-y" style="--net-s:2"><span class="net-value__icon"><x-import component-from-global-scope="RSE.Icon" name="heart" size="52"></x-import></span><h3 class="net-h2">Acolhimento</h3><p>[Frase oficial do valor.]</p></li>
+      <li class="net-value net-grow-y" style="--net-s:3"><span class="net-value__icon"><x-import component-from-global-scope="RSE.Icon" name="users" size="52"></x-import></span><h3 class="net-h2">Diversidade</h3><p>[Frase oficial do valor.]</p></li>
+      <li class="net-value net-grow-y" style="--net-s:4"><span class="net-value__icon"><x-import component-from-global-scope="RSE.Icon" name="shield-check" size="52"></x-import></span><h3 class="net-h2">Integridade</h3><p>[Frase oficial do valor.]</p></li>
+      <li class="net-value net-grow-y" style="--net-s:5"><span class="net-value__icon"><x-import component-from-global-scope="RSE.Icon" name="award" size="52"></x-import></span><h3 class="net-h2">Excelência</h3><p>[Frase oficial do valor.]</p></li>
+    </ul>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 02 Proposta</span><span class="net-folio__num">12</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--green" data-label="Etapas" data-screen-label="13" data-archetype="stages" data-speaker-notes="Etapas. A escada sobe da Educação Infantil à EJA. A etapa em foco fica escura. Use para mostrar a que etapas a proposta se aplica, ou onde ela começa.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">02 · Etapas</p><h2 class="net-title net-in" style="--net-s:1">Uma proposta para todas as etapas</h2></header>
+  <div class="net-body">
+    <ol class="net-stairs">
+      <li class="net-stair net-grow-y" style="--net-i:0;--net-s:1"><h3 class="net-h3">Educação Infantil</h3><p class="net-stair__age">0 a 5 anos</p></li>
+      <li class="net-stair net-grow-y" style="--net-i:1;--net-s:2"><h3 class="net-h3">Fundamental I</h3><p class="net-stair__age">1º ao 5º ano</p></li>
+      <li class="net-stair net-grow-y" style="--net-i:2;--net-s:3"><h3 class="net-h3">Fundamental II</h3><p class="net-stair__age">6º ao 9º ano</p></li>
+      <li class="net-stair net-stair--focus net-grow-y" style="--net-i:3;--net-s:4"><h3 class="net-h3">Ensino Médio</h3><p class="net-stair__age">1ª à 3ª série · em foco</p></li>
+      <li class="net-stair net-grow-y" style="--net-i:4;--net-s:5"><h3 class="net-h3">Médio Técnico</h3><p class="net-stair__age">Integrado</p></li>
+      <li class="net-stair net-grow-y" style="--net-i:5;--net-s:6"><h3 class="net-h3">EJA</h3><p class="net-stair__age">Jovens e adultos</p></li>
+    </ol>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 02 Proposta</span><span class="net-folio__num">13</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--green" data-label="Como ler um código" data-screen-label="14" data-archetype="anatomy" data-speaker-notes="Anatomia. Um código desmontado em partes, cada uma com sua cor e o que significa. Serve para códigos de habilidade, de turma ou de unidade. O exemplo vem do material de referência: valide com a equipe pedagógica.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">02 · Currículo</p><h2 class="net-title net-in" style="--net-s:1">Como ler o código de uma habilidade</h2></header>
+  <div class="net-body">
+    <div class="net-code" role="img" aria-label="Código de exemplo SESC.EM13LGG101.ART.H1, desmontado em quatro partes">
+      <div class="net-code__part net-pop" style="--net-s:2;--net-chip:var(--rse-brand-blue-light)"><span class="net-code__chip">SESC</span><span class="net-code__label">Currículo da Rede<small>Prefixo comum</small></span></div>
+      <span class="net-code__dot" aria-hidden="true">.</span>
+      <div class="net-code__part net-pop" style="--net-s:3;--net-chip:var(--rse-brand-green-light)"><span class="net-code__chip">EM13LGG101</span><span class="net-code__label">Habilidade da BNCC<small>Ensino Médio, Linguagens, nº 101</small></span></div>
+      <span class="net-code__dot" aria-hidden="true">.</span>
+      <div class="net-code__part net-pop" style="--net-s:4;--net-chip:var(--rse-brand-pink-light)"><span class="net-code__chip">ART</span><span class="net-code__label">Componente<small>Arte</small></span></div>
+      <span class="net-code__dot" aria-hidden="true">.</span>
+      <div class="net-code__part net-pop" style="--net-s:5;--net-chip:var(--rse-brand-orange-light)"><span class="net-code__chip">H1</span><span class="net-code__label">Desdobramento<small>Primeiro nível da Rede</small></span></div>
+    </div>
+    <p class="net-code__note net-ds net-in" style="--net-s:6"><x-import component-from-global-scope="RSE.Badge" tone="info">Exemplo do material de referência: valide antes de usar</x-import></p>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 02 Proposta</span><span class="net-folio__num">14</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--green" data-label="Uma atividade" data-screen-label="15" data-archetype="practice" data-speaker-notes="Prática. Uma imagem real da atividade e quatro blocos que a explicam: objetivo, habilidade, tempo e avaliação. Mostre a proposta acontecendo, não descrita.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">02 · Na prática</p><h2 class="net-title net-in" style="--net-s:1">Como a proposta chega à aula</h2></header>
+  <div class="net-body">
+    <div class="net-practice">
+      <figure class="net-frame net-in-l" style="--net-s:2"><span class="net-frame__badge net-ds"><x-import component-from-global-scope="RSE.Tag" color="green">[Etapa · componente]</x-import></span><image-slot id="net-practice" shape="rect" placeholder="Foto da atividade em sala"></image-slot></figure>
+      <div class="net-stack">
+        <div class="net-block net-in-r" style="--net-s:3"><span class="net-block__icon"><x-import component-from-global-scope="RSE.Icon" name="target" size="40"></x-import></span><div><h3 class="net-h3">Objetivo</h3><p>[O que o estudante aprende.]</p></div></div>
+        <div class="net-block net-in-r" style="--net-s:4"><span class="net-block__icon"><x-import component-from-global-scope="RSE.Icon" name="bookmark" size="40"></x-import></span><div><h3 class="net-h3">Habilidade</h3><p>[Código e descrição curta.]</p></div></div>
+        <div class="net-block net-in-r" style="--net-s:5"><span class="net-block__icon"><x-import component-from-global-scope="RSE.Icon" name="clock" size="40"></x-import></span><div><h3 class="net-h3">Tempo</h3><p>[Número de aulas.]</p></div></div>
+        <div class="net-block net-in-r" style="--net-s:6"><span class="net-block__icon"><x-import component-from-global-scope="RSE.Icon" name="clipboard-check" size="40"></x-import></span><div><h3 class="net-h3">Avaliação</h3><p>[Como a aprendizagem aparece.]</p></div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 02 Proposta</span><span class="net-folio__num">15</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<!-- ═══════════ 03 COMO FUNCIONA (rosa) ═══════════ -->
+<section class="net-slide net-ch--pink" data-label="03 Como funciona" data-screen-label="16" data-archetype="section" data-speaker-notes="Divisor de capítulo. Não há padrão oficial rosa no design system: o campo é cor chapada e a moldura rosa do cubo entra estourada à direita.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-divider">
+    <div class="net-pattern net-pattern--pink" aria-hidden="true"></div>
+    <div class="net-motif" style="right:-240px;top:40px;width:1100px;height:1100px" aria-hidden="true"><x-import component-from-global-scope="RSE.BrandMotif" variant="frame" hue="original" size="1100"></x-import></div>
+    <div class="net-panel net-divider__panel net-in-l">
+      <span class="net-selo net-divider__selo" role="img" aria-label="Rede Sesc de Educação"></span>
+      <p class="net-divider__num">03<span></span></p>
+      <h2 class="net-h1 net-in" style="--net-s:2">Como funciona</h2>
+      <p class="net-lead net-in" style="--net-s:3">Sistemas, dados e a jornada de quem estuda.</p>
+      <ul class="net-divider__list net-in" style="--net-s:4"><li>Ecossistema</li><li>Jornada</li><li>Comparação</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="net-slide net-slide--field net-ch--pink" data-label="Ecossistema" data-screen-label="17" data-archetype="ecosystem" data-speaker-notes="Ecossistema. Quem está no centro e com que sistemas se relaciona. As linhas cheias são as conexões principais. Sab.IA é a plataforma de aprendizagem; matrícula e rematrícula acontecem no Portal TOTVS. Os nomes entre colchetes são exemplo.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">03 · Ecossistema</p><h2 class="net-title net-in" style="--net-s:1">Um centro, vários sistemas conectados</h2></header>
+  <div class="net-hub">
+    <svg class="net-hub__lines" viewbox="0 0 1752 620" aria-hidden="true" focusable="false">
+      <line class="net-hub__line" x1="876" y1="310" x2="480" y2="64"></line>
+      <line class="net-hub__line net-hub__line--strong" x1="876" y1="310" x2="480" y2="310"></line>
+      <line class="net-hub__line" x1="876" y1="310" x2="480" y2="556"></line>
+      <line class="net-hub__line" x1="876" y1="310" x2="1272" y2="64"></line>
+      <line class="net-hub__line net-hub__line--strong" x1="876" y1="310" x2="1272" y2="310"></line>
+      <line class="net-hub__line" x1="876" y1="310" x2="1272" y2="556"></line>
+    </svg>
+    <div class="net-hub__center net-pop" style="--net-s:2"><x-import component-from-global-scope="RSE.Icon" name="users" size="64"></x-import><p class="net-h3">Estudante e família</p></div>
+    <div class="net-node net-in-l" style="left:0;top:0;--net-s:3"><span class="net-node__icon"><x-import component-from-global-scope="RSE.Icon" name="layout-dashboard" size="40"></x-import></span><div><h3 class="net-h3">[Sistema de gestão]</h3><p>Turmas, notas e frequência</p></div></div>
+    <div class="net-node net-node--focus net-node--stack net-in-l" style="left:0;top:246px;--net-s:4"><x-import component-from-global-scope="RSESabiaLogo" class-name="net-node__logo"></x-import><p>Plataforma de aprendizagem</p></div>
+    <div class="net-node net-in-l" style="left:0;top:492px;--net-s:5"><span class="net-node__icon"><x-import component-from-global-scope="RSE.Icon" name="book-open" size="40"></x-import></span><div><h3 class="net-h3">[Biblioteca]</h3><p>Acervo e empréstimos</p></div></div>
+    <div class="net-node net-in-r" style="left:1272px;top:0;--net-s:3"><span class="net-node__icon"><x-import component-from-global-scope="RSE.Icon" name="credit-card" size="40"></x-import></span><div><h3 class="net-h3">[Financeiro]</h3><p>Mensalidades e bolsas</p></div></div>
+    <div class="net-node net-node--focus net-in-r" style="left:1272px;top:246px;--net-s:4"><span class="net-node__icon"><x-import component-from-global-scope="RSE.Icon" name="log-in" size="40"></x-import></span><div><h3 class="net-h3">Portal TOTVS</h3><p>Matrícula e rematrícula</p></div></div>
+    <div class="net-node net-in-r" style="left:1272px;top:492px;--net-s:5"><span class="net-node__icon"><x-import component-from-global-scope="RSE.Icon" name="file-check" size="40"></x-import></span><div><h3 class="net-h3">[Assinatura]</h3><p>Contratos e termos</p></div></div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 03 Como funciona</span><span class="net-folio__num">17</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--pink" data-label="Jornada do estudante" data-screen-label="18" data-archetype="journey" data-speaker-notes="Jornada. Seis momentos em ordem, a linha se desenha da esquerda para a direita. O passo escuro é onde a proposta atua. A faixa amarela guarda a regra que o público precisa levar.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">03 · Jornada</p><h2 class="net-title net-in" style="--net-s:1">A jornada de quem estuda na Rede</h2></header>
+  <div class="net-body">
+    <div class="net-journey-wrap">
+    <span class="net-journey__line net-grow-x" style="--net-s:1" aria-hidden="true"></span>
+    <ol class="net-journey">
+      <li class="net-journey__step net-pop" style="--net-s:2"><span class="net-journey__icon"><x-import component-from-global-scope="RSE.Icon" name="search" size="48"></x-import></span><h3 class="net-h3">Interesse</h3><p>Conhece a escola</p></li>
+      <li class="net-journey__step net-pop" style="--net-s:3"><span class="net-journey__icon"><x-import component-from-global-scope="RSE.Icon" name="log-in" size="48"></x-import></span><h3 class="net-h3">Matrícula</h3><p>No Portal TOTVS</p></li>
+      <li class="net-journey__step net-pop" style="--net-s:4"><span class="net-journey__icon"><x-import component-from-global-scope="RSE.Icon" name="heart" size="48"></x-import></span><h3 class="net-h3">Acolhimento</h3><p>Primeiras semanas</p></li>
+      <li class="net-journey__step net-journey__step--focus net-pop" style="--net-s:5"><span class="net-journey__icon"><x-import component-from-global-scope="RSE.Icon" name="book-open" size="48"></x-import></span><h3 class="net-h3">Aprendizagem</h3><p>Aulas e Sab.IA</p></li>
+      <li class="net-journey__step net-pop" style="--net-s:6"><span class="net-journey__icon"><x-import component-from-global-scope="RSE.Icon" name="chart-column" size="48"></x-import></span><h3 class="net-h3">Acompanhamento</h3><p>Devolutivas</p></li>
+      <li class="net-journey__step net-pop" style="--net-s:7"><span class="net-journey__icon"><x-import component-from-global-scope="RSE.Icon" name="award" size="48"></x-import></span><h3 class="net-h3">Conclusão</h3><p>Certificação</p></li>
+    </ol>
+    </div>
+    <p class="net-callout net-in" style="--net-s:8"><x-import component-from-global-scope="RSE.Icon" name="info" size="44"></x-import><span>Matrícula e rematrícula acontecem no Portal TOTVS. A Sab.IA é onde se aprende.</span></p>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 03 Como funciona</span><span class="net-folio__num">18</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--pink" data-label="Comparação" data-screen-label="19" data-archetype="data-table" data-speaker-notes="Comparação. Poucas linhas, a coluna da proposta em destaque e selos de status do design system onde a resposta é qualitativa. Mais de seis linhas vai para o anexo.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">03 · Comparação</p><h2 class="net-title net-in" style="--net-s:1">O que muda na rotina da escola</h2></header>
+  <div class="net-body net-ds net-in" style="--net-s:2">
+    <table class="net-table">
+      <thead><tr><th scope="col">Critério</th><th scope="col">Hoje</th><th scope="col" class="net-table__focus">Com a proposta</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Matrícula</th><td>[00 dias, em papel]</td><td class="net-table__focus">[00 dias, no Portal TOTVS]</td></tr>
+        <tr><th scope="row">Frequência</th><td><x-import component-from-global-scope="RSE.Badge" tone="warning">Parcial</x-import></td><td class="net-table__focus"><x-import component-from-global-scope="RSE.Badge" tone="success">Diária e integrada</x-import></td></tr>
+        <tr><th scope="row">Notas</th><td><x-import component-from-global-scope="RSE.Badge" tone="danger">Em planilhas</x-import></td><td class="net-table__focus"><x-import component-from-global-scope="RSE.Badge" tone="success">No sistema</x-import></td></tr>
+        <tr><th scope="row">Relatórios</th><td>[Fim do semestre]</td><td class="net-table__focus">[Quando a escola precisa]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 03 Como funciona</span><span class="net-folio__num">19</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<!-- ═══════════ 04 IMPLANTAÇÃO (laranja) ═══════════ -->
+<section class="net-slide net-ch--orange" data-label="04 Implantação" data-screen-label="20" data-archetype="section" data-speaker-notes="Divisor de capítulo. Padrão oficial laranja e o mesmo painel dos outros capítulos.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-divider">
+    <div class="net-pattern net-pattern--orange" aria-hidden="true"></div>
+    <div class="net-panel net-divider__panel net-in-l">
+      <span class="net-selo net-divider__selo" role="img" aria-label="Rede Sesc de Educação"></span>
+      <p class="net-divider__num">04<span></span></p>
+      <h2 class="net-h1 net-in" style="--net-s:2">Implantação</h2>
+      <p class="net-lead net-in" style="--net-s:3">Etapas, prazos e o que cada regional precisa.</p>
+      <ul class="net-divider__list net-in" style="--net-s:4"><li>Processo</li><li>Mapa</li><li>Cronograma</li><li>Requisitos</li><li>Experiências</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="net-slide net-ch--orange" data-label="Processo" data-screen-label="21" data-archetype="process" data-speaker-notes="Processo. Quatro passos em ordem, com seta entre eles. O passo escuro é onde a Rede está agora.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">04 · Processo</p><h2 class="net-title net-in" style="--net-s:1">Quatro passos, um de cada vez</h2></header>
+  <div class="net-body">
+    <ol class="net-process">
+      <li class="net-step net-in" style="--net-s:2"><span class="net-step__num">1</span><h3 class="net-h2">Escutar</h3><p>Ouvir escolas e regionais sobre o que já funciona.</p><p class="net-step__badge net-ds"><x-import component-from-global-scope="RSE.Badge" tone="success">Concluído</x-import></p></li>
+      <li class="net-step net-step--active net-in" style="--net-s:3"><span class="net-step__num">2</span><h3 class="net-h2">Construir</h3><p>Desenhar com quem vai usar. Estamos aqui.</p><p class="net-step__badge net-ds"><x-import component-from-global-scope="RSE.Badge" tone="warning">Agora</x-import></p></li>
+      <li class="net-step net-in" style="--net-s:4"><span class="net-step__num">3</span><h3 class="net-h2">Experimentar</h3><p>Testar em escolas piloto antes de ampliar.</p><p class="net-step__badge net-ds"><x-import component-from-global-scope="RSE.Badge" tone="neutral">Próximo</x-import></p></li>
+      <li class="net-step net-in" style="--net-s:5"><span class="net-step__num">4</span><h3 class="net-h2">Evoluir</h3><p>Ajustar com dados e devolutivas.</p><p class="net-step__badge net-ds"><x-import component-from-global-scope="RSE.Badge" tone="neutral">Depois</x-import></p></li>
+    </ol>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">21</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--orange" data-label="Mapa da Rede" data-screen-label="22" data-archetype="network-map" data-speaker-notes="Mapa. Um quadrado por UF, na posição aproximada do mapa. Três estados e quem ainda não começou. Os status deste exemplo são fictícios: troque pelos reais.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">04 · Adesão</p><h2 class="net-title net-in" style="--net-s:1">Onde a implantação já começou</h2></header>
+  <div class="net-body">
+    <div class="net-map-wrap">
+      <div class="net-map" role="img" aria-label="Mapa em mosaico das 27 UFs com status de adesão de exemplo, fictícios">
+        <span class="net-tile net-tile--b net-pop" style="grid-area:1/2;--net-s:1">RR</span><span class="net-tile net-tile--c net-pop" style="grid-area:1/4;--net-s:1">AP</span>
+        <span class="net-tile net-tile--a net-pop" style="grid-area:2/1;--net-s:2">AC</span><span class="net-tile net-tile--a net-pop" style="grid-area:2/2;--net-s:2">AM</span><span class="net-tile net-pop" style="grid-area:2/3;--net-s:2">PA</span><span class="net-tile net-tile--b net-pop" style="grid-area:2/5;--net-s:2">MA</span><span class="net-tile net-tile--c net-pop" style="grid-area:2/6;--net-s:2">CE</span><span class="net-tile net-tile--a net-pop" style="grid-area:2/7;--net-s:2">RN</span>
+        <span class="net-tile net-pop" style="grid-area:3/2;--net-s:3">RO</span><span class="net-tile net-tile--b net-pop" style="grid-area:3/3;--net-s:3">MT</span><span class="net-tile net-tile--a net-pop" style="grid-area:3/4;--net-s:3">TO</span><span class="net-tile net-tile--c net-pop" style="grid-area:3/5;--net-s:3">PI</span><span class="net-tile net-pop" style="grid-area:3/6;--net-s:3">PE</span><span class="net-tile net-tile--b net-pop" style="grid-area:3/7;--net-s:3">PB</span>
+        <span class="net-tile net-tile--c net-pop" style="grid-area:4/3;--net-s:4">MS</span><span class="net-tile net-tile--a net-pop" style="grid-area:4/4;--net-s:4">GO</span><span class="net-tile net-tile--b net-pop" style="grid-area:4/5;--net-s:4">DF</span><span class="net-tile net-pop" style="grid-area:4/6;--net-s:4">BA</span><span class="net-tile net-tile--a net-pop" style="grid-area:4/7;--net-s:4">AL</span>
+        <span class="net-tile net-tile--b net-pop" style="grid-area:5/4;--net-s:5">SP</span><span class="net-tile net-tile--a net-pop" style="grid-area:5/5;--net-s:5">MG</span><span class="net-tile net-tile--c net-pop" style="grid-area:5/6;--net-s:5">ES</span><span class="net-tile net-pop" style="grid-area:5/7;--net-s:5">SE</span>
+        <span class="net-tile net-tile--a net-pop" style="grid-area:6/4;--net-s:6">PR</span><span class="net-tile net-tile--b net-pop" style="grid-area:6/5;--net-s:6">RJ</span>
+        <span class="net-tile net-tile--c net-pop" style="grid-area:7/3;--net-s:7">RS</span><span class="net-tile net-pop" style="grid-area:7/4;--net-s:7">SC</span>
+      </div>
+      <ul class="net-legend">
+        <li class="net-in" style="--net-s:3"><span class="net-tile net-tile--a" aria-hidden="true"></span><b>00</b><span>Em operação</span></li>
+        <li class="net-in" style="--net-s:4"><span class="net-tile net-tile--b" aria-hidden="true"></span><b>00</b><span>Em implantação</span></li>
+        <li class="net-in" style="--net-s:5"><span class="net-tile net-tile--c" aria-hidden="true"></span><b>00</b><span>Adesão confirmada</span></li>
+        <li class="net-in" style="--net-s:6"><span class="net-tile" aria-hidden="true"></span><b>00</b><span>Ainda não iniciaram</span></li>
+        <li class="net-ds net-in" style="--net-s:7;display:block"><x-import component-from-global-scope="RSE.Badge" tone="warning">Status fictícios: troque pelos reais</x-import></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">22</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-slide--split net-ch--orange" data-label="Na escola" data-screen-label="23" data-archetype="image-split" data-speaker-notes="Imagem e texto. Metade foto real, metade uma ideia curta. Use para aproximar o público da escola. A faixa de cor marca o capítulo.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <span class="net-split-field" aria-hidden="true"></span>
+  <p class="net-tag net-in" style="align-self:flex-start">04 · Na escola</p>
+  <h2 class="net-h1 net-in" style="--net-s:1">[Uma frase sobre o que se vê na foto]</h2>
+  <p class="net-lead net-in" style="--net-s:2">[Escola, cidade e regional. Uma linha de contexto.]</p>
+  <div class="net-split-media"><image-slot id="net-split" shape="rect" placeholder="Foto da escola, estudantes em atividade"></image-slot></div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">23</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--orange" data-label="Cronograma" data-screen-label="24" data-archetype="roadmap" data-speaker-notes="Cronograma. Uma linha por frente, barras que crescem no tempo. Escuro é o que já terminou, a cor cheia é o que acontece agora, a cor clara é o que vem.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">04 · Cronograma</p><h2 class="net-title net-in" style="--net-s:1">O ano em quatro trimestres</h2></header>
+  <div class="net-body">
+    <div class="net-gantt">
+      <span></span><span class="net-gantt__head net-in" style="--net-s:1">1º trimestre</span><span class="net-gantt__head net-in" style="--net-s:1">2º trimestre</span><span class="net-gantt__head net-in" style="--net-s:1">3º trimestre</span><span class="net-gantt__head net-in" style="--net-s:1">4º trimestre</span>
+      <span class="net-gantt__row net-in" style="--net-s:2">Escuta</span><span class="net-gantt__bar net-gantt__bar--done net-grow-x" style="grid-column:2 / 3;--net-s:2">Concluída</span>
+      <span class="net-gantt__row net-in" style="--net-s:3">Formação</span><span class="net-gantt__bar net-gantt__bar--focus net-grow-x" style="grid-column:2 / 5;--net-s:3">Encontros mensais</span>
+      <span class="net-gantt__row net-in" style="--net-s:4">Piloto</span><span class="net-gantt__bar net-gantt__bar--focus net-grow-x" style="grid-column:3 / 5;--net-s:4">[00] escolas</span>
+      <span class="net-gantt__row net-in" style="--net-s:5">Ampliação</span><span class="net-gantt__bar net-grow-x" style="grid-column:4 / 6;--net-s:5">Toda a Rede</span>
+      <span class="net-gantt__row net-in" style="--net-s:6">Avaliação</span><span class="net-gantt__bar net-grow-x" style="grid-column:5 / 6;--net-s:6">Relatório</span>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">24</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--orange" data-label="Experiência em destaque" data-screen-label="25" data-archetype="case" data-speaker-notes="Caso. Uma escola, o que fez e o que mudou, em dois números. O cartão escuro sobrepõe a foto para dar profundidade. Confirme dados e autorização de imagem.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">04 · Experiência</p><h2 class="net-title net-in" style="--net-s:1">[Escola] mostra o caminho</h2></header>
+  <div class="net-body">
+    <div class="net-case">
+      <figure class="net-frame net-in-l" style="--net-s:2"><image-slot id="net-case" shape="rect" placeholder="Foto da experiência"></image-slot></figure>
+      <div class="net-case__card net-in-r" style="--net-s:3">
+        <p class="net-ds"><x-import component-from-global-scope="RSE.Tag" color="orange">[Regional · cidade]</x-import></p>
+        <h3 class="net-h2">[O que a escola fez, em uma frase.]</h3>
+        <ul class="net-case__facts"><li><b>00%</b>[o que mudou]</li><li><b>00</b>[o que mudou]</li></ul>
+      </div>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">25</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--orange" data-label="Requisitos" data-screen-label="26" data-archetype="checklist" data-speaker-notes="Requisitos. O que cada regional precisa ter, com o status de cada item em selos do design system. O painel ao lado resume quantos itens estão prontos.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">04 · Requisitos</p><h2 class="net-title net-in" style="--net-s:1">O que cada regional precisa ter</h2></header>
+  <div class="net-body net-ds">
+    <div class="net-checks-wrap">
+      <ul class="net-checks">
+        <li class="net-check net-in" style="--net-s:2"><x-import component-from-global-scope="RSE.Icon" name="users" size="36"></x-import><span>Ponto focal nomeado</span><x-import component-from-global-scope="RSE.Badge" tone="success">Pronto</x-import></li>
+        <li class="net-check net-in" style="--net-s:2"><x-import component-from-global-scope="RSE.Icon" name="wifi-off" size="36"></x-import><span>Conectividade nas escolas</span><x-import component-from-global-scope="RSE.Badge" tone="warning">Em curso</x-import></li>
+        <li class="net-check net-in" style="--net-s:3"><x-import component-from-global-scope="RSE.Icon" name="id-card" size="36"></x-import><span>Cadastro de estudantes</span><x-import component-from-global-scope="RSE.Badge" tone="success">Pronto</x-import></li>
+        <li class="net-check net-in" style="--net-s:3"><x-import component-from-global-scope="RSE.Icon" name="graduation-cap" size="36"></x-import><span>Equipe formada</span><x-import component-from-global-scope="RSE.Badge" tone="warning">Em curso</x-import></li>
+        <li class="net-check net-in" style="--net-s:4"><x-import component-from-global-scope="RSE.Icon" name="file-text" size="36"></x-import><span>Termo de adesão</span><x-import component-from-global-scope="RSE.Badge" tone="success">Pronto</x-import></li>
+        <li class="net-check net-in" style="--net-s:4"><x-import component-from-global-scope="RSE.Icon" name="calendar" size="36"></x-import><span>Calendário aprovado</span><x-import component-from-global-scope="RSE.Badge" tone="neutral">A fazer</x-import></li>
+        <li class="net-check net-in" style="--net-s:5"><x-import component-from-global-scope="RSE.Icon" name="shield-check" size="36"></x-import><span>Perfis de acesso</span><x-import component-from-global-scope="RSE.Badge" tone="neutral">A fazer</x-import></li>
+        <li class="net-check net-in" style="--net-s:5"><x-import component-from-global-scope="RSE.Icon" name="message-circle" size="36"></x-import><span>Comunicação às famílias</span><x-import component-from-global-scope="RSE.Badge" tone="neutral">A fazer</x-import></li>
+      </ul>
+      <div class="net-gauge net-in-r" style="--net-s:3;--net-v:.375">
+        <p class="net-eyebrow">Itens prontos</p>
+        <p class="net-gauge__num">3/8</p>
+        <div class="net-gauge__track" aria-hidden="true"><div class="net-gauge__fill net-grow-x" style="--net-s:6"></div></div>
+        <p>[Regional de exemplo]. Atualize a cada encontro.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">26</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-ch--orange" data-label="Narrativa visual" data-screen-label="27" data-archetype="gallery" data-speaker-notes="Galeria. Quatro imagens contam uma sequência. A maior abre a história. Legendas ficam nas notas, não sobre a foto.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">04 · Narrativa visual</p><h2 class="net-title net-in" style="--net-s:1">[Um dia de implantação em quatro imagens]</h2></header>
+  <div class="net-body">
+    <div class="net-gallery">
+      <figure class="net-frame net-pop" style="--net-s:2"><image-slot id="net-gallery-1" shape="rect" placeholder="Imagem principal da sequência"></image-slot></figure>
+      <figure class="net-frame net-pop" style="--net-s:3"><image-slot id="net-gallery-2" shape="rect" placeholder="Imagem 2"></image-slot></figure>
+      <figure class="net-frame net-pop" style="--net-s:4"><image-slot id="net-gallery-3" shape="rect" placeholder="Imagem 3"></image-slot></figure>
+      <figure class="net-frame net-pop" style="--net-s:5"><image-slot id="net-gallery-4" shape="rect" placeholder="Imagem 4"></image-slot></figure>
+    </div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · 04 Implantação</span><span class="net-folio__num">27</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<!-- ═══════════ ENCERRAMENTO (roxo) ═══════════ -->
+<section class="net-slide net-slide--field net-slide--open" data-label="Depoimento" data-screen-label="28" data-archetype="testimonial" data-speaker-notes="Depoimento. Componente Testimonial do design system, com a marca Depoimento de exemplo até entrar uma fala real. Nome, função e escola, e o retrato ao lado. Peça autorização de uso de imagem e de fala; depois tire o atributo example.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-quote">
+    <div>
+      <div class="net-ds net-in" style="--net-s:1"><x-import component-from-global-scope="RSE.Testimonial" example="{{ true }}" quote="[Uma fala real, de até duas linhas, sobre o que mudou na escola.]" name="[Nome e sobrenome]" role="[Função]" unit="[Escola, cidade]"></x-import></div>
+    </div>
+    <div class="net-portrait net-in-r" style="--net-s:2"><image-slot id="net-portrait" shape="rect" placeholder="Retrato de quem fala"></image-slot></div>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · Encerramento</span><span class="net-folio__num">28</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-slide--open" data-label="Próximos passos" data-screen-label="29" data-archetype="next-steps" data-speaker-notes="Próximos passos. Três ações, cada uma com prazo, responsável e o que precisa ser entregue. Termine sempre com quem faz o quê.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="net-head"><p class="net-tag net-in">Próximos passos</p><h2 class="net-title net-in" style="--net-s:1">O que acontece depois desta conversa</h2></header>
+  <div class="net-body">
+    <ol class="net-actions">
+      <li class="net-action net-ch--blue net-in" style="--net-s:2"><p class="net-action__top"><span>01</span><x-import component-from-global-scope="RSE.Icon" name="send" size="48"></x-import></p><h3 class="net-h2">Confirmar adesão</h3><p>Cada regional envia o termo assinado.</p><p class="net-owner"><x-import component-from-global-scope="RSE.Avatar" initials="AB" size="md"></x-import><span>[Responsável]<small>Até [00/00]</small></span></p></li>
+      <li class="net-action net-ch--green net-in" style="--net-s:3"><p class="net-action__top"><span>02</span><x-import component-from-global-scope="RSE.Icon" name="users" size="48"></x-import></p><h3 class="net-h2">Indicar o ponto focal</h3><p>Uma pessoa por regional para o piloto.</p><p class="net-owner"><x-import component-from-global-scope="RSE.Avatar" initials="CD" size="md"></x-import><span>[Responsável]<small>Até [00/00]</small></span></p></li>
+      <li class="net-action net-ch--orange net-in" style="--net-s:4"><p class="net-action__top"><span>03</span><x-import component-from-global-scope="RSE.Icon" name="calendar-check" size="48"></x-import></p><h3 class="net-h2">Agendar a formação</h3><p>Primeiro encontro com as equipes.</p><p class="net-owner"><x-import component-from-global-scope="RSE.Avatar" initials="EF" size="md"></x-import><span>[Responsável]<small>Até [00/00]</small></span></p></li>
+    </ol>
+    <p class="net-callout net-callout--flow net-in" style="--net-s:6"><x-import component-from-global-scope="RSE.Icon" name="calendar" size="44"></x-import><span>Próximo encontro: [00/00], [horário], [local ou link].</span></p>
+  </div>
+  <footer class="net-folio"><span><b>[Título curto]</b> · Encerramento</span><span class="net-folio__num">29</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-slide--ink net-slide--open" data-label="Convite" data-screen-label="30" data-archetype="ask" data-speaker-notes="Pedido. Uma frase com o que você precisa do público, e os canais de contato logo abaixo, em amarelo. O cubo vazado entra pela direita.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="net-motif" style="right:-200px;top:-140px;width:860px;height:860px" aria-hidden="true"><x-import component-from-global-scope="RSE.BrandMotif" variant="hollow" hue="original" size="860"></x-import></div>
+  <div class="net-ask">
+    <p class="net-eyebrow net-in">O que pedimos</p>
+    <h2 class="net-display net-display--sm net-in" style="--net-s:1">[O pedido ao público, em uma frase.]</h2>
+  </div>
+  <ul class="net-contact">
+    <li class="net-in" style="--net-s:3"><x-import component-from-global-scope="RSE.Icon" name="mail" size="40"></x-import><span>[email da área]</span></li>
+    <li class="net-in" style="--net-s:4"><x-import component-from-global-scope="RSE.Icon" name="phone" size="40"></x-import><span>[telefone]</span></li>
+    <li class="net-in" style="--net-s:5"><x-import component-from-global-scope="RSE.Icon" name="message-circle" size="40"></x-import><span>[canal interno]</span></li>
+  </ul>
+  <footer class="net-folio"><span><b>[Título curto]</b> · Encerramento</span><span class="net-folio__num">30</span><span class="net-selo" role="img" aria-label="Rede Sesc de Educação"></span></footer>
+</section>
+
+<section class="net-slide net-slide--purple net-slide--open" data-label="Encerramento" data-screen-label="31" data-archetype="closing" data-speaker-notes="Encerramento. Fecha como a capa abriu, na faixa roxa. A coluna à direita resume a apresentação: uma faixa de cubos por capítulo, na ordem e na cor de cada um. Os cubos são gerados pelo design system a partir das construções oficiais, não são arte entregue pelo Sesc. Azul, verde e rosa usam as cores fornecidas dos motivos; a faixa laranja usa a rampa laranja derivada pelo sistema.">
+  <div class="net-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <x-import component-from-global-scope="RSEReferenceLogo" tone="white" class-name="net-logo net-fade" hint-size="242px,104px"></x-import>
+  <div class="net-close">
+    <p class="net-eyebrow net-in">Obrigado</p>
+    <p class="net-display net-display--sm net-in" style="--net-s:1">Aprender para a vida acontecer.</p>
+    <p class="net-meta net-in" style="--net-s:2"><span>[Nome de quem apresenta]</span><span>[email da área]</span></p>
+  </div>
+  <div class="net-close-field" aria-hidden="true">
+    <div class="net-close-band" style="--net-s:0"><x-import component-from-global-scope="RSE.MotifPattern" shape="cube" hue="blue" layout="grid" width="{{ 640 }}" height="{{ 214 }}" cell="{{ 214 }}" gap="{{ 0 }}" fill="{{ 1 }}" opacity="{{ 1 }}" seed="{{ 3 }}" animate="none"></x-import></div>
+    <div class="net-close-band" style="--net-s:1"><x-import component-from-global-scope="RSE.MotifPattern" shape="cube" hue="green" layout="grid" width="{{ 640 }}" height="{{ 214 }}" cell="{{ 214 }}" gap="{{ 0 }}" fill="{{ 1 }}" opacity="{{ 1 }}" seed="{{ 4 }}" animate="none"></x-import></div>
+    <div class="net-close-band" style="--net-s:2"><x-import component-from-global-scope="RSE.MotifPattern" shape="cube" hue="pink" layout="grid" width="{{ 640 }}" height="{{ 214 }}" cell="{{ 214 }}" gap="{{ 0 }}" fill="{{ 1 }}" opacity="{{ 1 }}" seed="{{ 5 }}" animate="none"></x-import></div>
+    <div class="net-close-band" style="--net-s:3"><x-import component-from-global-scope="RSE.MotifPattern" shape="cube" hue="orange" layout="grid" width="{{ 640 }}" height="{{ 214 }}" cell="{{ 214 }}" gap="{{ 0 }}" fill="{{ 1 }}" opacity="{{ 1 }}" seed="{{ 6 }}" animate="none"></x-import></div>
+  </div>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

@@ -109,9 +109,20 @@ Full checklist: [docs/recipes.md](docs/recipes.md#building-a-page--the-checklist
 
 ## Building artwork
 
-Start at [DESIGN.md](DESIGN.md), written for any stack. In this repo: decks from
-`templates/institutional-deck/`, posters from `starters/poster.html`. Palette colour only, no stock
+Start at [DESIGN.md](DESIGN.md), written for any stack. In this repo: short editorial decks (one
+idea per canvas) from `templates/institutional-deck/`, internal Rede presentations and decks
+generated from content from `templates/network-deck/`, posters from `starters/poster.html`. Palette colour only, no stock
 or generated photography, one focal construction. Details: [docs/recipes.md](docs/recipes.md#building-artwork-in-html).
+
+## Possibility kits (optional)
+
+A possibility kit is a template that ships many archetypes, the grammar that combines them and one
+worked example, so a whole piece can be generated from content quickly. It is one way to start,
+never a gate: websites, single HTML pages, artifacts, dashboards and posters keep their own routes
+above, and anything can be designed from scratch inside the invariants. Use a kit when it fits the
+job; leave it, mix it or invent beyond it when it does not. Today there is one, for decks:
+`templates/network-deck/`. More about the pattern:
+[docs/composition/generative-ui.md](docs/composition/generative-ui.md#possibility-kits-one-optional-pattern).
 
 ## Changing a component
 
