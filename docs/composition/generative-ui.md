@@ -20,11 +20,23 @@ Every parametric object accepts a small set of brand parameters that map directl
 system's tokens — keeping surfaces solid, accessible, and consistent without custom colour math:
 
 - **`segment`**: `'infantil' | 'fundamental' | 'medio' | 'eja'` — sets editorial tone guidance and
-  suggests a default palette family (`green`, `blue`, `orange`, `purple`), which can be overridden.
+  suggests a default palette family, the one print uses, which can be overridden.
+- **`series`**, **`area`**, **`stage`**, **`volume`** (optional): place the object in a book. They map
+  to the teaching context of [../learning.md](../learning.md), as below.
 - **`hue`**: `'purple' | 'green' | 'blue' | 'pink' | 'orange' | 'yellow'` — selects the palette
   family (`--rse-color-tint-<hue>`, `--rse-color-tint-<hue>-ink`, `--rse-brand-<hue>`).
 - **`motion`**: `'full' | 'reduced'` — maps to `data-rse-motion`; reduced mode disables travel and
   looping while keeping every interaction complete and readable.
+
+| `segment` | `series` | Default `hue` | Teaching context |
+| --- | --- | --- | --- |
+| `infantil` | | `pink` | `data-rse-segment="ei"`, with `data-rse-stage` from `stage` |
+| `medio` | 1, 2, 3 | `blue`, `purple`, `yellow` | `data-rse-segment="em1"`, `"em2"`, `"em3"`, with `data-rse-area` from `area` |
+| `medio` | none | `blue` | None: plain RSE |
+| `fundamental` | | `green` | None until 2027 |
+| `eja` | | `orange` | None until 2027 |
+
+`volume` becomes `data-rse-volume`. An explicit `hue` always wins over the default.
 
 ## Parametric learning-object kinds (Tier 2)
 

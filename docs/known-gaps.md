@@ -47,6 +47,10 @@ repeating any of these to a user.
 11. **Reduced-motion coverage:** `Skeleton` and `MotifLoader` (and `Spinner` via it) are both
     `.rse-motion-managed`, implementing explicit reduced-motion behaviour (`Skeleton` switches to a
     static sunken surface; `MotifLoader` removes travel and keeps a slower opacity-only build).
+12. **Teaching material: what FTD has not supplied.** The Educação Infantil cube and mesh are derived by
+    us from the print guide; replace them when FTD sends the vector. The subject emblems and the
+    official action icons are absent (Lucide stands in). Montserrat replaces Filson and Cabrito until
+    there is a web licence. Fundamental and EJA have no context yet: their books are due in 2027.
 
 The six default BrandMotif colours are derived palette assignments, including normalized ramps
 for green, blue and pink. The source files remain untouched; use `hue="original"` for supplied

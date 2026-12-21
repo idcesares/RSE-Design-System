@@ -1,0 +1,119 @@
+{
+  "$description": "Which token fills each slot in each teaching context. Aliases only: literal colours live in learning.tokens.json.",
+  "common": {
+    "common": "{rse.brand.indigo}",
+    "cream": "{rse.learning.cream}",
+    "teacher": "{rse.learning.teacher}",
+    "right": "{rse.learning.right}",
+    "wrong": "{rse.learning.wrong}",
+    "white": "{rse.learning.white}",
+    "key": "{rse.brand.indigo}",
+    "key-text": "{rse.brand.indigo}",
+    "key-plate": "{rse.learning.indigo-tint-hover}",
+    "on-key": "{rse.learning.white}"
+  },
+  "segments": {
+    "ei": {
+      "segment-light": "{rse.brand.pink-light}",
+      "segment": "{rse.brand.pink}",
+      "segment-dark": "{rse.brand.pink-dark}"
+    },
+    "em1": {
+      "segment-light": "{rse.brand.blue-light}",
+      "segment": "{rse.brand.blue}",
+      "segment-dark": "{rse.brand.blue-dark}"
+    },
+    "em2": {
+      "segment-light": "{rse.brand.purple-light}",
+      "segment": "{rse.brand.purple}",
+      "segment-dark": "{rse.brand.purple-dark}"
+    },
+    "em3": {
+      "segment-light": "{rse.brand.yellow-light}",
+      "segment": "{rse.brand.yellow}",
+      "segment-dark": "{rse.brand.yellow-dark}"
+    }
+  },
+  "areas": {
+    "lct": {
+      "key": "{rse.learning.area-lct}",
+      "key-text": "{rse.learning.area-lct-text}",
+      "key-plate": "{rse.learning.area-lct-plate}"
+    },
+    "mat": {
+      "key": "{rse.learning.area-mat}",
+      "key-text": "{rse.learning.area-mat-text}",
+      "key-plate": "{rse.learning.area-mat-plate}"
+    },
+    "cnt": {
+      "key": "{rse.learning.area-cnt}",
+      "key-text": "{rse.learning.area-cnt-text}",
+      "key-plate": "{rse.learning.area-cnt-plate}"
+    },
+    "chs": {
+      "key": "{rse.learning.area-chs}",
+      "key-text": "{rse.learning.area-chs-text}",
+      "key-plate": "{rse.learning.area-chs-plate}"
+    }
+  },
+  "stages": {
+    "bebes": {
+      "key": "{rse.learning.stage-bebes}",
+      "key-text": "{rse.learning.stage-bebes-text}",
+      "key-plate": "{rse.learning.stage-bebes-plate}",
+      "on-key": "{rse.learning.text}"
+    },
+    "bem-pequenas-1": {
+      "key": "{rse.learning.stage-bem-pequenas-1}",
+      "key-text": "{rse.learning.stage-bem-pequenas-1-text}",
+      "key-plate": "{rse.learning.stage-bem-pequenas-1-plate}",
+      "on-key": "{rse.learning.text}"
+    },
+    "bem-pequenas-2": {
+      "key": "{rse.learning.stage-bem-pequenas-2}",
+      "key-text": "{rse.learning.stage-bem-pequenas-2-text}",
+      "key-plate": "{rse.learning.stage-bem-pequenas-2-plate}"
+    },
+    "pequenas-1": {
+      "key": "{rse.learning.stage-pequenas-1}",
+      "key-text": "{rse.learning.stage-pequenas-1-text}",
+      "key-plate": "{rse.learning.stage-pequenas-1-plate}"
+    },
+    "pequenas-2": {
+      "key": "{rse.learning.stage-pequenas-2}",
+      "key-text": "{rse.learning.stage-pequenas-2-text}",
+      "key-plate": "{rse.learning.stage-pequenas-2-plate}"
+    }
+  },
+  "volumes": {
+    "em": {
+      "1": "{rse.learning.volume-em-1}",
+      "2": "{rse.learning.volume-em-2}",
+      "3": "{rse.learning.volume-em-3}",
+      "4": "{rse.learning.volume-em-4}"
+    },
+    "ei": {
+      "1": "{rse.learning.volume-ei-1}",
+      "2": "{rse.learning.volume-ei-2}"
+    }
+  },
+  "roles": {
+    "primary": "{rse.brand.indigo}",
+    "primary-hover": "{rse.learning.indigo-hover}",
+    "primary-active": "{rse.learning.indigo-active}",
+    "surface-page": "{rse.learning.white}",
+    "surface-card": "{rse.learning.white}",
+    "surface-sunken": "{rse.learning.cream}",
+    "surface-primary-tint": "{rse.learning.indigo-tint}",
+    "surface-primary-tint-hover": "{rse.learning.indigo-tint-hover}",
+    "border-subtle": "{rse.learning.line}",
+    "border-default": "{rse.learning.line}",
+    "border-strong": "{rse.learning.line-strong}",
+    "text-heading": "{rse.learning.text}",
+    "text-body": "{rse.learning.text}",
+    "text-muted": "{rse.learning.text-muted}",
+    "text-on-primary-tint": "{rse.learning.indigo-hover}",
+    "text-link": "{rse.brand.indigo}",
+    "focus-ring": "{rse.brand.indigo}"
+  }
+}

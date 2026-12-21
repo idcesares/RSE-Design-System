@@ -1,0 +1,392 @@
+{
+  "$description": "Teaching material colours, approved with FTD for print. Used only inside a data-rse-segment context (docs/learning.md). Digital values match the print CMYK through Coated FOGRA39.",
+  "rse": {
+    "learning": {
+      "$type": "color",
+      "area-lct": {
+        "$value": "#da5184",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma",
+            "cmyk": "10 80 20 0"
+          }
+        }
+      },
+      "area-lct-text": {
+        "$value": "#b4436d",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-lct-plate": {
+        "$value": "#facacc",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-mat": {
+        "$value": "#df6708",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma",
+            "cmyk": "10 65 100 0"
+          }
+        }
+      },
+      "area-mat-text": {
+        "$value": "#ad5006",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-mat-plate": {
+        "$value": "#fee9b7",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-cnt": {
+        "$value": "#007c5e",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma",
+            "cmyk": "100 30 75 0"
+          }
+        }
+      },
+      "area-cnt-text": {
+        "$value": "#007a5c",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-cnt-plate": {
+        "$value": "#d1eab3",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-chs": {
+        "$value": "#b14d3d",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma",
+            "cmyk": "35 80 80 0"
+          }
+        }
+      },
+      "area-chs-text": {
+        "$value": "#af4c3c",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "area-chs-plate": {
+        "$value": "#fdd1b1",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-bebes": {
+        "$value": "#00adc2",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "80 0 25 0"
+          }
+        }
+      },
+      "stage-bebes-text": {
+        "$value": "#00737f",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-bebes-plate": {
+        "$value": "#cceff3",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-bem-pequenas-1": {
+        "$value": "#ef7c00",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "0 60 100 0"
+          }
+        }
+      },
+      "stage-bem-pequenas-1-text": {
+        "$value": "#a85400",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-bem-pequenas-1-plate": {
+        "$value": "#fce5cc",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-bem-pequenas-2": {
+        "$value": "#1aa537",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "80 0 100 0"
+          }
+        }
+      },
+      "stage-bem-pequenas-2-text": {
+        "$value": "#127a27",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-bem-pequenas-2-plate": {
+        "$value": "#d1edd7",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-pequenas-1": {
+        "$value": "#a7589e",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "40 75 0 0"
+          }
+        }
+      },
+      "stage-pequenas-1-text": {
+        "$value": "#97508f",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-pequenas-1-plate": {
+        "$value": "#eddeec",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-pequenas-2": {
+        "$value": "#4464ad",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "80 60 0 0"
+          }
+        }
+      },
+      "stage-pequenas-2-text": {
+        "$value": "#4464ad",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "stage-pequenas-2-plate": {
+        "$value": "#dae0ef",
+        "$extensions": {
+          "rse": {
+            "source": "derived"
+          }
+        }
+      },
+      "volume-em-1": {
+        "$value": "#cdd409",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "25 0 100 0"
+          }
+        }
+      },
+      "volume-em-2": {
+        "$value": "#f6bed8",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "0 35 0 0"
+          }
+        }
+      },
+      "volume-em-3": {
+        "$value": "#96d1d3",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "45 0 20 0"
+          }
+        }
+      },
+      "volume-em-4": {
+        "$value": "#f7b9a1",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "0 35 35 0"
+          }
+        }
+      },
+      "volume-ei-1": {
+        "$value": "#94c01d",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "50 0 100 0"
+          }
+        }
+      },
+      "volume-ei-2": {
+        "$value": "#fecb00",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "0 20 100 0"
+          }
+        }
+      },
+      "teacher": {
+        "$value": "#e5007e",
+        "$extensions": {
+          "rse": {
+            "source": "print guide",
+            "cmyk": "0 100 0 0"
+          }
+        }
+      },
+      "cream": {
+        "$value": "#eef3db",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "right": {
+        "$value": "#1d9e75",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "wrong": {
+        "$value": "#e24b4a",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "indigo-hover": {
+        "$value": "#414887",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "indigo-active": {
+        "$value": "#383e75",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "indigo-tint": {
+        "$value": "#ebecf5",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "indigo-tint-hover": {
+        "$value": "#dfe1ef",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "line": {
+        "$value": "#d3d1c7",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "line-strong": {
+        "$value": "#888780",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "text": {
+        "$value": "#2c2c2a",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "text-muted": {
+        "$value": "#5f5e58",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      },
+      "white": {
+        "$value": "#ffffff",
+        "$extensions": {
+          "rse": {
+            "source": "FTD Figma"
+          }
+        }
+      }
+    }
+  }
+}

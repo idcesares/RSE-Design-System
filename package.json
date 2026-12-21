@@ -9,7 +9,8 @@
     "*.css",
     "image-slot.js",
     "motion.js",
-    "dist/rse.js"
+    "dist/rse.js",
+    "dist/learning.js"
   ],
   "files": [
     "index.js",
@@ -21,6 +22,7 @@
     "tokens",
     "styles.css",
     "dist",
+    "learning",
     "!dist/static",
     "assets",
     "!assets/logos/source",
@@ -28,6 +30,7 @@
     "brand.json",
     "DESIGN.md",
     "docs/composition",
+    "docs/learning.md",
     "!docs/composition/exemplars/src",
     "!docs/composition/exemplars/*/*.png",
     "rse.manifest.json",
@@ -40,8 +43,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node scripts/check-ds.mjs && node scripts/check-motion.mjs && node scripts/check-motion.mjs --selftest && node scripts/check-motif-contrast.mjs && node scripts/check-motif-contrast.mjs --selftest && node scripts/build-tokens.mjs --check && node scripts/build-icons.mjs --check && node scripts/build-motifs.mjs --check && node scripts/build-patterns.mjs --check && node scripts/build-bundle.mjs --check && node scripts/build-css.mjs --check && node scripts/build-brand.mjs --check && node scripts/build-catalog.mjs --check && node scripts/build-adapters.mjs --check && node scripts/build-site.mjs --check && node scripts/gen-docs.mjs --check && node scripts/build-showcase.mjs --check && node scripts/audit.mjs --strict && node scripts/check-composition.mjs && node scripts/test-composition.mjs && node --test scripts/test-motion-unit.mjs && node --test scripts/test-motif-engine.mjs",
-    "sync": "node scripts/build-tokens.mjs && node scripts/build-icons.mjs && node scripts/build-motifs.mjs && node scripts/build-patterns.mjs && node scripts/build-bundle.mjs && node scripts/build-css.mjs && node scripts/build-brand.mjs && node scripts/build-catalog.mjs && node scripts/build-adapters.mjs && node scripts/build-site.mjs && node scripts/gen-docs.mjs && node scripts/build-showcase.mjs",
+    "check": "node scripts/check-ds.mjs && node scripts/check-motion.mjs && node scripts/check-motion.mjs --selftest && node scripts/check-motif-contrast.mjs && node scripts/check-motif-contrast.mjs --selftest && node scripts/build-tokens.mjs --check && node scripts/build-learning.mjs --check && node scripts/build-icons.mjs --check && node scripts/build-motifs.mjs --check && node scripts/build-patterns.mjs --check && node scripts/build-bundle.mjs --check && node scripts/build-css.mjs --check && node scripts/build-brand.mjs --check && node scripts/build-catalog.mjs --check && node scripts/build-adapters.mjs --check && node scripts/build-site.mjs --check && node scripts/gen-docs.mjs --check && node scripts/build-showcase.mjs --check && node scripts/audit.mjs --strict && node scripts/check-composition.mjs && node scripts/test-composition.mjs && node --test scripts/test-motion-unit.mjs && node --test scripts/test-motif-engine.mjs && node --test scripts/test-learning-unit.mjs",
+    "sync": "node scripts/build-tokens.mjs && node scripts/build-learning.mjs && node scripts/build-icons.mjs && node scripts/build-motifs.mjs && node scripts/build-patterns.mjs && node scripts/build-bundle.mjs && node scripts/build-css.mjs && node scripts/build-brand.mjs && node scripts/build-catalog.mjs && node scripts/build-adapters.mjs && node scripts/build-site.mjs && node scripts/gen-docs.mjs && node scripts/build-showcase.mjs",
     "audit": "node scripts/audit.mjs",
     "icons": "node scripts/build-icons.mjs",
     "motifs": "node scripts/build-motifs.mjs",
@@ -49,6 +52,8 @@
     "docs": "node scripts/gen-docs.mjs",
     "pack": "node scripts/pack-static.mjs",
     "test:pages": "node scripts/test-pages.mjs",
+    "test:learning": "node scripts/test-learning.mjs",
+    "test:book": "node scripts/test-book.mjs",
     "test:motion": "node scripts/test-motion.mjs",
     "test:contracts": "node scripts/test-contracts.mjs",
     "test:applications": "node scripts/test-applications.mjs",
@@ -94,6 +99,13 @@
     "./package.json": "./package.json",
     "./components.css": "./dist/components.css",
     "./components.json": "./dist/components.json",
+    "./learning.css": "./dist/learning.css",
+    "./learning.json": "./dist/learning.json",
+    "./learning.js": "./dist/learning.js",
+    "./learning/artwork": "./learning/artwork.js",
+    "./learning/book": "./learning/book.js",
+    "./learning/book.css": "./learning/book.css",
+    "./learning/student-edition": "./learning/student-edition.mjs",
     "./adapters/*": "./adapters/*"
   },
   "peerDependencies": {

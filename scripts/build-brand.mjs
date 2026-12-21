@@ -327,6 +327,21 @@ const rules = {
     guide: 'docs/composition/creative-latitude.md',
     howTo: 'docs/composition/artifact-craft.md',
   },
+  learning: {
+    scope: 'data-rse-segment',
+    stylesheet: 'dist/learning.css',
+    values: 'dist/learning.json',
+    primary: 'indigo',
+    themes: 'one, light; never add others',
+    exceptions: {
+      palette: 'Area, stage, volume, cream, teacher and feedback colours of the printed books, approved with FTD. Do not correct them back to the palette.',
+      gradients: 'Series-to-volume blend on tags, fields, card backs and the cube, Ensino Médio only.',
+      uppercase: 'Labels, section tags, the cover, and text a child reads in Educação Infantil.',
+      motif: 'Ensino Médio: gradient on the bar cube, above 25 % of a cover. Educação Infantil: a niche cube derived by this system, not supplied by Sesc or FTD.',
+      themes: 'No dark or high-contrast version: the platform provides it.',
+    },
+    guide: 'docs/learning.md',
+  },
 };
 
 // ─── 5b. Composition formats ────────────────────────────────────────────────
