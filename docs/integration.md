@@ -37,6 +37,7 @@ npm install @idcesares/rse-design-system
 | --- | --- |
 | `@idcesares/rse-design-system` | React components (`react >= 18` is a peer) |
 | `@idcesares/rse-design-system/styles.css` | everything: fonts, tokens, runtime base, element reset |
+| `@idcesares/rse-design-system/learning.css` | teaching material, after `styles.css` (see `docs/learning.md`) |
 | `@idcesares/rse-design-system/tokens-only.css` | fonts + custom properties only — for a site with its own base styles |
 | `@idcesares/rse-design-system/base-runtime.css` | what the components need (focus ring, control hiding, keyframes) |
 | `@idcesares/rse-design-system/components.css` | the component CSS contract (`.rse-button`, `.rse-field`…), in `@layer rse.components` |

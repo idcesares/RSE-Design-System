@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material didático: peças de exemplo · Rede Sesc de Educação</title>
+<link rel="icon" href="../assets/favicon.png">
+<!-- The system, then the learning layer. The order matters. -->
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../dist/learning.css">
+<style>
+  /* Page-local layout only. Colour comes from the context, declared once on <article>. */
+  .page{display:grid;gap:var(--rse-space-7);padding-block:var(--rse-space-6)}
+  .context{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--rse-space-4);align-items:end}
+  .material{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rse-space-8);padding:var(--rse-space-5);background:var(--rse-color-surface-page)}
+  .opening{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rse-space-6);align-items:center}
+  .opening .rse-learning-cover{width:min(100%,20rem)}
+  .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rse-space-4);justify-items:start}
+  .stack>*,.rse-learning-question__head p{margin:0}
+  .stack h1{font-size:var(--rse-font-size-h1)}
+  .wide{justify-self:stretch}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--rse-space-5)}
+  .band{height:8rem}
+  .object-plate{width:5rem;flex:none}
+  image-slot{display:block;width:100%;height:8rem}
+  [hidden]{display:none!important}
+  @media (min-width:834px){.material{padding:var(--rse-space-8)}.opening{grid-template-columns:20rem minmax(0,1fr)}.opening:has([data-cover="ei"]){grid-template-columns:24rem minmax(0,1fr)}.opening [data-cover="ei"]{width:24rem}}
+</style>
+</head>
+<body>
+<main class="rse-container page">
+
+  <!-- Outside the context: the page keeps the RSE look. Remove this bar from a real piece. -->
+  <form class="context" data-outside aria-label="Contexto do exemplo">
+    <div class="rse-field"><label class="rse-field__label" for="segment">Segmento</label><span class="rse-select"><select class="rse-input" id="segment"><option value="em1">Ensino Médio, 1ª série</option><option value="em2">Ensino Médio, 2ª série</option><option value="em3">Ensino Médio, 3ª série</option><option value="ei">Educação Infantil</option></select><span class="rse-select__chevron" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></span></span></div>
+    <div class="rse-field"><label class="rse-field__label" for="key">Área ou faixa etária</label><span class="rse-select"><select class="rse-input" id="key"></select><span class="rse-select__chevron" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></span></span></div>
+    <div class="rse-field"><label class="rse-field__label" for="volume">Volume</label><span class="rse-select"><select class="rse-input" id="volume"></select><span class="rse-select__chevron" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></span></span></div>
+    <button class="rse-button rse-button--primary" type="submit">Aplicar</button>
+  </form>
+
+  <article class="material" data-rse-segment="em1" data-rse-area="lct" data-rse-volume="1">
+
+    <section class="opening" aria-labelledby="titulo">
+      <div class="rse-learning-cover" data-cover></div>
+      <div class="stack">
+        <p class="rse-learning-label" data-context-name></p>
+        <h1 class="rse-learning-title" id="titulo">[Título do capítulo]</h1>
+        <span class="rse-learning-rule"></span>
+        <p class="rse-learning-child" data-long>[Texto de abertura]</p>
+        <button class="rse-button rse-button--primary" type="button">Começar a ler</button>
+        <p class="rse-learning-note wide"><strong><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> Orientação ao professor</strong>[Texto da orientação]</p>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="faixa">
+      <h2 class="rse-learning-tag" id="faixa"><span>[Seção]</span></h2>
+      <div class="rse-learning-field band wide"></div>
+      <ul class="rse-learning-actions" data-only="ei" aria-label="O que fazer">
+        <li><span class="rse-learning-hex"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></span>Desenhar</li>
+        <li><span class="rse-learning-hex"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg></span>Falar</li>
+      </ul>
+    </section>
+
+    <section class="rse-learning-box" aria-labelledby="pratique">
+      <h2 class="rse-learning-tag rse-learning-tag--key" id="pratique"><span>Pratique</span></h2>
+      <div class="rse-learning-question">
+        <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">1</span><p class="rse-learning-child" id="enunciado" data-long>[Enunciado da questão]</p></div>
+        <fieldset class="rse-learning-options" aria-labelledby="enunciado">
+          <label class="rse-learning-option rse-choice rse-radio"><span class="rse-learning-option__pic" data-only="ei"><image-slot placeholder="ilustração da alternativa a"></image-slot></span><input class="rse-control-input" type="radio" name="q1" value="a"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>a)</b><span data-long>[Alternativa a]</span></span></label>
+          <label class="rse-learning-option rse-choice rse-radio"><span class="rse-learning-option__pic" data-only="ei"><image-slot placeholder="ilustração da alternativa b"></image-slot></span><input class="rse-control-input" type="radio" name="q1" value="b"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>b)</b><span data-long>[Alternativa b]</span></span></label>
+          <label class="rse-learning-option rse-choice rse-radio" data-result="right"><span class="rse-learning-option__pic" data-only="ei"><image-slot placeholder="ilustração da alternativa c"></image-slot></span><input class="rse-control-input" type="radio" name="q1" value="c"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>c)</b><span data-long>[Alternativa c]</span></span><span class="rse-learning-option__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg> Certa</span></label>
+          <label class="rse-learning-option rse-choice rse-radio" data-result="wrong"><span class="rse-learning-option__pic" data-only="ei"><image-slot placeholder="ilustração da alternativa d"></image-slot></span><input class="rse-control-input" type="radio" name="q1" value="d"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>d)</b><span data-long>[Alternativa d]</span></span><span class="rse-learning-option__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg> Errada</span></label>
+        </fieldset>
+        <p class="rse-learning-result" data-result="right"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span><b>Resposta certa.</b> [Comentário]</span></p>
+        <p class="rse-learning-result" data-result="wrong"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg><span><b>Ainda não.</b> [Comentário]</span></p>
+      </div>
+    </section>
+
+    <div class="tiles">
+      <section class="rse-learning-box rse-learning-box--framed" aria-labelledby="enem" data-only="em"><h2 class="rse-learning-tag" id="enem"><span>Enem em foco</span></h2><p data-long>[Texto do box]</p></section>
+      <section class="rse-learning-box rse-learning-box--talk" data-only="ei"><span class="rse-learning-hex" aria-hidden="true">1</span><p class="rse-learning-child" data-long>[Pergunta para a roda de conversa]</p></section>
+      <div class="rse-learning-object">
+        <div class="rse-learning-plate object-plate"><span class="rse-learning-cube" data-cube></span></div>
+        <div class="rse-learning-object__text"><span class="rse-learning-label">Objeto digital</span><b data-long>[Título do objeto]</b></div>
+        <button class="rse-button rse-button--secondary" type="button">Abrir objeto</button>
+      </div>
+    </div>
+
+    <section class="stack" aria-labelledby="fichas">
+      <h2 class="rse-learning-title" id="fichas">Fichas de estudo</h2>
+      <a href="#titulo" data-before-cards>Voltar ao início</a>
+      <div class="tiles wide">
+        <button type="button" class="rse-learning-card" aria-pressed="false">
+          <span class="rse-learning-card__turn">
+            <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-label">Ficha 1</span><strong class="rse-learning-child" data-long>[Pergunta ou termo]</strong><span class="rse-learning-card__action">Virar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+            <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-label">Verso</span><span class="rse-learning-child" data-long>[Resposta ou definição]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+          </span>
+        </button>
+        <button type="button" class="rse-learning-card" aria-pressed="false">
+          <span class="rse-learning-card__turn">
+            <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-label">Ficha 2</span><strong class="rse-learning-child" data-long>[Pergunta ou termo]</strong><span class="rse-learning-card__action">Virar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+            <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-label">Verso</span><span class="rse-learning-child" data-long>[Resposta ou definição]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<script src="../image-slot.js"></script>
+<script src="../dist/learning.js"></script>
+<script>
+  // The context follows the address: ?segment=ei&stage=bebes&volume=2. A real piece writes it in the HTML.
+  const AREAS = { lct: ['Linguagens', 'LINGUAGENS', '', 'E SUAS TECNOLOGIAS'], mat: ['Matemática', 'MATEMÁTICA', '', 'E SUAS TECNOLOGIAS'], cnt: ['Ciências da Natureza', 'CIÊNCIAS', 'DA NATUREZA', 'E SUAS TECNOLOGIAS'], chs: ['Ciências Humanas', 'CIÊNCIAS', 'HUMANAS', 'E SOCIAIS APLICADAS'] };
+  const STAGES = { 'bebes': ['Bebês', 'BEBÊS', ''], 'bem-pequenas-1': ['Crianças bem pequenas I', 'CRIANÇAS BEM', 'PEQUENAS I'], 'bem-pequenas-2': ['Crianças bem pequenas II', 'CRIANÇAS BEM', 'PEQUENAS II'], 'pequenas-1': ['Crianças pequenas I', 'CRIANÇAS', 'PEQUENAS I'], 'pequenas-2': ['Crianças pequenas II', 'CRIANÇAS', 'PEQUENAS II'] };
+  const $ = (s) => document.querySelector(s);
+  const query = new URLSearchParams(location.search);
+  const choose = (value, list) => (list.includes(value) ? value : list[0]);
+  const segment = choose(query.get('segment'), ['em1', 'em2', 'em3', 'ei']);
+  const infantil = segment === 'ei';
+  const axis = infantil ? 'stage' : 'area', names = infantil ? STAGES : AREAS;
+  const key = choose(query.get(axis), Object.keys(names));
+  const volume = choose(query.get('volume'), infantil ? ['1', '2'] : ['1', '2', '3', '4']);
+
+  const material = $('.material');
+  material.removeAttribute('data-rse-area');
+  material.setAttribute('data-rse-segment', segment);
+  material.setAttribute('data-rse-' + axis, key);
+  material.setAttribute('data-rse-volume', volume);
+  if (query.get('audience') === 'teacher') material.setAttribute('data-rse-audience', 'teacher');
+  document.querySelectorAll('[data-only]').forEach((n) => { n.hidden = n.dataset.only !== (infantil ? 'ei' : 'em'); });
+
+  const [name, ...lines] = names[key];
+  const where = [infantil ? 'Educação Infantil' : 'Ensino Médio, ' + segment[2] + 'ª série', name, 'Volume ' + volume].join(' · ');
+  $('[data-context-name]').textContent = where;
+  $('[data-cover]').dataset.cover = infantil ? 'ei' : 'em';
+  $('[data-cover]').innerHTML = RSE.learning.coverSvg({ segment, id: 'capa', volume, lines: key === 'lct' || key === 'mat' ? ['', lines[0], lines[2]] : lines, logoHref: '../assets/logos/wordmark-white.svg', label: 'Capa: ' + where, teacher: query.get('audience') === 'teacher' });
+  $('[data-cube]').innerHTML = RSE.learning.cubeSvg({ segment, id: 'cubo' });
+
+  // Context picker.
+  const fill = (id, entries, value) => { $(id).innerHTML = entries.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join(''); $(id).value = value; };
+  const options = (ei) => {
+    fill('#key', Object.entries(ei ? STAGES : AREAS).map(([k, v]) => [k, v[0]]), ei === infantil ? key : Object.keys(ei ? STAGES : AREAS)[0]);
+    fill('#volume', (ei ? [1, 2] : [1, 2, 3, 4]).map((n) => [n, 'Volume ' + n]), ei === infantil ? volume : '1');
+  };
+  $('#segment').value = segment;
+  options(infantil);
+  $('#segment').addEventListener('change', (e) => options(e.target.value === 'ei'));
+  $('.context').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const s = $('#segment').value;
+    location.search = new URLSearchParams({ segment: s, [s === 'ei' ? 'stage' : 'area']: $('#key').value, volume: $('#volume').value });
+  });
+
+  // Study card: one button, two faces, only one of them readable.
+  document.querySelectorAll('.rse-learning-card').forEach((card) => card.addEventListener('click', () => {
+    const back = card.getAttribute('aria-pressed') !== 'true';
+    card.setAttribute('aria-pressed', back);
+    card.querySelector('.rse-learning-card__face').setAttribute('aria-hidden', back);
+    card.querySelector('.rse-learning-card__face--back').setAttribute('aria-hidden', !back);
+  }));
+</script>
+</body>
+</html>

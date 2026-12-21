@@ -21,6 +21,10 @@ tokens/fonts.css          Montserrat @font-face.
 tokens/base-runtime.css   What components need (focus ring, control hiding, keyframes). Required.
 tokens/base-reset.css     Opinionated element styles (body, links, headings). Opt-in.
 tokens/tokens-only.css    fonts + tokens, nothing else: for a site with its own base styles.
+tokens/src/learning/      Teaching material: its colours and contexts. Kept out of tokens.css on purpose.
+tokens/learning.css       GENERATED. The teaching context (data-rse-segment).
+learning/                 Teaching parts (parts.css), artwork (cube, cover), the book reader (book.js, book.css)
+                          and the student-edition helper. geometry.js and icons.js are GENERATED.
 components/<group>/*.css  The component CSS contract (.rse-button, .rse-field…), next to each component.
 components/layout/        Layout primitives, plain classes with no React wrapper: .rse-container,
                           .rse-section, .rse-stack, .rse-cluster, .rse-grid, .rse-eyebrow.
@@ -29,18 +33,20 @@ styles.css                Everything above. The one stylesheet for a page that s
 dist/                     GENERATED. rse.js (every component on window.RSE), tokens.json (resolved
                           per theme), tokens.js + tokens.d.ts (typed module), components.json (the
                           component catalog: props with their values, classes, files — read this
-                          instead of four files per component).
+                          instead of four files per component), learning.css/.js/.json (teaching material,
+                          opt-in).
 brand.json                GENERATED. The brand contract for non-browser consumers: palette with
                           CMYK, tokens per theme, scales, assets by role, machine-readable rules.
 index.js / index.d.ts     React entry. Import components from here, never from a component file.
 components/<group>/       43 components: Name.js + Name.d.ts + Name.prompt.md (+ Name.css on the contract).
                           Icon.js and BrandMotif.js are GENERATED — edit their sources.
                           MotifEngine.js is a function library (motif geometry to SVG), no markup.
-templates/                Five starting points (institutional deck, network deck, program page, enrollment
-                          form, landing page). Working HTML starters; the quality reference for artwork is
+templates/                Six starting points (institutional deck, network deck, program page, enrollment
+                          form, landing page, digital book). Working HTML starters; the quality reference for artwork is
                           docs/composition/exemplars/. network-deck/ is an optional possibility kit for
-                          decks generated from content (docs/composition/generative-ui.md).
-starters/                 Blank, dependency-free starting points: page, React page, A3 poster.
+                          decks generated from content (docs/composition/generative-ui.md). digital-book/ is an example
+                          of a teaching book on the learning layer (docs/learning.md).
+starters/                 Blank, dependency-free starting points: page, React page, A3 poster, teaching material.
 showcase/index.html       The system as one page, for leadership and newcomers. Opens offline.
 site/                     GENERATED reference site: one page per component (live example, usage, props,
                           classes, tokens) from dist/components.json. site.css and site.js are hand-written.
@@ -49,12 +55,13 @@ ecosystem.json            Adoption tracker: systems, owners, conformance level, 
 docs/brand-manual.md      What the official manual specifies. Settle brand questions here.
 docs/guidelines.md        The system's own rules for imagery, motion, theming and accessibility.
 docs/integration.md       How a project that is not this repo uses the system.
+docs/learning.md          Teaching material: when to use the layer, context, parts, cube and cover.
 docs/known-gaps.md        Open caveats to say out loud.
 docs/governance.md        Conformance levels, the RFC process, the adoption tracker, releases.
 docs/non-negotiables.md   The non-negotiables in full; AGENTS.md has the short form and the checks.
 docs/roadmap/             The assessment and the plan; read before improving the system itself.
 docs/                     Generated component + token references, recipes, authoring, QA checklist.
-scripts/                  build-tokens, build-icons, build-motifs, build-bundle, build-brand, build-catalog, gen-docs,
+scripts/                  build-tokens, build-learning, build-icons, build-motifs, build-bundle, build-brand, build-catalog, gen-docs,
                           build-showcase, check-ds, check-composition (+ test-composition), render-exemplars (author tool),
                           audit (+ contrast-pairs), pack-static, test-* (browser, consumer, types).
 rse.manifest.json         Machine index: components, the showcase card, templates, tokens, themes, fonts.

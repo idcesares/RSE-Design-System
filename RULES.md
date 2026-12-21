@@ -57,6 +57,11 @@ reasoning and the brand manual extract live in the design system repository (`AG
     final frame, keyboard paths and text alternatives. See `docs/composition/creative-latitude.md`.
 12. **Accessibility is part of done.** Contrast ≥ 4.5:1 text, ≥ 3:1 large text and control borders;
     focus always visible; keyboard path complete; hit targets ≥ 44 px; works at 360 px wide.
+13. **Teaching material** lives inside a `data-rse-segment` context, with `dist/learning.css` loaded
+    after `styles.css`. There the action is indigo, the colours are those of the printed books, section
+    tags and text for young children are uppercase, the cube may carry a gradient, and there is one
+    light theme. These exceptions apply only inside that context. They follow the print identity
+    approved with FTD; do not correct them back to the palette. See `docs/learning.md`.
 
 
 Signature colour defaults: BrandMotif assigns cube/purple, interlock/blue, bar/green, frame/pink,

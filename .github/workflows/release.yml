@@ -38,6 +38,8 @@ jobs:
       - run: npm run check
       - run: npm i --no-save --no-audit --no-fund playwright@1.56.1 axe-core@4.14.0 && npx playwright install --with-deps chromium
       - run: npm run test:pages
+      - run: npm run test:learning
+      - run: npm run test:book
       - run: npm i --no-save --no-audit --no-fund react@18.3.1 react-dom@18.3.1 && npm run test:consumer
       - run: npm publish
         env:

@@ -19,6 +19,7 @@ const OUT = join(ROOT, 'dist', 'static', name);
 
 const INCLUDE = [
   'styles.css', 'tokens', 'dist/rse.js', 'dist/components.css', 'dist/tokens.json', 'dist/tokens.js', 'dist/tokens.d.ts',
+  'dist/learning.css', 'dist/learning.js', 'dist/learning.json', 'learning', 'docs/learning.md', 'templates/digital-book',
   'brand.json', 'image-slot.js', 'motion.js', 'assets', 'starters', 'adapters', 'RULES.md', 'LICENSE',
 ];
 // Reference artboards are not assets to place in a layout (assets/logos/README.md).

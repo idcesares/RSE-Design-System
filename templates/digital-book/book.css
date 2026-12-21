@@ -1,0 +1,7 @@
+/* This example's own touches. The book's frame and parts are in learning/book.css, loaded by ds-base.js.
+   Tokens only. */
+
+/* The opening pairs a vertical photo with a wide one, as in the chapter. */
+@media (min-width:640px){
+  .rse-book-opening__figs figure:first-child image-slot{aspect-ratio:3/4}
+}

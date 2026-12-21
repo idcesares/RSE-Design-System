@@ -16,12 +16,10 @@
 // scripts/test-pages-baseline.json: a page may not get worse, and lowering a count is locked in
 // with --update-baseline in the same change.
 
-import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, existsSync, statSync, readdirSync, createReadStream } from 'node:fs';
-import { join, dirname, extname, relative, sep } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { join, dirname, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadTools, serve } from './lib/browser.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = join(ROOT, 'scripts/test-pages-baseline.json');
@@ -30,21 +28,7 @@ const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 const themes = process.argv.includes('--themes=all') ? ['light', 'dark', 'contrast'] : ['light'];
 
 // ─── Tools ──────────────────────────────────────────────────────────────────
-const require = createRequire(import.meta.url);
-const resolveTool = (name) => {
-  try { return require.resolve(name, { paths: [ROOT, process.cwd()] }); } catch {}
-  try { return require.resolve(name, { paths: [execSync('npm root -g').toString().trim()] }); } catch {}
-  return null;
-};
-const pwPath = resolveTool('playwright');
-const axePath = process.env.AXE_CORE_PATH || resolveTool('axe-core/axe.min.js');
-if (!pwPath || !axePath) {
-  console.error('test-pages: needs playwright and axe-core — npm i --no-save playwright axe-core && npx playwright install chromium');
-  process.exit(2);
-}
-const pw = await import(pathToFileURL(pwPath).href);
-const chromium = pw.chromium ?? pw.default.chromium;
-const axeSource = readFileSync(axePath, 'utf8');
+const { chromium, axeSource } = await loadTools('test-pages');
 
 // ─── Pages ──────────────────────────────────────────────────────────────────
 const walk = (dir, out = []) => {
@@ -60,16 +44,7 @@ const pages = [...walk('templates'), ...walk('starters'), 'showcase/index.html',
 // Print and slide artefacts are fixed-size canvases (A4, A3, 1920×1080), not responsive pages.
 const FIXED_CANVAS = /enrollment-form|institutional-deck|network-deck|poster\.html/;
 
-// ─── Static server (templates fetch themselves, which file:// forbids) ──────
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
-const server = createServer((req, res) => {
-  const p = join(ROOT, decodeURIComponent(req.url.split('?')[0]));
-  if (!p.startsWith(ROOT) || !existsSync(p) || statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });
-  createReadStream(p).pipe(res);
-});
-await new Promise((r) => server.listen(0, r));
-const origin = `http://localhost:${server.address().port}/`;
+const { server, origin } = await serve(ROOT);
 
 // ─── Run ────────────────────────────────────────────────────────────────────
 const browser = await chromium.launch();

@@ -25,6 +25,27 @@
       "enum": ["infantil", "fundamental", "medio", "eja"],
       "description": "Target Rede educational segment; suggests default palette hue and tone."
     },
+    "series": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "description": "For segment='medio': school year. Sets the default hue and the teaching context (em1, em2, em3)."
+    },
+    "area": {
+      "type": "string",
+      "enum": ["lct", "mat", "cnt", "chs"],
+      "description": "For segment='medio': subject area of the teaching context."
+    },
+    "stage": {
+      "type": "string",
+      "enum": ["bebes", "bem-pequenas-1", "bem-pequenas-2", "pequenas-1", "pequenas-2"],
+      "description": "For segment='infantil': age stage of the teaching context."
+    },
+    "volume": {
+      "type": "integer",
+      "enum": [1, 2, 3, 4],
+      "default": 1,
+      "description": "Volume of the teaching material. Infantil has 1 and 2 only."
+    },
     "hue": {
       "type": "string",
       "enum": ["purple", "green", "blue", "pink", "orange", "yellow"],

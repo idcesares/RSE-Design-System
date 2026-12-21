@@ -1,0 +1,100 @@
+/* Teaching material: the parts shared by books, learning objects, questionnaires, study cards and decks.
+   Every colour comes from the context (tokens/learning.css), so a part never names a series or an area.
+   Serves one format only? It belongs in that format's template. Usage: docs/learning.md. */
+
+/* Text */
+.rse-learning-label{margin:0;font-size:var(--rse-font-size-caption);font-weight:var(--rse-font-weight-bold);letter-spacing:var(--rse-letter-spacing-eyebrow);text-transform:uppercase;color:var(--rse-learning-key-text);line-height:1.4;overflow-wrap:anywhere}
+.rse-learning-title{margin:0;font-weight:var(--rse-font-weight-extrabold);letter-spacing:var(--rse-letter-spacing-tight);line-height:1.1;color:var(--rse-learning-key-text);text-wrap:balance;overflow-wrap:anywhere}
+.rse-learning-rule{display:block;width:4rem;height:.375rem;background:var(--rse-learning-volume)}
+/* Children who are learning to read get capitals. Never on text for teachers or families. */
+[data-rse-segment="ei"] .rse-learning-child{text-transform:uppercase;letter-spacing:.01em}
+
+/* Field: the segment's cube mesh over the series-to-volume blend (EM) or the volume colour (EI).
+   Decoration. Text goes on a solid panel inside it. */
+.rse-learning-field{position:relative;isolation:isolate;background:var(--rse-learning-blend)}
+.rse-learning-field::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rse-learning-mesh-line);opacity:.7;-webkit-mask:var(--rse-learning-mesh) var(--rse-learning-mesh-place);mask:var(--rse-learning-mesh) var(--rse-learning-mesh-place)}
+
+/* Cover: holds coverSvg(). Series field with the mesh (EM), age-stage field (EI). */
+.rse-learning-cover{position:relative;isolation:isolate;background:var(--rse-learning-segment-dark)}
+.rse-learning-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rse-learning-segment-light);opacity:.45;-webkit-mask:var(--rse-learning-mesh) center/cover;mask:var(--rse-learning-mesh) center/cover}
+[data-rse-segment="ei"] .rse-learning-cover{background:var(--rse-learning-key)}
+[data-rse-segment="ei"] .rse-learning-cover::before{display:none}
+.rse-learning-cube{display:block}
+.rse-learning-cover>svg,.rse-learning-cube>svg{display:block;width:100%;height:auto}
+
+/* Section tag: square with the blend as lead-in (EM), long hexagon (EI). The text goes in a <span>. */
+.rse-learning-tag{display:inline-flex;align-items:stretch;max-width:100%;margin:0;font-size:1.0625rem;font-weight:var(--rse-font-weight-extrabold);line-height:1.2;color:var(--rse-learning-white);text-transform:uppercase}
+.rse-learning-tag::before{content:"";flex:none;width:2.25rem;background:var(--rse-learning-blend)}
+.rse-learning-tag>span{min-width:0;padding:.5rem .875rem;background:var(--rse-learning-common);overflow-wrap:anywhere}
+.rse-learning-tag--key>span{background:var(--rse-learning-key-text)}
+[data-rse-segment="ei"] .rse-learning-tag::before{width:2rem;margin-right:-.75rem;background:var(--rse-learning-volume)}
+[data-rse-segment="ei"] .rse-learning-tag>span{padding:.625rem 1.75rem;background:var(--rse-learning-key-text);clip-path:polygon(.9rem 0,calc(100% - .9rem) 0,100% 50%,calc(100% - .9rem) 100%,.9rem 100%,0 50%)}
+
+/* Hexagon: activity number, page number, action. */
+.rse-learning-hex{display:inline-grid;place-items:center;flex:none;width:2.75rem;aspect-ratio:.88;background:var(--rse-learning-key-text);color:var(--rse-learning-white);font-weight:var(--rse-font-weight-extrabold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.rse-learning-hex svg{width:1.375rem;height:1.375rem}
+/* Actions: what the child does in the activity. Icon and name, never the icon alone. */
+.rse-learning-actions{list-style:none;margin:0;padding:.625rem .5rem;display:grid;gap:.5rem;background:var(--rse-learning-cream);border-radius:var(--rse-radius-lg)}
+.rse-learning-actions li{min-width:0;overflow-wrap:anywhere;display:grid;justify-items:center;gap:.125rem;font-size:.75rem;font-weight:var(--rse-font-weight-bold)}
+.rse-learning-actions .rse-learning-hex{background:var(--rse-learning-white);color:var(--rse-learning-key-text)}
+
+/* Plate: the segment's cube on the area or stage tint. */
+.rse-learning-plate{display:grid;place-items:center;aspect-ratio:1;border-radius:16%;background:var(--rse-learning-key-plate)}
+.rse-learning-plate .rse-learning-cube{width:64%}
+
+/* Teacher note, magenta as in print and always on white: it misses 4.5:1 on cream. Hiding it is not
+   protection. The student edition must not contain it. */
+.rse-learning-note{display:grid;gap:var(--rse-space-1);padding:var(--rse-space-2) var(--rse-space-4);border-left:3px solid var(--rse-learning-teacher);background:var(--rse-learning-white);color:var(--rse-learning-teacher);font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-semibold);line-height:1.5;overflow-wrap:anywhere}
+.rse-learning-note strong{display:flex;align-items:center;gap:var(--rse-space-2)}
+[data-rse-segment]:not([data-rse-audience="teacher"]) .rse-learning-note{display:none}
+
+/* Object card: opens a learning object from the book, where print has a QR code. */
+.rse-learning-object{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rse-space-4);padding:var(--rse-space-5);background:var(--rse-learning-cream);border-top:.375rem solid var(--rse-learning-volume);border-radius:0 0 var(--rse-radius-sm) var(--rse-radius-sm)}
+.rse-learning-object__text{flex:1 1 10rem;min-width:0;display:grid;gap:var(--rse-space-1);overflow-wrap:anywhere}
+.rse-learning-object__text b{font-size:var(--rse-font-size-h4);font-weight:var(--rse-font-weight-extrabold)}
+
+/* Box: cream (Investigação, Pratique), framed (Enem em foco), talk (EI conversation). */
+.rse-learning-box{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rse-space-4);justify-items:start;overflow-wrap:anywhere;padding:0 var(--rse-space-5) var(--rse-space-5);background:var(--rse-learning-cream)}
+.rse-learning-box>:not(.rse-learning-tag){justify-self:stretch}
+.rse-learning-box>.rse-learning-tag{margin-left:calc(var(--rse-space-5)*-1)}
+.rse-learning-box--framed{background:var(--rse-learning-white);border:1px solid var(--rse-learning-common);box-shadow:-.375rem .375rem 0 var(--rse-learning-segment)}
+.rse-learning-box--talk{padding-top:var(--rse-space-5);border:3px solid var(--rse-learning-segment-light);border-radius:var(--rse-radius-md)}
+[data-rse-segment="ei"] .rse-learning-box{border-radius:var(--rse-radius-md)}
+[data-rse-segment="ei"] .rse-learning-box>.rse-learning-tag{margin-left:0;margin-top:-1rem}
+
+/* Question: RSE Radio or Checkbox inside the print layout. */
+.rse-learning-question{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rse-space-5)}
+.rse-learning-question__head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--rse-space-4);align-items:start;overflow-wrap:anywhere}
+.rse-learning-number{font-size:3.5rem;font-weight:var(--rse-font-weight-extrabold);line-height:.9;color:var(--rse-learning-key-text)}
+.rse-learning-options{border:0;margin:0;padding:0;min-width:0;display:grid;gap:var(--rse-space-2)}
+.rse-learning-option{display:flex;width:100%;box-sizing:border-box;min-height:3.25rem;padding:var(--rse-space-3) var(--rse-space-4);border:1px solid var(--rse-color-border-strong);border-radius:var(--rse-radius-sm);background:var(--rse-learning-white);overflow-wrap:anywhere}
+.rse-learning-option:hover{border-color:var(--rse-color-primary)}
+.rse-learning-option:has(:checked){border-color:var(--rse-color-primary);box-shadow:inset 3px 0 0 var(--rse-color-primary)}
+.rse-learning-option b{margin-right:var(--rse-space-2);color:var(--rse-learning-key-text)}
+/* Answer feedback. The mark sits on white: the green misses 3:1 beside cream. It only supports
+   the words and the icon, in the option and in .rse-learning-result. The attribute goes on the option or,
+   with the React Radio, on its input. */
+.rse-learning-option[data-result="right"],.rse-learning-option:has(>[data-result="right"]){border-color:var(--rse-color-border-strong);box-shadow:inset .375rem 0 0 var(--rse-learning-right)}
+.rse-learning-option[data-result="wrong"],.rse-learning-option:has(>[data-result="wrong"]){border-color:var(--rse-color-border-strong);box-shadow:inset .375rem 0 0 var(--rse-learning-wrong)}
+.rse-learning-option__mark{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:var(--rse-space-1);margin-left:auto;padding-left:var(--rse-space-2);font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-bold)}
+.rse-learning-option__mark svg{flex:none;width:1.25rem;height:1.25rem;color:var(--rse-learning-right)}
+[data-result="wrong"]>.rse-learning-option__mark svg,.rse-learning-option:has(>[data-result="wrong"]) .rse-learning-option__mark svg{color:var(--rse-learning-wrong)}
+.rse-learning-result>span{min-width:0;overflow-wrap:anywhere}
+.rse-learning-result{display:flex;gap:var(--rse-space-3);align-items:flex-start;margin:0;padding:var(--rse-space-4) var(--rse-space-4) var(--rse-space-4) var(--rse-space-5);border:1px solid var(--rse-color-border-strong);border-radius:var(--rse-radius-sm);background:var(--rse-learning-white);box-shadow:inset .375rem 0 0 var(--rse-learning-right)}
+.rse-learning-result[data-result="wrong"]{box-shadow:inset .375rem 0 0 var(--rse-learning-wrong)}
+.rse-learning-result svg{flex:none;color:var(--rse-learning-right)}
+.rse-learning-result[data-result="wrong"] svg{color:var(--rse-learning-wrong)}
+/* Educação Infantil: the same options become pictures, two per row, one on a narrow phone. */
+[data-rse-segment="ei"] .rse-learning-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(9rem,50% - var(--rse-space-4))),1fr));gap:var(--rse-space-4)}
+[data-rse-segment="ei"] .rse-learning-option{flex-wrap:wrap;border-width:2px;border-radius:var(--rse-radius-md);padding:var(--rse-space-3)}
+.rse-learning-option__pic{flex:0 0 100%;min-width:0;min-height:8rem;margin-bottom:var(--rse-space-2)}
+
+/* Study card: one <button aria-pressed>, two faces. The face out of sight is aria-hidden. */
+.rse-learning-card{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:75rem;border-radius:var(--rse-radius-md)}
+.rse-learning-card__turn{display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d;transition:transform var(--rse-duration-slow) var(--rse-ease-standard)}
+.rse-learning-card[aria-pressed="true"] .rse-learning-card__turn{transform:rotateY(180deg)}
+.rse-learning-card__face{grid-area:1/1;backface-visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:var(--rse-space-4);min-height:19rem;box-sizing:border-box;padding:var(--rse-space-5);border:1px solid var(--rse-color-border-strong);border-radius:var(--rse-radius-md);background:var(--rse-learning-white);overflow-wrap:anywhere}
+/* The back carries the mesh, like the printed card sheets. */
+.rse-learning-card__face--back{position:relative;transform:rotateY(180deg);grid-template-rows:1fr;padding:1.125rem;border-color:transparent;background:var(--rse-learning-blend)}
+.rse-learning-card__inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:var(--rse-space-4);height:100%;box-sizing:border-box;padding:var(--rse-space-4);background:var(--rse-learning-white);border-radius:var(--rse-radius-sm)}
+.rse-learning-card__action{display:flex;align-items:center;gap:var(--rse-space-2);padding-top:var(--rse-space-3);border-top:1px solid var(--rse-color-border-subtle);font-size:var(--rse-font-size-body-sm);font-weight:var(--rse-font-weight-bold);color:var(--rse-color-primary)}

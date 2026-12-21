@@ -98,11 +98,15 @@
   const studioMount = $('#cr-studio');
   if (studioMount) {
     const SEGMENTS = [
-      { id: 'infantil', label: 'Infantil', defaultHue: 'green', tone: 'Linguagem sensível e acolhedora' },
-      { id: 'fundamental', label: 'Fundamental', defaultHue: 'blue', tone: 'Equilíbrio entre proximidade e clareza' },
-      { id: 'medio', label: 'Médio', defaultHue: 'orange', tone: 'Direta e objetiva: escolhas e futuro' },
-      { id: 'eja', label: 'EJA', defaultHue: 'purple', tone: 'Respeitosa, prática e sem infantilizar' },
+      { id: 'infantil', label: 'Infantil', defaultHue: 'pink', tone: 'Linguagem sensível e acolhedora' },
+      { id: 'fundamental', label: 'Fundamental', defaultHue: 'green', tone: 'Equilíbrio entre proximidade e clareza' },
+      { id: 'medio', label: 'Médio', defaultHue: 'blue', tone: 'Direta e objetiva: escolhas e futuro' },
+      { id: 'eja', label: 'EJA', defaultHue: 'orange', tone: 'Respeitosa, prática e sem infantilizar' },
     ];
+    // Médio follows the print colour of its series; without one, the first.
+    const SERIES_HUE = { 1: 'blue', 2: 'purple', 3: 'yellow' };
+    const segmentHue = (spec) => (spec.segment === 'medio' && SERIES_HUE[spec.series])
+      || (SEGMENTS.find((x) => x.id === spec.segment) || SEGMENTS[1]).defaultHue;
     const HUES = [
       ['purple', 'Roxo'], ['green', 'Verde'], ['blue', 'Azul'],
       ['pink', 'Rosa'], ['orange', 'Laranja'], ['yellow', 'Amarelo'],
@@ -121,7 +125,7 @@
         eyebrow: 'Linguagens · exemplo',
         title: 'Figuras de linguagem no cotidiano',
         segment: 'medio',
-        hue: 'orange',
+        hue: 'blue',
         motion: 'full',
         cards: [
           {
@@ -158,7 +162,7 @@
         eyebrow: 'Ciências · exemplo',
         title: 'Mudanças de estado físico no dia a dia',
         segment: 'fundamental',
-        hue: 'blue',
+        hue: 'green',
         motion: 'full',
         questions: [
           {
@@ -193,7 +197,7 @@
         eyebrow: 'Projeto de vida · exemplo',
         title: 'Trilha de pesquisa em grupo',
         segment: 'eja',
-        hue: 'purple',
+        hue: 'orange',
         motion: 'full',
         steps: [
           {
@@ -235,7 +239,8 @@
         eyebrow: 'Educação financeira · exemplo',
         title: 'Como organizar um orçamento mensal',
         segment: 'medio',
-        hue: 'green',
+        series: 3,
+        hue: 'yellow',
         motion: 'full',
         center: 'Orçamento mensal',
         nodes: [
@@ -250,7 +255,7 @@
         eyebrow: 'Matemática · exemplo',
         title: 'Laboratório de frações e equivalência',
         segment: 'fundamental',
-        hue: 'purple',
+        hue: 'green',
         motion: 'full',
         description: 'Explore ao mesmo tempo a barra de fração, o setor circular e a reta numérica. Ajuste os controles para ver frações equivalentes em tempo real.',
         parameters: [
@@ -718,7 +723,7 @@
 
     function renderObject() {
       const seg = SEGMENTS.find((x) => x.id === spec.segment) || SEGMENTS[1];
-      const hue = spec.hue || seg.defaultHue;
+      const hue = spec.hue || segmentHue(spec);
       stage.setAttribute('data-rse-motion', spec.motion === 'reduced' ? 'reduced' : 'full');
 
       const header = el('header', { class: 'cr-oa-head' },
@@ -761,7 +766,11 @@
       const b = el('button', { type: 'button', class: 'cr-pill', 'aria-pressed': String(spec.segment === s.id), text: s.label });
       b.addEventListener('click', () => {
         spec.segment = s.id;
-        spec.hue = s.defaultHue;
+        // The teaching context belongs to the segment it was written for.
+        if (s.id !== 'medio') { delete spec.series; delete spec.area; }
+        if (s.id !== 'infantil') delete spec.stage;
+        delete spec.volume;
+        spec.hue = segmentHue(spec);
         syncControls(); syncJson(); renderObject();
       });
       return [s.id, b];

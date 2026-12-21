@@ -11,6 +11,7 @@ This file is the rules and the routing. The detail lives in the doc each row poi
 | --- | --- |
 | Build a page, site or prototype | [Building a page](#building-a-page) |
 | Build a deck, pitch, poster, social card or other artwork, in any stack | [DESIGN.md](DESIGN.md), then [Building artwork](#building-artwork) |
+| Build teaching material: digital book, learning object, questionnaire, study cards | [docs/learning.md](docs/learning.md); a book: `templates/digital-book/` |
 | Build something ambitious: interactive, animated, data-rich or 3D, a showpiece, a diagram | [Creative latitude](#creative-latitude) |
 | Add or change a component | [Changing a component](#changing-a-component) |
 | Change tokens / brand foundations | [Changing tokens](#changing-tokens) |
@@ -62,6 +63,10 @@ enforces it; "review" means no script can, so you are the check. Full wording an
 11. **Sab.IA is the platform, the Rede is the network.** Learning lives in Sab.IA; enrollment in the
     TOTVS portal. Link with `PlatformEntry` ([docs/sabia-platform.md](docs/sabia-platform.md)).
     *Check:* review.
+
+**Teaching material** (inside `data-rse-segment`) follows the print identity approved with FTD: indigo
+action, its own colours, one light theme. Do not correct it back to the palette, and never use it
+elsewhere: [exceptions](docs/non-negotiables.md#teaching-material), [docs/learning.md](docs/learning.md).
 
 ---
 
@@ -167,6 +172,8 @@ npm run sync              # after editing tokens, components, icons or motifs �
 npm run audit             # quality scorecard (-- --update-baseline after lowering a debt count)
 npm run test:pages        # every page in Chromium: errors, axe, 360 px overflow (needs playwright, axe-core)
 npm run test:motion       # the motion contract in a browser
+npm run test:learning     # teaching material: one theme, no leak outside its context, axe, narrow screens
+npm run test:book         # the digital book: reader, platform adapter, student edition, widths, keyboard
 npm run test:contracts    # component forwarding, keyboard, container queries
 npm run test:applications # template filters, slides, print output
 npm run test:consumer     # npm pack → scratch project → import and server-render (needs react)
@@ -175,7 +182,7 @@ npm run icons | motifs | patterns | pack
 node scripts/render-brand-rasters.mjs   # re-render assets/og-image.png from the vector (Playwright)
 ```
 
-Generated, never edited by hand: `tokens/tokens.css`, `dist/*`, `brand.json`, `docs/components.md`,
+Generated, never edited by hand: `tokens/tokens.css`, `tokens/learning.css`, `learning/geometry.js`, `learning/icons.js`, `dist/*`, `brand.json`, `docs/components.md`,
 `docs/tokens.md`, `showcase/showcase-data.js`, `Icon.js`, `BrandMotif.js`, `site/**/*.html`,
 `adapters/wordpress/*`. **Releasing**: bump
 `package.json`, add `## <version>` to `CHANGELOG.md`, push `v<version>` (or run the `release`
@@ -189,7 +196,7 @@ workflow on main). Breaking a token or prop name is a major.
 - [ ] No raw hex, font stack, radius, shadow or duration outside `tokens/`.
 - [ ] Copy is pt-BR, sentence case, no emoji, no invented Sesc figures.
 - [ ] Keyboard path walked end to end; focus visible at every stop.
-- [ ] Right in `data-rse-theme="dark"` and `"contrast"`, and at 360 px wide.
+- [ ] Right in `data-rse-theme="dark"` and `"contrast"` (teaching material has one theme), and at 360 px wide.
 - [ ] Placeholder content (imagery, figures, addresses) is flagged to the user.
 
 ## Known gaps

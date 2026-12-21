@@ -225,7 +225,7 @@ for (const f of allFiles.filter((f) => f.startsWith('components/') && f.endsWith
   const px = Object.entries(bp).filter(([k]) => !k.startsWith('$')).map(([, v]) => parseFloat(v.$value));
   const ok = new Set(px.flatMap((v) => [v, v - 1, v - 0.16]).map((v) => v.toFixed(2)));
   const names = Object.entries(bp).filter(([k]) => !k.startsWith('$')).map(([k, v]) => `${k} ${v.$value}`).join(', ');
-  const scanned = allFiles.filter((f) => /^(components|templates|starters|showcase|tokens)\//.test(f) && /\.(css|html)$/.test(f) && f !== 'dist/components.css');
+  const scanned = allFiles.filter((f) => /^(components|templates|starters|showcase|learning|tokens)\//.test(f) && /\.(css|html)$/.test(f) && f !== 'dist/components.css');
   for (const f of scanned) {
     for (const q of read(f).matchAll(/@(?:media|container)[^{]*/g)) {
       for (const m of q[0].matchAll(/\((?:min|max)-width\s*:\s*([\d.]+)(px|rem|em)\s*\)/g)) {
@@ -243,6 +243,7 @@ for (const f of allFiles.filter((f) => /^templates\/[^/]+\/support\.js$/.test(f)
   err(`${f}: templates render with templates/runtime.js — remove the vendored runtime`);
 }
 for (const f of allFiles.filter((f) => /^templates\/[^/]+\/ds-base\.js$/.test(f))) {
+  if (!allFiles.some((g) => g.startsWith(f.slice(0, -'ds-base.js'.length)) && g.endsWith('.dc.html'))) continue; // plain HTML: no runtime
   if (!read(f).includes("'templates/runtime.js'")) err(`${f}: does not load templates/runtime.js`);
 }
 
@@ -269,6 +270,26 @@ if (existsSync(join(ROOT, 'ecosystem.json'))) {
     const days = (Date.now() - Date.parse(sys.updated)) / 864e5;
     if (behind && days > 90) warn(`${at}: runs ${sys.version}, more than one minor behind ${pkgVersion.join('.')}, confirmed ${Math.floor(days)} days ago`);
   }
+}
+
+// ─── 8g. Learning classes exist ─────────────────────────────────────────────
+// The teaching parts are plain CSS with no component behind them, so 8c never sees a misspelling.
+{
+  const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const defined = new Set([...strip(read('learning/parts.css')).matchAll(/\.(rse-learning-[a-z0-9_-]+)/g)].map((m) => m[1]));
+  for (const f of allFiles.filter((f) => /^(starters|templates)\/.*\.(html|js|css)$|^learning\/[^/]+\.js$|^docs\/learning\.md$/.test(f))) {
+    const used = new Set([...read(f).matchAll(/(?<![\w-])rse-learning-[a-z0-9_-]*[a-z0-9]/g)].map((m) => m[0]));
+    for (const cls of used) if (!defined.has(cls)) err(`${f}: uses .${cls}, which learning/parts.css does not define`);
+  }
+}
+
+// ─── 8h. The learning look stays inside its context ─────────────────────────
+// Its colours are an approved exception (docs/non-negotiables.md, teaching material), not a palette.
+for (const f of allFiles.filter((f) => /\.(css|html|js|mjs|jsx|tsx?)$/.test(f) && !/^(learning|tokens|dist|scripts|docs)\//.test(f))) {
+  const src = read(f);
+  if (!src.includes('--rse-learning-')) continue;
+  if (/^(starters|templates)\/.*\.html$/.test(f) && src.includes('data-rse-segment')) continue;
+  err(`${f}: uses --rse-learning-* without a data-rse-segment context`);
 }
 
 // ─── 9. Manifest paths and referenced assets exist ──────────────────────────

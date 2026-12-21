@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Título do capítulo] · Livro digital</title>
+<!-- An example of applying the system to a digital book, not the final book. README.md says how to use it. -->
+<script src="ds-base.js"></script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<a class="rse-book-skip" href="#livro">Pular para o livro</a>
+
+<div class="rse-book" id="livro" data-rse-segment="em1" data-rse-area="chs" data-rse-volume="1" data-book-id="exemplo" data-book-name="[Título do capítulo]" data-book-label="Cap. 2">
+
+  <main class="rse-book-pages">
+
+    <section data-book-page data-title="Capa" aria-labelledby="capa-t">
+      <div class="rse-book-cover">
+        <div class="rse-book-cover__art"><div class="rse-learning-cover" data-cover></div></div>
+        <div class="rse-book-cover__text">
+          <p class="rse-book-cover__net">Rede Sesc de Educação · <span data-context-segment>Ensino Médio</span></p>
+          <p class="rse-book-cover__area rse-learning-label"><span class="rse-learning-cube" data-cube></span><span data-context-area>[Área do conhecimento]</span></p>
+          <h1 id="capa-t">[Componente]</h1>
+          <span class="rse-learning-rule"></span>
+          <p class="rse-book-cover__serie" data-context-serie>[Série] · Volume 1</p>
+        </div>
+        <div class="rse-book-cover__body">
+          <ol class="rse-book-chapters">
+            <li><span class="rse-learning-label">Capítulo 1</span><span>[Título do capítulo 1]</span></li>
+            <li aria-current="true"><span class="rse-learning-label">Capítulo 2</span><b>[Título do capítulo]</b></li>
+            <li><span class="rse-learning-label">Capítulo 3</span><span>[Título do capítulo 3]</span></li>
+          </ol>
+          <div class="rse-book-cover__actions" data-book-actions>
+            <button class="rse-button rse-button--primary" type="button" data-book-start>Começar a ler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-book-page data-title="Abertura do capítulo" data-book-section="Abertura" aria-labelledby="abertura">
+      <header class="rse-book-opening">
+        <p class="rse-book-chip"><span class="rse-learning-cube" data-cube></span><span class="rse-learning-label">[Componente] · Capítulo 2</span></p>
+        <h2 id="abertura">[Título do capítulo]</h2>
+        <span class="rse-learning-rule"></span>
+        <div class="rse-book-opening__cube" aria-hidden="true"><span class="rse-learning-cube" data-cube></span></div>
+      </header>
+      <div class="rse-book-opening__figs">
+        <figure>
+          <image-slot placeholder="foto vertical de abertura: cena do tema do capítulo"></image-slot>
+          <figcaption><span class="rse-book-fignum">1</span>[Legenda da foto 1.] <small>[Crédito]</small></figcaption>
+        </figure>
+        <figure>
+          <image-slot placeholder="foto horizontal de abertura: o tema em escala ampla"></image-slot>
+          <figcaption><span class="rse-book-fignum">2</span>[Legenda da foto 2.] <small>[Crédito]</small></figcaption>
+        </figure>
+      </div>
+      <div class="rse-book-sheet">
+        <p class="rse-book-lead">[Texto de abertura do capítulo: uma situação, uma pergunta ou um dado que puxa a conversa. Duas ou três frases, em corpo maior.]</p>
+        <p>[Continuação da abertura, com a pergunta para começar a conversa com a turma.]</p>
+        <p class="rse-learning-note" data-rse-teacher-only><strong><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> Orientação ao professor</strong>[Como conduzir a abertura e o que observar nas respostas da turma]</p>
+      </div>
+    </section>
+
+    <section data-book-page data-lesson data-title="Aula 1: [título da aula 1]" aria-labelledby="aula1">
+      <div class="rse-book-corner" aria-hidden="true"><span class="rse-learning-cube" data-cube></span></div>
+      <div class="rse-book-sheet">
+        <header class="rse-book-head"><p class="rse-learning-label">Aula 1</p><h2 id="aula1">[Título da aula 1]</h2></header>
+        <p class="rse-learning-note" data-rse-teacher-only><strong><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> Orientação ao professor</strong>[Objetivos da aula, habilidades da BNCC e encaminhamentos para a turma]</p>
+        <p>[Parágrafo de introdução da aula. Apresenta o tema e o liga ao que a turma já sabe, com dois ou três <b>[conceitos-chave]</b> em negrito.]</p>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <h3>[Subtítulo da aula 1]</h3>
+        <p>[Outro parágrafo de desenvolvimento. Selecione um trecho deste texto para marcar como Importante, Dúvida ou Revisar: a marca fica guardada e aparece em Anotações.]</p>
+        <figure>
+          <image-slot placeholder="gráfico ou mapa da aula 1, horizontal, fundo claro"></image-slot>
+          <figcaption><span class="rse-book-fignum">3</span>[Legenda da figura 3: o que ela mostra, em uma ou duas linhas.] <small>[Fonte, ano. Crédito da imagem]</small></figcaption>
+        </figure>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <section class="rse-learning-box" aria-labelledby="investigacao1">
+          <h3 class="rse-learning-tag" id="investigacao1"><span>Investigação</span></h3>
+          <p>[Proposta de investigação: o que observar, pesquisar ou discutir em grupo, em duas ou três frases.]</p>
+        </section>
+        <h3>[Segundo subtítulo da aula 1]</h3>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <section class="rse-learning-box" aria-labelledby="nota1">
+          <h3 class="rse-learning-tag" id="nota1"><span>Tome nota</span></h3>
+          <blockquote><p>[Citação ou definição que o livro destaca, com a fonte.]</p></blockquote>
+        </section>
+        <section class="rse-learning-box" aria-labelledby="pratique1">
+          <h3 class="rse-learning-tag rse-learning-tag--key" id="pratique1"><span>Pratique</span></h3>
+          <div class="rse-learning-question" data-question="q1">
+            <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">1</span><p class="rse-learning-child" id="q1-e">[Enunciado da questão 1. Pode trazer um trecho, um dado ou uma imagem antes da pergunta: o que o aluno precisa ler para responder.]</p></div>
+            <fieldset class="rse-learning-options" aria-labelledby="q1-e">
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q1" value="a"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>a)</b> [Alternativa a, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q1" value="b"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>b)</b> [Alternativa b, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q1" value="c"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>c)</b> [Alternativa c, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q1" value="d"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>d)</b> [Alternativa d, com a extensão de uma frase do livro]</span></label>
+            </fieldset>
+            <p class="rse-learning-note" data-rse-teacher-only data-rse-answer="c"><strong>Resposta</strong>[Alternativa c, com o comentário do livro do professor]</p>
+          </div>
+          <div class="rse-learning-question" data-question="q2">
+            <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">2</span><p class="rse-learning-child" id="q2-e">[Enunciado da questão 2, com resposta escrita: o aluno explica, compara ou dá um exemplo.]</p></div>
+            <div class="rse-field"><label class="rse-field__label" for="q2-r">Sua resposta</label><textarea class="rse-input" id="q2-r" rows="4"></textarea></div>
+            <p class="rse-learning-note" data-rse-teacher-only><strong>Resposta esperada</strong>[Orientação de correção do livro do professor]</p>
+          </div>
+        </section>
+        <div class="rse-learning-object">
+          <div class="rse-learning-plate" style="width:5rem;flex:none"><span class="rse-learning-cube" data-cube></span></div>
+          <div class="rse-learning-object__text"><span class="rse-learning-label">Objeto digital</span><b>[Título do objeto da aula 1]</b></div>
+          <a class="rse-button rse-button--secondary" href="#">Abrir objeto</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-book-page data-lesson data-title="Aula 2: [título da aula 2]" aria-labelledby="aula2">
+      <div class="rse-book-corner" aria-hidden="true"><span class="rse-learning-cube" data-cube></span></div>
+      <div class="rse-book-sheet">
+        <header class="rse-book-head"><p class="rse-learning-label">Aula 2</p><h2 id="aula2">[Título da aula 2]</h2></header>
+        <p class="rse-learning-note" data-rse-teacher-only><strong><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> Orientação ao professor</strong>[Objetivos da aula, habilidades da BNCC e encaminhamentos para a turma]</p>
+        <p>[Parágrafo de introdução da aula. Apresenta o tema e o liga ao que a turma já sabe, com dois ou três <b>[conceitos-chave]</b> em negrito.]</p>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <h3>[Subtítulo da aula 2]</h3>
+        <p>[Outro parágrafo de desenvolvimento. Selecione um trecho deste texto para marcar como Importante, Dúvida ou Revisar: a marca fica guardada e aparece em Anotações.]</p>
+        <figure>
+          <image-slot placeholder="foto da aula 2, horizontal, pessoas no tema"></image-slot>
+          <figcaption><span class="rse-book-fignum">4</span>[Legenda da figura 4: o que ela mostra, em uma ou duas linhas.] <small>[Fonte, ano. Crédito da imagem]</small></figcaption>
+        </figure>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <section class="rse-learning-box" aria-labelledby="investigacao2">
+          <h3 class="rse-learning-tag" id="investigacao2"><span>Investigação</span></h3>
+          <p>[Proposta de investigação: o que observar, pesquisar ou discutir em grupo, em duas ou três frases.]</p>
+        </section>
+        <h3>[Segundo subtítulo da aula 2]</h3>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <section class="rse-learning-box" aria-labelledby="nota2">
+          <h3 class="rse-learning-tag" id="nota2"><span>Tome nota</span></h3>
+          <blockquote><p>[Citação ou definição que o livro destaca, com a fonte.]</p></blockquote>
+        </section>
+        <section class="rse-learning-box" aria-labelledby="pratique2">
+          <h3 class="rse-learning-tag rse-learning-tag--key" id="pratique2"><span>Pratique</span></h3>
+          <div class="rse-learning-question" data-question="q3">
+            <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">1</span><p class="rse-learning-child" id="q3-e">[Enunciado da questão 1. Pode trazer um trecho, um dado ou uma imagem antes da pergunta: o que o aluno precisa ler para responder.]</p></div>
+            <fieldset class="rse-learning-options" aria-labelledby="q3-e">
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q3" value="a"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>a)</b> [Alternativa a, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q3" value="b"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>b)</b> [Alternativa b, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q3" value="c"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>c)</b> [Alternativa c, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q3" value="d"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>d)</b> [Alternativa d, com a extensão de uma frase do livro]</span></label>
+            </fieldset>
+            <p class="rse-learning-note" data-rse-teacher-only data-rse-answer="a"><strong>Resposta</strong>[Alternativa a, com o comentário do livro do professor]</p>
+          </div>
+          <div class="rse-learning-question" data-question="q4">
+            <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">2</span><p class="rse-learning-child" id="q4-e">[Enunciado da questão 2, com resposta escrita: o aluno explica, compara ou dá um exemplo.]</p></div>
+            <div class="rse-field"><label class="rse-field__label" for="q4-r">Sua resposta</label><textarea class="rse-input" id="q4-r" rows="4"></textarea></div>
+            <p class="rse-learning-note" data-rse-teacher-only><strong>Resposta esperada</strong>[Orientação de correção do livro do professor]</p>
+          </div>
+        </section>
+        <div class="rse-learning-object">
+          <div class="rse-learning-plate" style="width:5rem;flex:none"><span class="rse-learning-cube" data-cube></span></div>
+          <div class="rse-learning-object__text"><span class="rse-learning-label">Objeto digital</span><b>[Título do objeto da aula 2]</b></div>
+          <a class="rse-button rse-button--secondary" href="#">Abrir objeto</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-book-page data-lesson data-title="Aula 3: [título da aula 3]" aria-labelledby="aula3">
+      <div class="rse-book-corner" aria-hidden="true"><span class="rse-learning-cube" data-cube></span></div>
+      <div class="rse-book-sheet">
+        <header class="rse-book-head"><p class="rse-learning-label">Aula 3</p><h2 id="aula3">[Título da aula 3]</h2></header>
+        <p class="rse-learning-note" data-rse-teacher-only><strong><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> Orientação ao professor</strong>[Objetivos da aula, habilidades da BNCC e encaminhamentos para a turma]</p>
+        <p>[Parágrafo de introdução da aula. Apresenta o tema e o liga ao que a turma já sabe, com dois ou três <b>[conceitos-chave]</b> em negrito.]</p>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <h3>[Subtítulo da aula 3]</h3>
+        <p>[Outro parágrafo de desenvolvimento. Selecione um trecho deste texto para marcar como Importante, Dúvida ou Revisar: a marca fica guardada e aparece em Anotações.]</p>
+        <figure>
+          <image-slot placeholder="infográfico da aula 3, horizontal"></image-slot>
+          <figcaption><span class="rse-book-fignum">5</span>[Legenda da figura 5: o que ela mostra, em uma ou duas linhas.] <small>[Fonte, ano. Crédito da imagem]</small></figcaption>
+        </figure>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <section class="rse-learning-box" aria-labelledby="investigacao3">
+          <h3 class="rse-learning-tag" id="investigacao3"><span>Investigação</span></h3>
+          <p>[Proposta de investigação: o que observar, pesquisar ou discutir em grupo, em duas ou três frases.]</p>
+        </section>
+        <h3>[Segundo subtítulo da aula 3]</h3>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <section class="rse-learning-box" aria-labelledby="nota3">
+          <h3 class="rse-learning-tag" id="nota3"><span>Tome nota</span></h3>
+          <blockquote><p>[Citação ou definição que o livro destaca, com a fonte.]</p></blockquote>
+        </section>
+        <section class="rse-learning-box" aria-labelledby="pratique3">
+          <h3 class="rse-learning-tag rse-learning-tag--key" id="pratique3"><span>Pratique</span></h3>
+          <div class="rse-learning-question" data-question="q5">
+            <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">1</span><p class="rse-learning-child" id="q5-e">[Enunciado da questão 1. Pode trazer um trecho, um dado ou uma imagem antes da pergunta: o que o aluno precisa ler para responder.]</p></div>
+            <fieldset class="rse-learning-options" aria-labelledby="q5-e">
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q5" value="a"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>a)</b> [Alternativa a, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q5" value="b"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>b)</b> [Alternativa b, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q5" value="c"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>c)</b> [Alternativa c, com a extensão de uma frase do livro]</span></label>
+              <label class="rse-learning-option rse-choice rse-radio"><input class="rse-control-input" type="radio" name="q5" value="d"><span class="rse-choice__box rse-control-box" aria-hidden="true"></span><span class="rse-choice__label rse-learning-child"><b>d)</b> [Alternativa d, com a extensão de uma frase do livro]</span></label>
+            </fieldset>
+            <p class="rse-learning-note" data-rse-teacher-only data-rse-answer="b"><strong>Resposta</strong>[Alternativa b, com o comentário do livro do professor]</p>
+          </div>
+          <div class="rse-learning-question" data-question="q6">
+            <div class="rse-learning-question__head"><span class="rse-learning-number" aria-hidden="true">2</span><p class="rse-learning-child" id="q6-e">[Enunciado da questão 2, com resposta escrita: o aluno explica, compara ou dá um exemplo.]</p></div>
+            <div class="rse-field"><label class="rse-field__label" for="q6-r">Sua resposta</label><textarea class="rse-input" id="q6-r" rows="4"></textarea></div>
+            <p class="rse-learning-note" data-rse-teacher-only><strong>Resposta esperada</strong>[Orientação de correção do livro do professor]</p>
+          </div>
+        </section>
+        <div class="rse-learning-object">
+          <div class="rse-learning-plate" style="width:5rem;flex:none"><span class="rse-learning-cube" data-cube></span></div>
+          <div class="rse-learning-object__text"><span class="rse-learning-label">Objeto digital</span><b>[Título do objeto da aula 3]</b></div>
+          <a class="rse-button rse-button--secondary" href="#">Abrir objeto</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-book-page data-title="Aprofunde" data-book-section="Aprofunde" aria-labelledby="aprofunde">
+      <div class="rse-book-corner" aria-hidden="true"><span class="rse-learning-cube" data-cube></span></div>
+      <div class="rse-book-sheet">
+        <h2 class="rse-book-ribbon rse-book-ribbon--deep" id="aprofunde"><span>Aprofunde</span></h2>
+        <p>[Texto de aprofundamento: um caso, um debate atual ou uma leitura complementar sobre o tema do capítulo.]</p>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <figure>
+          <image-slot placeholder="foto ou gráfico do aprofundamento, horizontal"></image-slot>
+          <figcaption><span class="rse-book-fignum">6</span>[Legenda da figura 6: o que ela mostra, em uma ou duas linhas.] <small>[Fonte, ano. Crédito da imagem]</small></figcaption>
+        </figure>
+        <p>[Parágrafo de desenvolvimento da aula. O texto é da FTD: aqui fica só o lugar dele, com a extensão de um parágrafo do livro, entre quatro e seis linhas. Quando o livro destaca um conceito, ele aparece em <b>[negrito]</b>, e um termo de outra língua, em <i>[itálico]</i>.]</p>
+        <div class="rse-learning-object">
+          <div class="rse-learning-plate" style="width:5rem;flex:none"><span class="rse-learning-cube" data-cube></span></div>
+          <div class="rse-learning-object__text"><span class="rse-learning-label">Objeto digital</span><b>[Título do objeto de aprofundamento]</b></div>
+          <a class="rse-button rse-button--secondary" href="#">Abrir objeto</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-book-page data-title="É hora de retomar" data-book-section="É hora de retomar" aria-labelledby="retomar">
+      <div class="rse-book-corner" aria-hidden="true"><span class="rse-learning-cube" data-cube></span></div>
+      <div class="rse-book-sheet">
+        <h2 class="rse-book-ribbon" id="retomar"><span>É hora de retomar</span></h2>
+        <div class="rse-book-recap">
+          <p class="rse-learning-label">[Componente]</p>
+          <p class="rse-book-recap__title">[Título do capítulo]</p>
+        </div>
+        <p>[Texto de síntese do capítulo: o que foi estudado, em duas ou três frases.]</p>
+        <div class="rse-book-cards" data-cards>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f1">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 1 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 1, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f2">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 2 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 2, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f3">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 3 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 3, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f4">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 4 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 4, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f5">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 5 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 5, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f6">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 6 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 6, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f7">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 7 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 7, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+          <button type="button" class="rse-learning-card" aria-pressed="false" data-card="f8">
+            <span class="rse-learning-card__turn">
+              <span class="rse-learning-card__face" aria-hidden="false"><span class="rse-learning-cube" data-cube></span><strong class="rse-book-term">[Tema 8 do capítulo]</strong><span class="rse-learning-card__action">Ver definição <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></span>
+              <span class="rse-learning-card__face rse-learning-card__face--back rse-learning-field" aria-hidden="true"><span class="rse-learning-card__inner"><span class="rse-learning-child">[Definição do tema 8, em duas ou três frases do livro.]</span><span class="rse-learning-card__action">Voltar <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span></span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // The context follows the address, as in starters/learning-material.html: ?segment=ei&stage=bebes&volume=2.
+  // A real book writes it in the HTML. Placeholder names; replace with the book's own.
+  const AREAS = { lct: ['Linguagens', '', 'LINGUAGENS', 'E SUAS TECNOLOGIAS'], mat: ['Matemática', '', 'MATEMÁTICA', 'E SUAS TECNOLOGIAS'], cnt: ['Ciências da Natureza', 'CIÊNCIAS', 'DA NATUREZA', 'E SUAS TECNOLOGIAS'], chs: ['Ciências Humanas', 'CIÊNCIAS', 'HUMANAS', 'E SOCIAIS APLICADAS'] };
+  const STAGES = { 'bebes': ['Bebês', 'BEBÊS', ''], 'bem-pequenas-1': ['Crianças bem pequenas I', 'CRIANÇAS BEM', 'PEQUENAS I'], 'bem-pequenas-2': ['Crianças bem pequenas II', 'CRIANÇAS BEM', 'PEQUENAS II'], 'pequenas-1': ['Crianças pequenas I', 'CRIANÇAS', 'PEQUENAS I'], 'pequenas-2': ['Crianças pequenas II', 'CRIANÇAS', 'PEQUENAS II'] };
+  const FULL = { lct: 'Linguagens e suas Tecnologias', mat: 'Matemática e suas Tecnologias', cnt: 'Ciências da Natureza e suas Tecnologias', chs: 'Ciências Humanas e Sociais Aplicadas' };
+  const book = document.getElementById('livro');
+  const query = new URLSearchParams(location.search);
+  const choose = (value, list) => (list.includes(value) ? value : list[0]);
+  const segment = choose(query.get('segment'), ['em1', 'em2', 'em3', 'ei']);
+  const infantil = segment === 'ei';
+  const names = infantil ? STAGES : AREAS;
+  const key = choose(query.get(infantil ? 'stage' : 'area'), infantil ? ['pequenas-1', ...Object.keys(STAGES)] : ['chs', ...Object.keys(AREAS)]);
+  const volume = choose(query.get('volume'), infantil ? ['1', '2'] : ['1', '2', '3', '4']);
+  const teacher = query.get('audience') === 'teacher';
+  book.removeAttribute('data-rse-area');
+  book.setAttribute('data-rse-segment', segment);
+  book.setAttribute(infantil ? 'data-rse-stage' : 'data-rse-area', key);
+  book.setAttribute('data-rse-volume', volume);
+  if (teacher) book.setAttribute('data-rse-audience', 'teacher');
+
+  window.RSE_TEMPLATE_BOOTSTRAP.then(() => {
+    const [name, ...lines] = names[key];
+    const where = [infantil ? 'Educação Infantil' : 'Ensino Médio, ' + segment[2] + 'ª série', name, 'Volume ' + volume].join(' · ');
+    book.querySelector('[data-context-segment]').textContent = infantil ? 'Educação Infantil' : 'Ensino Médio';
+    book.querySelector('[data-context-area]').textContent = infantil ? name : FULL[key];
+    book.querySelector('[data-context-serie]').textContent = (infantil ? name : segment[2] + 'ª série') + ' · Volume ' + volume;
+    book.querySelector('[data-cover]').innerHTML = RSE.learning.coverSvg({ segment, id: 'capa', volume, lines: infantil ? lines : lines.filter(Boolean), logoHref: new URL('assets/logos/wordmark-white.svg', window.RSE_TEMPLATE_BASE).href, label: 'Capa: ' + where, teacher });
+    book.querySelectorAll('[data-cube]').forEach((n, i) => { n.innerHTML = RSE.learning.cubeSvg({ segment, id: 'cubo-' + i }); });
+    // checkAnswer: Sab.IA checks answers. In this example the teacher file checks them itself (below).
+    RSE.learning.initBook(book, { id: 'exemplo-' + segment + '-' + key + '-' + volume, checkAnswer: window.RSE_BOOK_CHECK });
+  });
+</script>
+<!-- Teacher file only: the student edition removes this, so the student file carries no answer. -->
+<script data-rse-teacher-only>
+  window.RSE_BOOK_CHECK = (id, answer) => {
+    const key = document.querySelector('[data-question="' + id + '"] [data-rse-answer]');
+    return Promise.resolve(key ? { right: answer === key.getAttribute('data-rse-answer') } : null);
+  };
+</script>
+</body>
+</html>
