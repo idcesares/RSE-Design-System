@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Showcase chapter 05 *Material didático*:** the learning layer, live. A context matrix (segment,
+  area or stage, volume) redraws the cover and the cube and shows the context's colours; a gallery of
+  the parts follows it, with a teacher view and study cards; the digital book runs in a frame with
+  phone, tablet and desktop widths. The pieces keep the one light theme when the page theme changes.
+  Uso and Criatividade become 06 and 07; the cover names the teaching material and counts its 72
+  contexts (`SHOWCASE_DATA.learning`, from `dist/learning.json`). `check-ds` 8g now also reads
+  `showcase/`, and `test:learning` covers the chapter.
+- **README banner** of the Rede: the four segments joined to the Plataforma Sesc Sab.IA and the
+  material didático autoral, light and dark. Source `assets/readme/banner.html`, rebuilt with
+  `npm run build:banner` (Playwright, outside `sync` and `check`); kept out of the package and the
+  static kit.
 - **Learning layer (teaching material):** the look of the Rede's didactic material, after the print
   graphic line approved with FTD, switched on only inside a `data-rse-segment` context
   ([docs/learning.md](docs/learning.md)). Segment, area, stage and volume contexts as DTCG tokens

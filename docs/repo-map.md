@@ -47,7 +47,8 @@ templates/                Six starting points (institutional deck, network deck,
                           decks generated from content (docs/composition/generative-ui.md). digital-book/ is an example
                           of a teaching book on the learning layer (docs/learning.md).
 starters/                 Blank, dependency-free starting points: page, React page, A3 poster, teaching material.
-showcase/index.html       The system as one page, for leadership and newcomers. Opens offline.
+showcase/index.html       The system as one page, for leadership and newcomers. Opens offline. learning.js runs
+                          chapter 05 (teaching material) on the learning layer.
 site/                     GENERATED reference site: one page per component (live example, usage, props,
                           classes, tokens) from dist/components.json. site.css and site.js are hand-written.
 adapters/                 GENERATED host adapters: wordpress/theme.json (+ dark and contrast variations).
@@ -70,6 +71,8 @@ assets/motifs/            Official cubo impossível artwork and its six construc
 assets/patterns/          Four full-bleed cube pattern backgrounds.
 assets/icons/lucide/      Vendored Lucide set (ISC) that Icon.js is generated from.
 assets/vendor/            React 18 UMD, so static pages run offline.
+assets/readme/            README banner: banner.html and its light and dark PNGs (npm run build:banner).
+                          Not shipped in the package or the static kit.
 uploads/                  Original source material (selo PDFs, reference screenshots). Read-only.
 ```
 

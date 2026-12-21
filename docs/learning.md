@@ -19,7 +19,8 @@ layer owns form. Never write, cut or "improve" lesson content to fit a layout.
 
 In that order. Through npm: `@idcesares/rse-design-system/learning.css`. `styles.css` does not import it.
 Start from [starters/learning-material.html](../starters/learning-material.html), which shows every
-part and takes its context from the address (`?segment=ei&stage=bebes&volume=2`).
+part and takes its context from the address (`?segment=ei&stage=bebes&volume=2`). To show the layer to
+someone, chapter 05 of the showcase ([showcase/index.html#material-didatico](../showcase/index.html#material-didatico)) runs it live.
 
 ## Declare the context
 
