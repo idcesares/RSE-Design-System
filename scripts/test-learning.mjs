@@ -225,6 +225,8 @@ const parts = onShowcase('showcase parts', async (tab) => {
 });
 
 const book = onShowcase('showcase book', async (tab) => {
+  // React paints each mount after load: wait for the chapter's own frame before reading the page.
+  await tab.waitForSelector('#md-livro iframe', { timeout: 10000 }).catch(() => {});
   const frames = await tab.$$eval('iframe[src$="templates/digital-book/index.html"]', (f) => f.map((x) => [x.closest('section')?.id, x.title]));
   const inChapter = frames.find(([id]) => id === 'md-livro');
   ok('showcase book: runs inside chapter 05', !!inChapter, JSON.stringify(frames));
