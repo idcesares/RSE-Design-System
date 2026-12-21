@@ -644,3 +644,18 @@ code { font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace; f
 .sc-md-roles span { color: var(--rse-color-text-muted); line-height: var(--rse-line-height-body); }
 .sc-md-note { margin: var(--rse-space-5) 0 0; max-width: 40rem; color: var(--rse-color-text-muted); }
 @media (max-width: 833px) { .sc-md-roles { grid-template-columns: 1fr; } }
+.sc-md-matrix { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); gap: var(--rse-space-7); align-items: start; }
+.sc-md-controls { display: grid; gap: var(--rse-space-4); }
+.sc-md-soon { margin: 0; color: var(--rse-color-text-muted); font-size: var(--rse-font-size-body-sm); line-height: var(--rse-line-height-body); }
+.sc-md-preview { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--rse-space-6); padding: var(--rse-space-6); border-radius: var(--rse-radius-lg); }
+.sc-md-cover { border-radius: var(--rse-radius-sm); overflow: hidden; }
+.sc-md-side { display: grid; gap: var(--rse-space-5); align-content: start; }
+.sc-md-side .rse-learning-plate { justify-self: start; width: min(10rem, 100%); }
+.sc-md-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rse-space-3); }
+.sc-md-swatches li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--rse-space-3); align-items: center; }
+.sc-md-swatches i { grid-row: span 2; width: 2.5rem; height: 2.5rem; border-radius: var(--rse-radius-sm); border: 1px solid rgb(0 0 0 / .08); }
+.sc-md-swatches code { font-size: var(--rse-font-size-caption); }
+@media (max-width: 833px) {
+  .sc-md-matrix, .sc-md-preview { grid-template-columns: 1fr; }
+  .sc-md-preview { padding: var(--rse-space-4); }
+}

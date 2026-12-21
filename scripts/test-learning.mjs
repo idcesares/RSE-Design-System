@@ -155,6 +155,45 @@ const keyboard = async () => {
   await tab.context().close();
 };
 
+// ─── The showcase chapter 05 (showcase/learning.js) ─────────────────────────
+const SHOWCASE = 'showcase/index.html';
+const ctxOf = (tab) => tab.evaluate(() => { const n = document.querySelector('[data-md-preview]'); return n ? ['segment', 'area', 'stage', 'volume'].map((k) => n.getAttribute(`data-rse-${k}`) ?? '-').join('/') : 'no preview'; });
+/** Runs a showcase check; a missing element is a failed check, not a crash. */
+const onShowcase = (name, fn) => async () => {
+  const tab = await open('', { page: SHOWCASE });
+  try { await fn(tab); } catch (e) { ok(`${name}: ${e.message.split('\n')[0]}`, false); }
+  await tab.context().close();
+};
+const matrix = onShowcase('showcase matrix', async (tab) => {
+  ok('showcase matrix: default context', await ctxOf(tab) === 'em1/chs/-/1', await ctxOf(tab));
+  ok('showcase matrix: a cover and a cube', await tab.$$eval('[data-md-preview] svg', (n) => n.length) >= 2);
+  const segments = await tab.$$eval('#md-segment option', (o) => o.map((n) => n.value).join());
+  ok('showcase matrix: only the segments that have books', segments === 'em1,em2,em3,ei', segments);
+  await tab.selectOption('#md-segment', 'ei');
+  ok('showcase matrix: Infantil takes a stage', await ctxOf(tab) === 'ei/-/bebes/1', await ctxOf(tab));
+  ok('showcase matrix: five stages', await tab.$$eval('#md-key option', (o) => o.length) === 5);
+  await tab.selectOption('#md-segment', 'em1');
+  await tab.selectOption('#md-volume', '4');
+  await tab.selectOption('#md-segment', 'ei');
+  const volume = await tab.$eval('[data-md-preview]', (n) => n.getAttribute('data-rse-volume'));
+  ok('showcase matrix: volume clamps to Infantil', ['1', '2'].includes(volume), volume);
+  for (const [s, v] of [['em2', '3'], ['em3', '2'], ['ei', '2'], ['em1', '1'], ['em2', '4']]) {
+    await tab.selectOption('#md-segment', s);
+    await tab.selectOption('#md-volume', v);
+  }
+  // Ids drawn in chapter 05 must not collide with any id on the page.
+  const clash = await tab.evaluate(() => {
+    const all = [...document.querySelectorAll('[id]')].map((x) => x.id);
+    return [...document.querySelectorAll('[id^="md-"] [id], #mount-md-matrix [id], #mount-md-parts [id]')].map((x) => x.id).filter((id) => all.filter((y) => y === id).length > 1);
+  });
+  ok('showcase matrix: gradient ids stay unique', !clash.length, [...new Set(clash)].join());
+  await tab.selectOption('#md-segment', 'em1');
+  await tab.selectOption('#md-key', 'chs');
+  await tab.selectOption('#md-volume', '1');
+  const swatch = await tab.$eval('[data-md-swatch="key"]', (n) => n.textContent);
+  ok('showcase matrix: the key swatch shows the context value', swatch.toLowerCase().includes('#b14d3d'), swatch);
+});
+
 const AXE = [
   ...['lct', 'mat', 'cnt', 'chs'].map((a, i) => `segment=em${(i % 3) + 1}&area=${a}&volume=${i + 1}`),
   ...['bebes', 'bem-pequenas-1', 'bem-pequenas-2', 'pequenas-1', 'pequenas-2'].map((s, i) => `segment=ei&stage=${s}&volume=${(i % 2) + 1}`),
@@ -162,7 +201,7 @@ const AXE = [
 ];
 await Promise.all([
   theme('segment=em3&area=chs'), theme('segment=ei&stage=bebes'), bare(), answers(), isolation(), action(), keyboard(),
-  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'),
+  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(),
 ]);
 await Promise.all(AXE.map(axe));
 await browser.close();
