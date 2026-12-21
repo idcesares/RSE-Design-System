@@ -3888,6 +3888,16 @@ window.SHOWCASE_DATA = {
   },
   "templates": [
     {
+      "name": "Digital book (teaching material)",
+      "description": "Example of a digital book on the learning layer, after the chapter approved with FTD: cover, opening, lessons, Aprofunde and \"É hora de retomar\" with study cards; a reader with reading bar, summary, resume, marks, notes and questions. One light theme; placeholders only, content stays with FTD.",
+      "folder": "templates/digital-book",
+      "entryPath": "templates/digital-book/index.html",
+      "thumbnail": {
+        "path": "templates/digital-book/.thumbnail",
+        "kind": "captured"
+      }
+    },
+    {
       "name": "Enrollment form (print)",
       "description": "Two-page A4 print reference with tokenized typography, clear writing areas and explicit content/privacy placeholders.",
       "folder": "templates/enrollment-form",
@@ -6970,7 +6980,7 @@ window.SHOWCASE_DATA = {
     "tokens": 224,
     "palette": 21,
     "themes": 3,
-    "templates": 5,
+    "templates": 6,
     "contrastPairs": 69,
     "icons": 102
   }

@@ -2,7 +2,8 @@
 
 The brand and UI foundation of the **Rede Sesc de Educação** and its learning platform, the
 **Plataforma Sesc Sab.IA**: tokens, components, templates and rules for building sites, platforms,
-print and social pieces that all read as one national network.
+print and social pieces that all read as one national network. A learning layer carries the
+look of the Rede's teaching material, approved with FTD, into digital books and learning objects.
 
 All 40 audited UI wrappers use a CSS class contract, with native attributes and refs forwarded by
 React. The 43 manifest entries also include the generated Icon/BrandMotif wrappers and the
@@ -17,6 +18,7 @@ controller as documented in each component guide.
 | Settling a brand question | [docs/brand-manual.md](docs/brand-manual.md) |
 | Showing the system to someone | [showcase/index.html](showcase/index.html) (opens offline) |
 | Improving the system itself | [docs/roadmap/](docs/roadmap/) |
+| Making teaching material (digital book, learning object, study cards) | [docs/learning.md](docs/learning.md) and [templates/digital-book/](templates/digital-book/) |
 | Learning from complete implementations | [docs/application-references.md](docs/application-references.md) |
 
 ```bash

@@ -59,6 +59,7 @@ any unit.
 | social | [archetypes](docs/composition/archetypes.md), [formats](docs/composition/formats.json), [exemplar](docs/composition/exemplars/social-card.md), [motifs](assets/motifs/) |
 | one-pager | [archetypes](docs/composition/archetypes.md), [modules](docs/composition/modules.md), [formats](docs/composition/formats.json), [specimen sheet](docs/composition/exemplars/specimen-sheet.md) |
 | web page | [AGENTS.md](AGENTS.md#building-a-page), [recipes](docs/recipes.md), [components](docs/components.md) |
+| teaching material: digital book, learning object, study cards, a deck or page about a book | [learning layer](docs/learning.md), [digital book](templates/digital-book/README.md), [starter](starters/learning-material.html) |
 | showpiece, explainer, interactive, animated or 3D artifact | [creative latitude](docs/composition/creative-latitude.md), [artifact craft](docs/composition/artifact-craft.md) |
 
 No report exemplar exists yet: build the cover on the `report-cover` format and the pages on `print-a4`,

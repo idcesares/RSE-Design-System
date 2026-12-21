@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- **Learning layer (teaching material):** the look of the Rede's didactic material, after the print
+  graphic line approved with FTD, switched on only inside a `data-rse-segment` context
+  ([docs/learning.md](docs/learning.md)). Segment, area, stage and volume contexts as DTCG tokens
+  (`tokens/src/learning/`), built by `scripts/build-learning.mjs` into `tokens/learning.css` and
+  `dist/learning.css` / `.js` / `.json`; teaching parts (`learning/parts.css`), cube and cover
+  artwork (`learning/artwork.js`) and `starters/learning-material.html`. Indigo is the primary
+  action only here, and there is one light theme. New exports: `./learning.css`, `./learning.json`,
+  `./learning.js`, `./learning/artwork`, `./learning/book`, `./learning/book.css` and
+  `./learning/student-edition`. Checks: `check-ds` 8g/8h, contrast pairs, `test-learning-unit`
+  (in `npm run check`) and `npm run test:learning`.
+- **Digital book template** `templates/digital-book/`: an example laid out after the approved
+  chapter, with cover, opening, lessons, Aprofunde and "É hora de retomar". The reader
+  (`learning/book.js`, `RSE.learning.initBook`) brings the reading bar, side tab, summary drawer,
+  resume, "Nesta aula", lesson and chapter ends, marks and notes, figure viewer, questions with a
+  platform `checkAnswer`, and study cards. `learning/student-edition.mjs` strips teacher notes and
+  answers. Placeholders only: content stays with FTD. Listed in the manifest and the showcase;
+  `npm run test:book` covers it.
+- **Network deck** `templates/network-deck/`: optional possibility kit of 31 slide archetypes for
+  presentations inside the Rede, with chapter colours, brand motifs, entrance motion and three
+  themes, plus a grammar for generating decks from content
+  ([docs/composition/generative-ui.md](docs/composition/generative-ui.md)).
+- Showcase *Estúdio paramétrico*: segment colours follow the print line (Infantil pink, Fundamental
+  green, Médio by series: blue, purple, yellow; EJA orange).
+
 ## 2.5.0 — 2026-12-17
 
 - **Generative UI & Parametric Learning Objects:**

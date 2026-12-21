@@ -762,12 +762,16 @@
     'Program detail page': ['Página de programa', 'Proposta de programa, turmas com filtro funcional, perguntas frequentes e orientação para o portal TOTVS.'],
     'Institutional deck': ['Apresentação institucional', 'Dez slides editoriais em 1920×1080, com hierarquia, arte oficial e marcadores de conteúdo.'],
     'Enrollment form (print)': ['Ficha de matrícula', 'Duas páginas A4 com áreas de escrita, documentos ilustrativos e campos de ciência a validar.'],
+    'Network deck (possibility kit)': ['Apresentação da Rede', 'Kit opcional de 31 modelos de slide para apresentações dentro da Rede: cor de capítulo pela posição, padrões oficiais, um motivo por slide e movimento de entrada.'],
+    'Digital book (teaching material)': ['Livro digital', 'Exemplo de capítulo na camada de material didático, segundo o capítulo aprovado com a FTD: capa, abertura, aulas, Aprofunde e "É hora de retomar", com barra de leitura, sumário, marcações, questões e cards de estudo. Tema único claro; conteúdo da FTD fica nos marcadores.'],
   };
   const VIEW = {
     'Landing Page': { width: 1280, height: 1500, web: true },
     'Program detail page': { width: 1280, height: 1500, web: true },
     'Institutional deck': { width: 1280, height: 720 },
     'Enrollment form (print)': { width: 880, height: 1240, paper: true },
+    'Network deck (possibility kit)': { width: 1280, height: 720 },
+    'Digital book (teaching material)': { width: 1280, height: 860, web: true },
   };
   const ARTEFACTS = [
     ...D.templates.map((t) => ({ key: t.name, title: (TEMPLATE_PT[t.name] || [t.name])[0], desc: (TEMPLATE_PT[t.name] || [])[1] || t.description, src: `../${t.entryPath}`, ...(VIEW[t.name] || { width: 1280, height: 1400 }) })),
