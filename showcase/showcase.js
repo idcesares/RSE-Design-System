@@ -149,6 +149,7 @@
       [pairs, 'pares de contraste verificados a cada mudança'],
       [D.quality.axeViolations, `violações WCAG em ${D.quality.pagesTested} páginas testadas`],
       [D.counts.themes, 'temas, mais o automático'],
+      [D.counts.learningContexts, 'contextos de material didático'],
     ];
     return h(F, null, items.map(([n, l], i) =>
       h('div', { className: 'sc-figure', key: i }, h('div', { className: 'n' }, fmt(n)), h('div', { className: 'l' }, l))));
@@ -836,7 +837,7 @@
         h('span', { key: tok }, h('i', { style: { background: `var(${tok})` } }), label))),
     h('div', { className: 'sc-sabia-entry' }, h(DS.PlatformEntry, null))));
 
-  /* ── 05 Uso ──────────────────────────────────────────────────────────────── */
+  /* ── 06 Uso ──────────────────────────────────────────────────────────────── */
 
   const ROUTES = [
     ['HTML e CSS', 'Sites em CMS, o portal de matrícula, peças entregues como arquivo. Um kit versionado, hospedado num caminho fixo; os componentes viram classes.',

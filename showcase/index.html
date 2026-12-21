@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design system — Rede Sesc de Educação</title>
-<meta name="description" content="O design system da Rede Sesc de Educação, em funcionamento: a marca, os fundamentos, os componentes, as aplicações e como usar — tudo lido do próprio repositório.">
+<meta name="description" content="O design system da Rede Sesc de Educação, em funcionamento: a marca, os fundamentos, os componentes, as aplicações, o material didático e como usar — tudo lido do próprio repositório.">
 <link rel="icon" href="../assets/favicon.png">
 
 <!-- The system itself: fonts, tokens, base and every component's CSS contract. -->
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="showcase.css">
 <link rel="stylesheet" href="creative.css">
+<!-- The teaching layer, for chapter 05. It switches on only inside a data-rse-segment context. -->
+<link rel="stylesheet" href="../dist/learning.css">
 
 <!-- React runs the real components. Vendored, so the page opens offline. -->
 <script src="../assets/vendor/react.production.min.js"></script>
 <script src="../assets/vendor/react-dom.production.min.js"></script>
 <script src="../dist/rse.js"></script>
+<script src="../dist/learning.js"></script>
 <script src="../motion.js"></script>
 <script>RSE.motion.init();</script>
 <script src="../image-slot.js"></script>
@@ -40,8 +43,9 @@
         <li><a href="#fundamentos" data-spy="fundamentos"><span>02</span> Fundamentos</a></li>
         <li><a href="#componentes" data-spy="componentes"><span>03</span> Componentes</a></li>
         <li><a href="#aplicacoes" data-spy="aplicacoes"><span>04</span> Aplicações</a></li>
-        <li><a href="#uso" data-spy="uso"><span>05</span> Uso</a></li>
-        <li><a href="#criatividade" data-spy="criatividade"><span>06</span> Criatividade</a></li>
+        <li><a href="#material-didatico" data-spy="material-didatico"><span>05</span> Material didático</a></li>
+        <li><a href="#uso" data-spy="uso"><span>06</span> Uso</a></li>
+        <li><a href="#criatividade" data-spy="criatividade"><span>07</span> Criatividade</a></li>
       </ol>
     </nav>
     <div class="sc-themes" role="group" aria-label="Tema da página">
@@ -61,8 +65,8 @@
       <p class="sc-cover-eyebrow">Rede Sesc de Educação · <span id="sc-version"></span></p>
       <h1 id="cover-title">Uma rede nacional.<br>Uma só linguagem.</h1>
       <p class="sc-cover-lede">
-        Escolas, programas, a plataforma Sab.IA, o portal de matrícula, peças impressas e redes
-        sociais — falando com uma só voz e uma só forma. Tudo o que está nesta página é o sistema
+        Escolas, programas, a plataforma Sab.IA, o material didático, o portal de matrícula, peças
+        impressas e redes sociais — falando com uma só voz e uma só forma. Tudo o que está nesta página é o sistema
         funcionando: os componentes são os reais, os números são contados agora, as cores vêm
         dos tokens.
       </p>
@@ -365,11 +369,75 @@
   </div>
 </section>
 
-<!-- ═══ 05 USO ═════════════════════════════════════════════════════════════ -->
+<!-- ═══ 05 MATERIAL DIDÁTICO ══════════════════════════════════════════════ -->
+<section class="sc-chapter sc-chapter--indigo" id="material-didatico" aria-labelledby="md-title">
+  <div class="sc-chapter-art" data-motif="bar" data-hue="purple" aria-hidden="true"></div>
+  <div class="sc-wrap sc-chapter-inner">
+    <p class="sc-chapter-num">05</p>
+    <div>
+      <h2 class="sc-chapter-title" id="md-title">Material didático</h2>
+      <p class="sc-chapter-lede">A mesma marca, da escola ao livro: a linha gráfica impressa aprovada com a FTD, levada para o livro digital, os objetos de aprendizagem e os cards de estudo.</p>
+      <ul class="sc-chapter-toc">
+        <li><a href="#md-linha">Linha gráfica</a></li><li><a href="#md-contextos">Contextos</a></li><li><a href="#md-partes">Partes</a></li><li><a href="#md-livro">Livro digital</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sc-section" id="md-linha" aria-labelledby="md-linha-title">
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Linha gráfica</p>
+      <h2 id="md-linha-title">Uma linha gráfica, do impresso à tela</h2>
+      <p class="sc-lede">Os livros impressos da Rede já têm cores, cubo e organização próprios. A camada de material didático leva essa linha para a tela e só liga dentro de um contexto: segmento, área ou etapa, e volume. O resto do sistema não muda.</p>
+    </header>
+    <ul class="sc-md-roles">
+      <li><b>FTD</b><span>escreve o conteúdo: textos, questões, imagens e organização pedagógica.</span></li>
+      <li><b>Plataforma Sesc Sab.IA</b><span>cuida do contraste, do tamanho do texto e de incorporar o material.</span></li>
+      <li><b>Design system</b><span>dá a forma: cores, partes, cubo, capa e o leitor do livro.</span></li>
+    </ul>
+    <p class="sc-md-note">O material didático tem um só tema, claro: as peças deste capítulo não mudam quando a página troca de tema.</p>
+  </div>
+</section>
+
+<section class="sc-section sc-section--tint" id="md-contextos" aria-labelledby="md-contextos-title">
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Contextos</p>
+      <h2 id="md-contextos-title">Os contextos</h2>
+      <p class="sc-lede">Escolha o segmento, a área ou a etapa e o volume. A capa, o cubo e as cores mudam junto, lidos da mesma fonte que o livro usa.</p>
+    </header>
+    <div id="mount-md-matrix"></div>
+  </div>
+</section>
+
+<section class="sc-section" id="md-partes" aria-labelledby="md-partes-title">
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Partes</p>
+      <h2 id="md-partes-title">As partes</h2>
+      <p class="sc-lede">As peças de que um livro, um objeto de aprendizagem ou um questionário são feitos, no contexto escolhido acima. O texto fica nos marcadores: o conteúdo é da FTD.</p>
+    </header>
+    <div id="mount-md-parts"></div>
+  </div>
+</section>
+
+<section class="sc-section sc-section--tint" id="md-livro" aria-labelledby="md-livro-title">
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Livro digital</p>
+      <h2 id="md-livro-title">O livro digital</h2>
+      <p class="sc-lede">O exemplo de capítulo, rodando aqui: barra de leitura, sumário, continuar a leitura, marcações, questões e cards de estudo. Troque a largura para ver o livro no celular, onde ele mais vai ser lido. <a href="../templates/digital-book/README.md">Como usar o modelo</a>.</p>
+    </header>
+    <div id="mount-md-book"></div>
+  </div>
+</section>
+
+<!-- ═══ 06 USO ═════════════════════════════════════════════════════════════ -->
 <section class="sc-chapter sc-chapter--yellow" id="uso" aria-labelledby="uso-title">
   <div class="sc-chapter-art" data-motif="hollow" data-hue="yellow" aria-hidden="true"></div>
   <div class="sc-wrap sc-chapter-inner">
-    <p class="sc-chapter-num">05</p>
+    <p class="sc-chapter-num">06</p>
     <div>
       <h2 class="sc-chapter-title" id="uso-title">Uso</h2>
       <p class="sc-chapter-lede">Como cada sistema do ecossistema adota o design system, como se mede quem chegou lá, e por que pessoas e agentes de IA conseguem usá-lo sem adivinhar.</p>
@@ -433,7 +501,7 @@
 <section class="sc-chapter sc-chapter--purple" id="criatividade" aria-labelledby="cri-title">
   <div class="sc-chapter-art" data-motif="cube" data-hue="purple" aria-hidden="true"></div>
   <div class="sc-wrap sc-chapter-inner">
-    <p class="sc-chapter-num">06</p>
+    <p class="sc-chapter-num">07</p>
     <div>
       <h2 class="sc-chapter-title" id="cri-title">Criatividade</h2>
       <p class="sc-chapter-lede">A marca fixa poucas invariantes e abre espaço para criar — de objetos de aprendizagem gerados por parâmetros (Open Generative UI) a peças interativas completas, sempre com unidade visual e superfícies sólidas da paleta.</p>
@@ -549,5 +617,6 @@
 <script src="demos.js"></script>
 <script src="showcase.js"></script>
 <script src="creative.js"></script>
+<script src="learning.js"></script>
 </body>
 </html>
