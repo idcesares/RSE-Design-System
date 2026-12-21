@@ -46,8 +46,8 @@ code { font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace; f
 /* Centred while it fits; when it does not, the auto margins drop to 0 and the list scrolls from its start. */
 .sc-chapters ol { display: flex; gap: var(--rse-space-1); list-style: none; margin: 0 auto; padding: 0; width: max-content; }
 .sc-chapters a {
-  display: inline-flex; align-items: center; gap: var(--rse-space-2); white-space: nowrap;
-  padding: var(--rse-space-2) var(--rse-space-3); border-radius: var(--rse-radius-pill); text-decoration: none;
+  display: inline-flex; align-items: center; gap: var(--rse-space-1); white-space: nowrap;
+  padding: var(--rse-space-2); border-radius: var(--rse-radius-pill); text-decoration: none;
   font-size: var(--rse-font-size-body-sm); font-weight: var(--rse-font-weight-semibold); color: var(--rse-color-text-body);
   transition: background-color var(--rse-duration-fast) var(--rse-ease-standard);
 }
@@ -65,10 +65,7 @@ code { font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace; f
   font: inherit; font-size: var(--rse-font-size-caption); font-weight: var(--rse-font-weight-semibold); color: var(--rse-color-text-muted);
 }
 .sc-themes button[aria-pressed="true"] { background: var(--rse-color-surface-card); color: var(--rse-color-text-heading); box-shadow: var(--rse-shadow-sm); }
-@media (max-width: 1359px) {
-  .sc-brand-label { display: none; }
-  .sc-chapters a { padding-inline: var(--rse-space-2); gap: var(--rse-space-1); }
-}
+@media (max-width: 1439px) { .sc-brand-label { display: none; } }
 @media (max-width: 1119px) { .sc-chapters ol { margin: 0; } .sc-chapter-art { right: -10rem; opacity: .5; } }
 @media (max-width: 833px) {
   .sc-topbar-inner { flex-wrap: wrap; row-gap: var(--rse-space-2); }
