@@ -277,7 +277,7 @@ if (existsSync(join(ROOT, 'ecosystem.json'))) {
 {
   const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
   const defined = new Set([...strip(read('learning/parts.css')).matchAll(/\.(rse-learning-[a-z0-9_-]+)/g)].map((m) => m[1]));
-  for (const f of allFiles.filter((f) => /^(starters|templates)\/.*\.(html|js|css)$|^learning\/[^/]+\.js$|^docs\/learning\.md$/.test(f))) {
+  for (const f of allFiles.filter((f) => /^(starters|templates|showcase)\/.*\.(html|js|css)$|^learning\/[^/]+\.js$|^docs\/learning\.md$/.test(f))) {
     const used = new Set([...read(f).matchAll(/(?<![\w-])rse-learning-[a-z0-9_-]*[a-z0-9]/g)].map((m) => m[0]));
     for (const cls of used) if (!defined.has(cls)) err(`${f}: uses .${cls}, which learning/parts.css does not define`);
   }

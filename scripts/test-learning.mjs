@@ -194,6 +194,36 @@ const matrix = onShowcase('showcase matrix', async (tab) => {
   ok('showcase matrix: the key swatch shows the context value', swatch.toLowerCase().includes('#b14d3d'), swatch);
 });
 
+const parts = onShowcase('showcase parts', async (tab) => {
+  const root = '#mount-md-parts [data-rse-segment]';
+  const base = await colours(tab, root);
+  ok('showcase parts: rendered', base.length > 20, String(base.length));
+  for (const value of ['dark', 'contrast', 'auto']) {
+    if (value === 'auto') await tab.emulateMedia({ colorScheme: 'dark' });
+    else await tab.evaluate((v) => document.documentElement.setAttribute('data-rse-theme', v), value);
+    const now = await colours(tab, root);
+    ok(`showcase parts: page theme ${value} changes the material`, !firstDiff(base, now), firstDiff(base, now));
+    await tab.evaluate(() => document.documentElement.removeAttribute('data-rse-theme'));
+    await tab.emulateMedia({ colorScheme: 'light' });
+  }
+  const shown = (seg) => tab.$$eval(`#mount-md-parts [data-md-only="${seg}"]`, (ns) => ns.filter((x) => getComputedStyle(x).display !== 'none').length);
+  ok('showcase parts: Médio hides what only Infantil has', await shown('ei') === 0, String(await shown('ei')));
+  const note = () => tab.$eval('#mount-md-parts .rse-learning-note', (n) => getComputedStyle(n).display !== 'none');
+  ok('showcase parts: teacher note hidden for the student', !(await note()));
+  await tab.click('[data-md-teacher]');
+  ok('showcase parts: teacher view shows the note', await note() && await tab.$eval(root, (n) => n.getAttribute('data-rse-audience')) === 'teacher' && await tab.getAttribute('[data-md-teacher]', 'aria-pressed') === 'true');
+  await tab.click('[data-md-teacher]');
+  ok('showcase parts: teacher view goes away again', !(await note()));
+  const card = tab.locator('#mount-md-parts .rse-learning-card').first();
+  await card.focus();
+  await tab.keyboard.press('Enter');
+  ok('showcase parts: Enter turns a study card', await card.getAttribute('aria-pressed') === 'true' && await card.evaluate((n) => n.querySelectorAll('.rse-learning-card__face')[1].getAttribute('aria-hidden')) === 'false');
+  ok('showcase parts: the card shows its focus ring', await card.evaluate((n) => getComputedStyle(n).outlineStyle !== 'none'));
+  await tab.selectOption('#md-segment', 'ei');
+  ok('showcase parts: follows the chosen context', await tab.$eval(root, (n) => n.getAttribute('data-rse-segment')) === 'ei');
+  ok('showcase parts: Infantil hides what only Médio has', await shown('em') === 0, String(await shown('em')));
+});
+
 const AXE = [
   ...['lct', 'mat', 'cnt', 'chs'].map((a, i) => `segment=em${(i % 3) + 1}&area=${a}&volume=${i + 1}`),
   ...['bebes', 'bem-pequenas-1', 'bem-pequenas-2', 'pequenas-1', 'pequenas-2'].map((s, i) => `segment=ei&stage=${s}&volume=${(i % 2) + 1}`),
@@ -201,7 +231,7 @@ const AXE = [
 ];
 await Promise.all([
   theme('segment=em3&area=chs'), theme('segment=ei&stage=bebes'), bare(), answers(), isolation(), action(), keyboard(),
-  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(),
+  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(), parts(),
 ]);
 await Promise.all(AXE.map(axe));
 await browser.close();
