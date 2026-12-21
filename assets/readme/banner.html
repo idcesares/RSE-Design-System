@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Banner do README · Rede Sesc de Educação</title>
+<!-- Source of assets/readme/banner-light.png and banner-dark.png: `npm run build:banner` captures it.
+     ?theme=dark gives the dark version. Everything comes from the brand manual: no figures. -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../../dist/rse.js"></script>
+<style>
+  html, body { margin: 0; }
+  body { width: 1280px; height: 400px; overflow: hidden; }
+  .banner {
+    --banner-line: rgb(43 42 61 / .28); --banner-text: var(--rse-brand-ink); --banner-muted: var(--rse-color-text-muted);
+    --banner-pill-bg: var(--rse-brand-white); --banner-pill-border: rgb(43 42 61 / .14);
+    position: relative; box-sizing: border-box; width: 1280px; height: 400px; padding: 56px 64px;
+    display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center;
+    background: var(--rse-color-surface-page); color: var(--banner-text); font-family: var(--rse-font-family);
+  }
+  .banner--dark {
+    --banner-line: rgb(255 255 255 / .4); --banner-text: var(--rse-brand-white); --banner-muted: rgb(255 255 255 / .82);
+    --banner-pill-bg: rgb(255 255 255 / .1); --banner-pill-border: rgb(255 255 255 / .55);
+    background: var(--rse-brand-indigo);
+  }
+  .brand img { display: block; height: 72px; width: auto; }
+  .slogan { margin: 32px 0 0; font-size: 44px; line-height: 1.05; font-weight: var(--rse-font-weight-black); letter-spacing: -0.03em; }
+  .lede { margin: 16px 0 0; font-size: 17px; line-height: 1.45; color: var(--banner-muted); }
+  .net { position: relative; height: 288px; }
+  .net svg.links { position: absolute; inset: 0; overflow: visible; }
+  .links path { fill: none; stroke: var(--banner-line); stroke-width: 2; }
+  .seg { position: absolute; top: 0; width: 160px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+  .seg b { font-size: 15px; font-weight: var(--rse-font-weight-bold); line-height: 1.2; }
+  .pill {
+    position: absolute; top: 216px; width: 260px; height: 64px; box-sizing: border-box; border-radius: 999px;
+    display: grid; place-items: center; text-align: center; font-size: 16px; font-weight: var(--rse-font-weight-bold);
+    background: var(--banner-pill-bg); border: 1.5px solid var(--banner-pill-border);
+  }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">
+  <div>
+    <div class="brand"><img id="wordmark" src="../logos/wordmark-purple.svg" alt="Rede Sesc de Educação"></div>
+    <p class="slogan">Aprender para a vida acontecer</p>
+    <p class="lede">Uma rede nacional, uma só linguagem: das escolas ao livro que o estudante lê.</p>
+  </div>
+  <div class="net" id="net"></div>
+</div>
+<script>
+  const dark = new URLSearchParams(location.search).get('theme') === 'dark';
+  if (dark) {
+    document.getElementById('banner').classList.add('banner--dark');
+    document.getElementById('wordmark').src = '../logos/wordmark-white.svg';
+  }
+  // The four segments, in the hues the showcase's parametric studio gives them.
+  const SEGMENTS = [['Educação Infantil', 'pink'], ['Ensino Fundamental', 'green'], ['Ensino Médio', 'blue'], ['EJA', 'orange']];
+  const PILLS = ['Plataforma Sesc Sab.IA', 'Material didático autoral'];
+  const W = 700, COL = W / 4, h = React.createElement;
+  const xs = SEGMENTS.map((_, i) => COL * i + COL / 2);
+  const pillX = [W * 0.25, W * 0.75];
+  const links = [
+    ...xs.map((x) => `M${x} 150 V184`),
+    `M${xs[0]} 184 H${xs[3]}`,
+    ...pillX.map((x) => `M${x} 184 V216`),
+  ];
+  ReactDOM.createRoot(document.getElementById('net')).render(h(React.Fragment, null,
+    h('svg', { className: 'links', viewBox: `0 0 ${W} 288`, width: W, height: 288, 'aria-hidden': 'true' }, links.map((d) => h('path', { key: d, d }))),
+    SEGMENTS.map(([name, hue], i) => h('div', { key: name, className: 'seg', style: { left: `${xs[i] - 80}px` } },
+      h(RSE.BrandMotif, { variant: 'cube', hue, size: 96 }), h('b', null, name))),
+    PILLS.map((name, i) => h('div', { key: name, className: 'pill', style: { left: `${pillX[i] - 130}px` } }, name))));
+</script>
+</body>
+</html>

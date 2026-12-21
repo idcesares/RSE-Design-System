@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
+  <img src="assets/readme/banner-light.png" width="100%" alt="Rede Sesc de Educação: Educação Infantil, Ensino Fundamental, Ensino Médio e EJA, ligados à Plataforma Sesc Sab.IA e ao material didático autoral. Aprender para a vida acontecer.">
+</picture>
+
 # Rede Sesc de Educação — design system
 
 The brand and UI foundation of the **Rede Sesc de Educação** and its learning platform, the

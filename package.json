@@ -26,6 +26,7 @@
     "!dist/static",
     "assets",
     "!assets/logos/source",
+    "!assets/readme",
     "adapters",
     "brand.json",
     "DESIGN.md",
@@ -58,7 +59,8 @@
     "test:contracts": "node scripts/test-contracts.mjs",
     "test:applications": "node scripts/test-applications.mjs",
     "test:consumer": "node scripts/test-consumer.mjs",
-    "test:types": "tsc -p scripts/fixtures/types/tsconfig.json"
+    "test:types": "tsc -p scripts/fixtures/types/tsconfig.json",
+    "build:banner": "node scripts/build-readme-banner.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -23,7 +23,8 @@ const INCLUDE = [
   'brand.json', 'image-slot.js', 'motion.js', 'assets', 'starters', 'adapters', 'RULES.md', 'LICENSE',
 ];
 // Reference artboards are not assets to place in a layout (assets/logos/README.md).
-const EXCLUDE = [/^assets\/logos\/source\//];
+// The README banner (assets/readme/) belongs to the repository page, not to a consumer.
+const EXCLUDE = [/^assets\/logos\/source\//, /^assets\/readme\//];
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
