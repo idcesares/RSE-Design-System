@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   creative.js — chapter 06 of the showcase: Generative UI & Parametric Learning Objects.
+   creative.js — chapter 07 of the showcase: Generative UI & Parametric Learning Objects.
 
    Zero-dependency reference renderer for the Open Generative UI Tier 2 JSON schema
    (docs/composition/generative-ui.schema.json). Renders five rich interactive learning

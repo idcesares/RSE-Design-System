@@ -235,6 +235,13 @@ const book = onShowcase('showcase book', async (tab) => {
   ok('showcase book: no sideways scroll at 360 px', over <= 0, `+${over}px`);
 });
 
+const spy = onShowcase('showcase nav', async (tab) => {
+  await tab.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.getElementById('md-contextos').scrollIntoView(); });
+  await tab.waitForTimeout(300);
+  const current = await tab.$$eval('[data-spy][aria-current="true"]', (a) => a.map((x) => x.dataset.spy).join());
+  ok('showcase nav: chapter 05 is the current chapter inside it', current === 'material-didatico', current);
+});
+
 const AXE = [
   ...['lct', 'mat', 'cnt', 'chs'].map((a, i) => `segment=em${(i % 3) + 1}&area=${a}&volume=${i + 1}`),
   ...['bebes', 'bem-pequenas-1', 'bem-pequenas-2', 'pequenas-1', 'pequenas-2'].map((s, i) => `segment=ei&stage=${s}&volume=${(i % 2) + 1}`),
@@ -242,7 +249,7 @@ const AXE = [
 ];
 await Promise.all([
   theme('segment=em3&area=chs'), theme('segment=ei&stage=bebes'), bare(), answers(), isolation(), action(), keyboard(),
-  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(), parts(), book(),
+  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(), parts(), book(), spy(),
 ]);
 await Promise.all(AXE.map(axe));
 await browser.close();
