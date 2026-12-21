@@ -224,6 +224,17 @@ const parts = onShowcase('showcase parts', async (tab) => {
   ok('showcase parts: Infantil hides what only Médio has', await shown('em') === 0, String(await shown('em')));
 });
 
+const book = onShowcase('showcase book', async (tab) => {
+  const frames = await tab.$$eval('iframe[src$="templates/digital-book/index.html"]', (f) => f.map((x) => [x.closest('section')?.id, x.title]));
+  const inChapter = frames.find(([id]) => id === 'md-livro');
+  ok('showcase book: runs inside chapter 05', !!inChapter, JSON.stringify(frames));
+  ok('showcase book: its frame title is its own', new Set(frames.map(([, t]) => t)).size === frames.length, JSON.stringify(frames));
+  ok('showcase book: phone, tablet and desktop widths', await tab.$$eval('#md-livro .sc-device button', (b) => b.length) === 3);
+  await tab.setViewportSize({ width: 360, height: 800 });
+  const over = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  ok('showcase book: no sideways scroll at 360 px', over <= 0, `+${over}px`);
+});
+
 const AXE = [
   ...['lct', 'mat', 'cnt', 'chs'].map((a, i) => `segment=em${(i % 3) + 1}&area=${a}&volume=${i + 1}`),
   ...['bebes', 'bem-pequenas-1', 'bem-pequenas-2', 'pequenas-1', 'pequenas-2'].map((s, i) => `segment=ei&stage=${s}&volume=${(i % 2) + 1}`),
@@ -231,7 +242,7 @@ const AXE = [
 ];
 await Promise.all([
   theme('segment=em3&area=chs'), theme('segment=ei&stage=bebes'), bare(), answers(), isolation(), action(), keyboard(),
-  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(), parts(),
+  width('segment=em1&area=lct&audience=teacher'), width('segment=ei&stage=pequenas-1'), matrix(), parts(), book(),
 ]);
 await Promise.all(AXE.map(axe));
 await browser.close();

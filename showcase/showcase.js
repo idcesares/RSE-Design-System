@@ -808,6 +808,9 @@
       h('a', { className: 'sc-open', href: item.src, target: '_blank', rel: 'noopener' }, icon('external-link', 16), `Abrir ${item.title.toLowerCase()} em tamanho real`));
   };
   mount('mount-artefacts', h(F, null, ARTEFACTS.map((item) => h(Artefact, { item, key: item.key }))));
+  // Chapter 05 runs the same book in its own frame, with its own title.
+  const BOOK = ARTEFACTS.find((a) => a.src.endsWith('digital-book/index.html'));
+  if (BOOK) mount('mount-md-book', h(Artefact, { item: { ...BOOK, key: 'md-book', title: 'Livro digital em uso' } }));
 
   /* ── 04 Aplicações: Sab.IA (docs/sabia-platform.md) ──────────────────────── */
 
