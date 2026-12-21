@@ -3948,6 +3948,788 @@ window.SHOWCASE_DATA = {
       }
     }
   ],
+  "learning": {
+    "contexts": [
+      {
+        "segment": "ei",
+        "volume": 1,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#e27879",
+          "volume": "#94c01d",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "volume": 2,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#e27879",
+          "volume": "#fecb00",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "bebes",
+        "volume": 1,
+        "values": {
+          "key": "#00adc2",
+          "segment": "#e27879",
+          "volume": "#94c01d",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "bebes",
+        "volume": 2,
+        "values": {
+          "key": "#00adc2",
+          "segment": "#e27879",
+          "volume": "#fecb00",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "bem-pequenas-1",
+        "volume": 1,
+        "values": {
+          "key": "#ef7c00",
+          "segment": "#e27879",
+          "volume": "#94c01d",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "bem-pequenas-1",
+        "volume": 2,
+        "values": {
+          "key": "#ef7c00",
+          "segment": "#e27879",
+          "volume": "#fecb00",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "bem-pequenas-2",
+        "volume": 1,
+        "values": {
+          "key": "#1aa537",
+          "segment": "#e27879",
+          "volume": "#94c01d",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "bem-pequenas-2",
+        "volume": 2,
+        "values": {
+          "key": "#1aa537",
+          "segment": "#e27879",
+          "volume": "#fecb00",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "pequenas-1",
+        "volume": 1,
+        "values": {
+          "key": "#a7589e",
+          "segment": "#e27879",
+          "volume": "#94c01d",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "pequenas-1",
+        "volume": 2,
+        "values": {
+          "key": "#a7589e",
+          "segment": "#e27879",
+          "volume": "#fecb00",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "pequenas-2",
+        "volume": 1,
+        "values": {
+          "key": "#4464ad",
+          "segment": "#e27879",
+          "volume": "#94c01d",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "ei",
+        "stage": "pequenas-2",
+        "volume": 2,
+        "values": {
+          "key": "#4464ad",
+          "segment": "#e27879",
+          "volume": "#fecb00",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "volume": 1,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#76b3dd",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "volume": 2,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#76b3dd",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "volume": 3,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#76b3dd",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "volume": 4,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#76b3dd",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "lct",
+        "volume": 1,
+        "values": {
+          "key": "#da5184",
+          "segment": "#76b3dd",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "lct",
+        "volume": 2,
+        "values": {
+          "key": "#da5184",
+          "segment": "#76b3dd",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "lct",
+        "volume": 3,
+        "values": {
+          "key": "#da5184",
+          "segment": "#76b3dd",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "lct",
+        "volume": 4,
+        "values": {
+          "key": "#da5184",
+          "segment": "#76b3dd",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "mat",
+        "volume": 1,
+        "values": {
+          "key": "#df6708",
+          "segment": "#76b3dd",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "mat",
+        "volume": 2,
+        "values": {
+          "key": "#df6708",
+          "segment": "#76b3dd",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "mat",
+        "volume": 3,
+        "values": {
+          "key": "#df6708",
+          "segment": "#76b3dd",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "mat",
+        "volume": 4,
+        "values": {
+          "key": "#df6708",
+          "segment": "#76b3dd",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "cnt",
+        "volume": 1,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#76b3dd",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "cnt",
+        "volume": 2,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#76b3dd",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "cnt",
+        "volume": 3,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#76b3dd",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "cnt",
+        "volume": 4,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#76b3dd",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "chs",
+        "volume": 1,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#76b3dd",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "chs",
+        "volume": 2,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#76b3dd",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "chs",
+        "volume": 3,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#76b3dd",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em1",
+        "area": "chs",
+        "volume": 4,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#76b3dd",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "volume": 1,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#8e82d8",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "volume": 2,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#8e82d8",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "volume": 3,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#8e82d8",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "volume": 4,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#8e82d8",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "lct",
+        "volume": 1,
+        "values": {
+          "key": "#da5184",
+          "segment": "#8e82d8",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "lct",
+        "volume": 2,
+        "values": {
+          "key": "#da5184",
+          "segment": "#8e82d8",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "lct",
+        "volume": 3,
+        "values": {
+          "key": "#da5184",
+          "segment": "#8e82d8",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "lct",
+        "volume": 4,
+        "values": {
+          "key": "#da5184",
+          "segment": "#8e82d8",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "mat",
+        "volume": 1,
+        "values": {
+          "key": "#df6708",
+          "segment": "#8e82d8",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "mat",
+        "volume": 2,
+        "values": {
+          "key": "#df6708",
+          "segment": "#8e82d8",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "mat",
+        "volume": 3,
+        "values": {
+          "key": "#df6708",
+          "segment": "#8e82d8",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "mat",
+        "volume": 4,
+        "values": {
+          "key": "#df6708",
+          "segment": "#8e82d8",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "cnt",
+        "volume": 1,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#8e82d8",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "cnt",
+        "volume": 2,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#8e82d8",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "cnt",
+        "volume": 3,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#8e82d8",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "cnt",
+        "volume": 4,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#8e82d8",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "chs",
+        "volume": 1,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#8e82d8",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "chs",
+        "volume": 2,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#8e82d8",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "chs",
+        "volume": 3,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#8e82d8",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em2",
+        "area": "chs",
+        "volume": 4,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#8e82d8",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "volume": 1,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#f4bf2a",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "volume": 2,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#f4bf2a",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "volume": 3,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#f4bf2a",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "volume": 4,
+        "values": {
+          "key": "#4c549e",
+          "segment": "#f4bf2a",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "lct",
+        "volume": 1,
+        "values": {
+          "key": "#da5184",
+          "segment": "#f4bf2a",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "lct",
+        "volume": 2,
+        "values": {
+          "key": "#da5184",
+          "segment": "#f4bf2a",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "lct",
+        "volume": 3,
+        "values": {
+          "key": "#da5184",
+          "segment": "#f4bf2a",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "lct",
+        "volume": 4,
+        "values": {
+          "key": "#da5184",
+          "segment": "#f4bf2a",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "mat",
+        "volume": 1,
+        "values": {
+          "key": "#df6708",
+          "segment": "#f4bf2a",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "mat",
+        "volume": 2,
+        "values": {
+          "key": "#df6708",
+          "segment": "#f4bf2a",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "mat",
+        "volume": 3,
+        "values": {
+          "key": "#df6708",
+          "segment": "#f4bf2a",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "mat",
+        "volume": 4,
+        "values": {
+          "key": "#df6708",
+          "segment": "#f4bf2a",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "cnt",
+        "volume": 1,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#f4bf2a",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "cnt",
+        "volume": 2,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#f4bf2a",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "cnt",
+        "volume": 3,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#f4bf2a",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "cnt",
+        "volume": 4,
+        "values": {
+          "key": "#007c5e",
+          "segment": "#f4bf2a",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "chs",
+        "volume": 1,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#f4bf2a",
+          "volume": "#cdd409",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "chs",
+        "volume": 2,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#f4bf2a",
+          "volume": "#f6bed8",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "chs",
+        "volume": 3,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#f4bf2a",
+          "volume": "#96d1d3",
+          "cream": "#eef3db"
+        }
+      },
+      {
+        "segment": "em3",
+        "area": "chs",
+        "volume": 4,
+        "values": {
+          "key": "#b14d3d",
+          "segment": "#f4bf2a",
+          "volume": "#f7b9a1",
+          "cream": "#eef3db"
+        }
+      }
+    ]
+  },
   "contractComponents": [
     "MotifPattern",
     "PlatformEntry",
@@ -6981,6 +7763,7 @@ window.SHOWCASE_DATA = {
     "palette": 21,
     "themes": 3,
     "templates": 6,
+    "learningContexts": 72,
     "contrastPairs": 69,
     "icons": 102
   }

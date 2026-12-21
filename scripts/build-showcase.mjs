@@ -122,6 +122,14 @@ const quality = {
   componentsWithJsHover: auditBaseline.componentsWithJsHover ?? null,
 };
 
+/* ── Teaching contexts: the showcase opens from disk and cannot fetch dist/learning.json ── */
+const learning = {
+  contexts: read('dist/learning.json').contexts.map(({ segment, area, stage, volume, values: v }) => ({
+    segment, ...(area ? { area } : {}), ...(stage ? { stage } : {}), volume,
+    values: { key: v.key, segment: v.segment, volume: v.volume, cream: v.cream },
+  })),
+};
+
 const data = {
   generatedFrom: 'brand.json + rse.manifest.json — run `npm run sync` to refresh',
   version: pkg.version,
@@ -135,6 +143,7 @@ const data = {
   assets: brand.assets,
   rules: brand.rules,
   templates: brand.templates,
+  learning,
   contractComponents,
   tokenTable,
   quality,
@@ -146,6 +155,7 @@ const data = {
     palette: palette.length,
     themes: Object.keys(brand.themes).length + 1, // + the light default
     templates: brand.templates.length,
+    learningContexts: learning.contexts.length,
     contrastPairs: CONTRAST_PAIRS.length,
     icons: brand.assets.icons?.count ?? 0,
   },

@@ -145,6 +145,20 @@ test('the studio follows the print matrix', () => {
   for (const [, segment, series, hue] of presets) assert.equal(hue, segmentHue({ segment, series: Number(series) || undefined }));
 });
 
+test('the showcase carries every teaching context', () => {
+  const text = read('showcase/showcase-data.js');
+  const data = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  const dist = JSON.parse(read('dist/learning.json')).contexts;
+  const id = (c) => [c.segment, c.area ?? '', c.stage ?? '', c.volume].join('/');
+  assert.equal(data.learning.contexts.length, 72);
+  assert.equal(data.counts.learningContexts, 72);
+  assert.deepEqual(data.learning.contexts.map(id).sort(), dist.map(id).sort());
+  for (const c of data.learning.contexts) {
+    const d = dist.find((x) => id(x) === id(c));
+    assert.deepEqual(c.values, { key: d.values.key, segment: d.values.segment, volume: d.values.volume, cream: d.values.cream });
+  }
+});
+
 // ─── Student edition ────────────────────────────────────────────────────────
 import { studentEdition, teacherLeaks } from '../learning/student-edition.mjs';
 test('the student edition drops teacher nodes and keeps the rest', () => {
