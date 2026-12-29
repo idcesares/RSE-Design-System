@@ -152,6 +152,83 @@ try {
   assert.deepEqual(await page.evaluate(() => events), ['selected', 'dismissed']);
   console.log('ok   dialog focus trap/return and scroll unlock; toast dismissal');
 
+  // Stacked dialogs: only the top one answers the keyboard, and the page unlocks after the last.
+  await page.evaluate(() => {
+    const h = React.createElement;
+    window.dismissals = [];
+    function App() {
+      const [open, setOpen] = React.useState({ a: false, b: false });
+      window.closeBoth = () => ReactDOM.flushSync(() => setOpen({ a: false, b: false }));
+      const close = (key) => () => { dismissals.push(key); setOpen(o => ({ ...o, [key]: false })); };
+      return h(React.Fragment, null,
+        h('button', { type: 'button', id: 'open-a', onClick: () => setOpen({ a: true, b: false }) }, 'Abrir'),
+        h(RSE.Modal, { open: open.a, title: 'Inscrição', onClose: close('a') }, h('button', { type: 'button', id: 'open-b', onClick: () => setOpen({ a: true, b: true }) }, 'Cancelar inscrição')),
+        h(RSE.Modal, { open: open.b, onClose: close('b'), 'data-top': '' }, h('button', { type: 'button', id: 'in-b' }, 'Confirmar')));
+    }
+    ReactDOM.flushSync(() => testRoot.render(h(App)));
+  });
+  const openBoth = async () => {
+    await page.locator('#open-a').click();
+    await page.locator('#open-b').click();
+    await page.waitForFunction(() => document.activeElement?.closest('[data-top]'));
+  };
+  await openBoth();
+  assert.equal(await page.locator('[data-top] .rse-modal__title').count(), 0, 'untitled dialog has no empty heading');
+  assert.equal(await page.locator('[data-top]').getAttribute('aria-label'), 'Diálogo');
+  const edges = await page.locator('[data-top]').evaluate(el => [el.getBoundingClientRect(), el.querySelector('.rse-modal__close').getBoundingClientRect()].map(r => r.left + r.width / 2));
+  assert.ok(edges[1] > edges[0], 'close button stays at the end without a title');
+  await page.locator('#in-b').focus(); await page.keyboard.press('Tab');
+  assert.ok(await page.evaluate(() => !!document.activeElement.closest('[data-top]')), 'Tab stays in the top dialog');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('[data-top]'));
+  assert.deepEqual(await page.evaluate(() => dismissals), ['b'], 'Escape closes only the top dialog');
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'open-b');
+  assert.equal(await page.evaluate(() => document.body.style.overflow), 'hidden');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.rse-modal'));
+  assert.equal(await page.evaluate(() => document.body.style.overflow), '');
+  await openBoth();
+  await page.evaluate(() => closeBoth());
+  await page.waitForFunction(() => !document.querySelector('.rse-modal'));
+  await page.waitForTimeout(50);
+  assert.equal(await page.evaluate(() => document.body.style.overflow), '', 'closing both at once unlocks the page');
+  // Nested and opened in the same commit: the inner dialog's effect runs first, but it is still on top.
+  await page.evaluate(() => {
+    const h = React.createElement;
+    window.nested = [];
+    ReactDOM.flushSync(() => testRoot.render(h(RSE.Modal, { open: true, title: 'Externo', onClose: () => nested.push('outer') },
+      h(RSE.Modal, { open: true, title: 'Interno', onClose: () => nested.push('inner'), 'data-inner': '' }, 'Texto'))));
+  });
+  await page.waitForFunction(() => document.activeElement?.closest('[data-inner]'), null, { timeout: 3000 });
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await page.evaluate(() => nested), ['inner'], 'nested dialog answers Escape first');
+  await page.evaluate(() => ReactDOM.flushSync(() => testRoot.render(null)));
+  await page.waitForFunction(() => document.body.style.overflow === '', null, { timeout: 3000 });
+  console.log('ok   stacked dialogs: top one owns the keyboard, scroll unlocks after the last, no empty heading');
+
+  // Tabs: always one Tab stop, even with no (or an unknown) activeId; idPrefix separates two bars.
+  await page.evaluate(() => {
+    const h = React.createElement;
+    window.changes = [];
+    const tabs = [{ id: 'infantil', label: 'Infantil' }, { id: 'medio', label: 'Médio' }];
+    ReactDOM.flushSync(() => testRoot.render(h(React.Fragment, null,
+      h('button', { type: 'button', id: 'before' }, 'Antes'),
+      h(RSE.Tabs, { tabs, 'data-bar': 'none', onChange: id => changes.push(id) }),
+      h(RSE.Tabs, { tabs, 'data-bar': 'unknown', activeId: 'eja', idPrefix: 'unidades-tab-' }),
+      h(RSE.Tabs, { tabs, 'data-bar': 'active', activeId: 'medio', idPrefix: 'outros-tab-' }))));
+  });
+  const stops = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-bar]')].map(bar => [bar.dataset.bar, [...bar.querySelectorAll('[role="tab"]')].map(t => t.tabIndex)])));
+  assert.deepEqual(stops, { none: [0, -1], unknown: [0, -1], active: [-1, 0] }, 'one tab stop per bar');
+  const ids = await page.evaluate(() => [...document.querySelectorAll('[role="tab"]')].map(t => t.id));
+  assert.deepEqual(ids.slice(0, 3), ['tab-infantil', 'tab-medio', 'unidades-tab-infantil'], 'default ids unchanged, prefix applied');
+  assert.equal(new Set(ids).size, ids.length, 'ids are unique');
+  await page.locator('#before').focus(); await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'tab-infantil');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'tab-medio');
+  assert.deepEqual(await page.evaluate(() => changes), ['medio']);
+  console.log('ok   Tabs keep one tab stop without an active tab, and idPrefix keeps ids unique');
+
   const manifest = JSON.parse(readFileSync(join(ROOT, 'rse.manifest.json'), 'utf8'));
   const contracts = manifest.components.filter(c => cssContractPath(ROOT, c.sourcePath));
   assert.equal(contracts.length, 40);

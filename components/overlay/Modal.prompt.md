@@ -11,7 +11,8 @@ Click on the backdrop or the close button calls `onClose`; clicks inside the pan
 
 Accessibility is handled for you: Escape closes, focus moves to the first control on open and returns
 to the trigger on close, Tab is cycled inside the panel, body scroll is locked, and the panel is
-labelled by its `title`. Keep `title` set — an untitled dialog falls back to a generic label.
+labelled by its `title`. Keep `title` set — an untitled dialog falls back to a generic label
+and shows no heading. With one dialog over another, only the top one answers the keyboard.
 
 
 ## CSS contract and plain HTML

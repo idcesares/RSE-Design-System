@@ -1058,7 +1058,7 @@ button.rse-stepper__marker { min-width: var(--rse-hit-target-min); min-height: v
 .rse-modal--lg{max-width:720px}
 .rse-modal__header{display:flex;align-items:center;justify-content:space-between;gap:var(--rse-space-3);padding:var(--rse-space-4) var(--rse-space-5);border-bottom:1px solid var(--rse-modal-divider)}
 .rse-modal__title{font-size:var(--rse-font-size-h3);font-weight:var(--rse-font-weight-extrabold);letter-spacing:var(--rse-letter-spacing-tight);color:var(--rse-color-text-heading);margin:0;overflow-wrap:anywhere}
-.rse-modal__close{border:none;background:var(--rse-color-surface-sunken);border-radius:var(--rse-radius-pill);min-width:var(--rse-hit-target-min);min-height:var(--rse-hit-target-min);cursor:pointer;color:var(--rse-color-text-muted);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rse-modal__close{border:none;background:var(--rse-color-surface-sunken);border-radius:var(--rse-radius-pill);min-width:var(--rse-hit-target-min);min-height:var(--rse-hit-target-min);cursor:pointer;color:var(--rse-color-text-muted);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto}
 .rse-modal__body{padding:var(--rse-space-5)}
 .rse-modal__footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--rse-space-3);padding:var(--rse-space-4) var(--rse-space-5);border-top:1px solid var(--rse-modal-divider)}
 @media(max-width:480px){.rse-modal-backdrop{padding:var(--rse-space-3)}.rse-modal__header,.rse-modal__body,.rse-modal__footer{padding:var(--rse-space-4)}}

@@ -1635,8 +1635,11 @@ return { Pagination };
 define("components/navigation/Tabs.js", ["Tabs"], () => {
 const cx = (...c) => c.filter(Boolean).join(' ');
 // Renders the CSS contract in Tabs.css.
-const Tabs = React.forwardRef(function Tabs({ tabs = [], activeId, onChange, label = 'Seções', className, ...rest }, ref) {
+const Tabs = React.forwardRef(function Tabs({ tabs = [], activeId, onChange, label = 'Seções', idPrefix = 'tab-', className, ...rest }, ref) {
   const refs = React.useRef({});
+  // With no active tab (or an unknown activeId) the first one keeps the bar reachable by Tab.
+  const activeIndex = tabs.findIndex(t => t.id === activeId);
+  const tabStop = Math.max(activeIndex, 0);
   const select = (tab) => {
     if (!tab) return;
     if (onChange) onChange(tab.id);
@@ -1648,7 +1651,7 @@ const Tabs = React.forwardRef(function Tabs({ tabs = [], activeId, onChange, lab
     if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
     if (!tabs.length) return;
     e.preventDefault();
-    const i = tabs.findIndex(t => t.id === activeId);
+    const i = activeIndex >= 0 ? activeIndex : tabs.findIndex(t => refs.current[t.id] === document.activeElement);
     if (k === 'Home') return select(tabs[0]);
     if (k === 'End') return select(tabs[tabs.length - 1]);
     if (i < 0) return select(tabs[0]);
@@ -1656,13 +1659,13 @@ const Tabs = React.forwardRef(function Tabs({ tabs = [], activeId, onChange, lab
   };
   return React.createElement('div', { ref, className: cx('rse-tabs', className), ...rest },
     React.createElement('div', { className: 'rse-tabs__list', role: 'tablist', 'aria-label': label, onKeyDown },
-      tabs.map(t => {
+      tabs.map((t, i) => {
         const active = t.id === activeId;
         return React.createElement('button', {
-          key: t.id, type: 'button', role: 'tab', className: 'rse-tabs__tab', id: 'tab-' + t.id,
+          key: t.id, type: 'button', role: 'tab', className: 'rse-tabs__tab', id: idPrefix + t.id,
           'aria-selected': active ? 'true' : 'false',
           'aria-controls': t.panelId,
-          tabIndex: active ? 0 : -1,
+          tabIndex: i === tabStop ? 0 : -1,
           ref: el => { refs.current[t.id] = el; },
           onClick: () => onChange && onChange(t.id)
         }, t.label);
@@ -1678,6 +1681,11 @@ define("components/overlay/Modal.js", ["Modal"], () => {
 const { Icon } = scope;
 const cx = (...c) => c.filter(Boolean).join(' ');
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+// Panels of the open dialogs. The one painted on top (last in the document) answers the keyboard;
+// the page scrolls again when none is left.
+const openDialogs = [];
+const isOnTop = (node) => openDialogs.every(other => other === node || !(node.compareDocumentPosition(other) & 4 /* FOLLOWING */));
+let pageOverflow = '';
 const Modal = React.forwardRef(function Modal({ open, onClose, title, children, footer, size = 'md', className, onClick, ...rest }, forwardedRef) {
   const panel = React.useRef(null);
   const close = React.useRef(onClose);
@@ -1688,8 +1696,8 @@ const Modal = React.forwardRef(function Modal({ open, onClose, title, children, 
     const previous = document.activeElement;
     const node = panel.current;
     const focusable = () => Array.from(node.querySelectorAll(FOCUSABLE)).filter(el => el.getClientRects().length && !el.closest('[inert]'));
-    (focusable()[0] || node).focus();
     const onKey = (event) => {
+      if (!isOnTop(node)) return;
       if (event.key === 'Escape') { event.stopPropagation(); if (close.current) close.current(); return; }
       if (event.key !== 'Tab') return;
       const items = focusable();
@@ -1700,11 +1708,13 @@ const Modal = React.forwardRef(function Modal({ open, onClose, title, children, 
       }
     };
     document.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (!openDialogs.length) { pageOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; }
+    openDialogs.push(node);
+    if (isOnTop(node)) (focusable()[0] || node).focus();
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
+      openDialogs.splice(openDialogs.indexOf(node), 1);
+      if (!openDialogs.length) document.body.style.overflow = pageOverflow;
       if (previous && previous.isConnected && previous.focus) previous.focus();
     };
   }, [open]);
@@ -1715,9 +1725,9 @@ const Modal = React.forwardRef(function Modal({ open, onClose, title, children, 
       className: cx('rse-modal', 'rse-modal--' + size, className), role: 'dialog', 'aria-modal': 'true',
       'aria-labelledby': title ? titleId : undefined, 'aria-label': title ? undefined : 'Diálogo', tabIndex: -1,
       ...rest, onClick: (event) => { event.stopPropagation(); if (onClick) onClick(event); }
-    }, React.createElement('div', { className: 'rse-modal__header' },
-      React.createElement('h3', { className: 'rse-modal__title', id: titleId }, title),
-      onClose ? React.createElement('button', { className: 'rse-modal__close', type: 'button', onClick: onClose, 'aria-label': 'Fechar' }, React.createElement(Icon, { name: 'x', size: 16 })) : null),
+    }, title || onClose ? React.createElement('div', { className: 'rse-modal__header' },
+      title ? React.createElement('h3', { className: 'rse-modal__title', id: titleId }, title) : null,
+      onClose ? React.createElement('button', { className: 'rse-modal__close', type: 'button', onClick: onClose, 'aria-label': 'Fechar' }, React.createElement(Icon, { name: 'x', size: 16 })) : null) : null,
       React.createElement('div', { className: 'rse-modal__body' }, children),
       footer ? React.createElement('div', { className: 'rse-modal__footer' }, footer) : null));
 });

@@ -44,7 +44,7 @@
   &lt;p&gt;Revise seus dados antes de enviar.&lt;/p&gt;
 &lt;/Modal&gt;</code></pre>
 <p>Click on the backdrop or the close button calls <code>onClose</code>; clicks inside the panel don't bubble. Renders <code>null</code> when <code>open</code> is false — mount it unconditionally and toggle <code>open</code>.</p>
-<p>Accessibility is handled for you: Escape closes, focus moves to the first control on open and returns to the trigger on close, Tab is cycled inside the panel, body scroll is locked, and the panel is labelled by its <code>title</code>. Keep <code>title</code> set — an untitled dialog falls back to a generic label.</p>
+<p>Accessibility is handled for you: Escape closes, focus moves to the first control on open and returns to the trigger on close, Tab is cycled inside the panel, body scroll is locked, and the panel is labelled by its <code>title</code>. Keep <code>title</code> set — an untitled dialog falls back to a generic label and shows no heading. With one dialog over another, only the top one answers the keyboard.</p>
 <h4>CSS contract and plain HTML</h4>
 <p>Link <code>styles.css</code>, or tokens + base runtime + <code>dist/components.css</code>. Native root attributes, <code>className</code> and a forwarded <code>ref</code> are supported.</p>
 <pre class="site-code" tabindex="0" aria-label="Modal html example"><code data-lang="html">&lt;div class=&quot;rse-modal-backdrop&quot;&gt;

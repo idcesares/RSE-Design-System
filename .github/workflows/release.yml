@@ -37,10 +37,15 @@ jobs:
           grep -q "^## $v" CHANGELOG.md || { echo "CHANGELOG.md has no '## $v' section"; exit 1; }
       - run: npm run check
       - run: npm i --no-save --no-audit --no-fund playwright@1.56.1 axe-core@4.14.0 && npx playwright install --with-deps chromium
-      - run: npm run test:pages
+      - run: npm run test:pages -- --themes=all
       - run: npm run test:learning
       - run: npm run test:book
-      - run: npm i --no-save --no-audit --no-fund react@18.3.1 react-dom@18.3.1 && npm run test:consumer
+      - run: npm run test:motion
+      - run: npm run test:contracts
+      - run: npm run test:applications
+      - run: npm i --no-save --no-audit --no-fund react@18.3.1 react-dom@18.3.1 typescript@5.6.3 @types/react@18.3.12 && npm run test:consumer
+      - run: npm run test:types
+      - run: pipx run check-jsonschema==0.29.4 --schemafile https://raw.githubusercontent.com/WordPress/gutenberg/wp/6.6/schemas/json/theme.json adapters/wordpress/theme.json adapters/wordpress/styles/*.json
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

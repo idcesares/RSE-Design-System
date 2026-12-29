@@ -3890,6 +3890,12 @@
           "type": "string",
           "required": false,
           "doc": "Accessible name for the tab bar (default \"Seções\")"
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "doc": "Start of each tab's DOM id (default \"tab-\"). Set it when two bars on a page share tab ids"
         }
       ],
       "classes": {

@@ -9,6 +9,8 @@ Implements the ARIA tablist pattern: the bar is a `role="tablist"`, each pill a 
 `aria-selected`, and only the active tab is in the tab order (Left/Right/Home/End move between tabs).
 Give each tab a `panelId` and put `role="tabpanel"` + `aria-labelledby="tab-<id>"` on the panel you
 render below, so the pair is announced as one widget. Pass `label` to name the bar ("Níveis de ensino").
+When two bars on a page share tab ids, give one an `idPrefix` (default `tab-`) and use it in `aria-labelledby`.
+With no `activeId`, no tab is selected and the first one takes the focus.
 
 On narrow screens the tab list scrolls sideways inside its own container (nothing is hidden and the page
 never overflows); the list is padded so the focus ring is never clipped. Extra props and `className` go

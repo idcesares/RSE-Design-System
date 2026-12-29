@@ -451,6 +451,7 @@ Pill tab bar for switching sections. Implements the ARIA tablist pattern: roving
 | `activeId` | `string` | — |  |
 | `onChange` | `(id: string) => void` | — |  |
 | `label` | `string` | — | Accessible name for the tab bar (default "Seções") |
+| `idPrefix` | `string` | — | Start of each tab's DOM id (default "tab-"). Set it when two bars on a page share tab ids |
 
 `components/navigation/Tabs.js` · [props](../components/navigation/Tabs.d.ts) · [usage](../components/navigation/Tabs.prompt.md)
 
