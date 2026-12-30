@@ -1531,6 +1531,12 @@ window.SHOWCASE_DATA = {
           "type": "string",
           "required": false,
           "notes": "Accessible name for the tab bar (default \"Seções\")"
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "notes": "Start of each tab's DOM id (default \"tab-\"). Set it when two bars on a page share tab ids"
         }
       ]
     },

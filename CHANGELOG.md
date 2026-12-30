@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Modal:** with one dialog over another, only the top one answers Escape and Tab, and the page scrolls
+  again after both close (closing two at once used to leave it locked). A dialog without `title` no
+  longer renders an empty heading.
+- **Tabs:** the bar stays reachable by keyboard without a valid `activeId`; new optional `idPrefix` for
+  two bars that share tab ids (default ids unchanged).
+- **Release workflow** runs the same browser and type tests as CI before publishing.
 - **Showcase chapter 05 *Material didático*:** the learning layer, live. A context matrix (segment,
   area or stage, volume) redraws the cover and the cube and shows the context's colours; a gallery of
   the parts follows it, with a teacher view and study cards; the digital book runs in a frame with
